@@ -1,0 +1,1626 @@
+/* ==========================================================================
+   BAANKRUMOD PRE-TEST 2027 — Application Logic (Vanilla JS)
+   CSV Loader | Fast Search | OMR SVG Guide | A6/A5 Print | Hidden Admin Mode
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+     Constants & Configuration
+     ------------------------------------------------------------------------ */
+  const DEFAULT_CSV_URL = 'data/students.csv';
+  const STORAGE_KEY_CSV = 'bkma_pretest_2027_csv_text';
+  const STORAGE_KEY_META = 'bkma_pretest_2027_csv_meta';
+  const ADMIN_QUERY_KEY = 'admin';
+  const ADMIN_QUERY_VALUE = 'bkma2027';
+  const MAX_LIST_RESULTS = 30;
+
+  const EXAM_DATE_FULL = 'วันพฤหัสบดีที่ 10 ธันวาคม 2569 (10 ธ.ค. 69)';
+  const EXAM_DATE_SHORT = 'พฤ. 10 ธ.ค. 69';
+  const VENUE_ONSITE_NAME = 'MCC Hall, The Mall Lifestore Ngamwongwan';
+  const VENUE_ONSITE_NOTE = 'ห้องประชุมใหญ่ Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
+  const VENUE_ONSITE_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=MCC+Hall+The+Mall+Lifestore+Ngamwongwan';
+  const VENUE_ONLINE_NAME = 'สอบออนไลน์ตามลิงก์ที่สถาบันจัดส่งทาง LINE @bkma';
+  const VENUE_ONLINE_NOTE = 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามลิงก์และคู่มือเข้าสอบทาง LINE @bkma';
+
+  const DIGIT_COLORS = ['#004AAD', '#00738C', '#B87D14', '#072448', '#072448', '#072448'];
+
+  const LEVEL_ORDER = ['ป.4', 'ป.5', 'ป.6', 'ม.1', 'ม.2', 'ม.3'];
+
+  /* Fallback sample dataset used ONLY when opened directly via file:// where browsers block fetch() */
+  const FALLBACK_SAMPLE_CSV = [
+    'รหัสสอบ 6 หลัก,คำนำหน้า,ชื่อจริง,นามสกุล,ชื่อ-นามสกุล (EN),ระดับชั้น,รูปแบบการสอบ',
+    '141001,ด.ช.,กฤติน,วัฒนกุล,KRITTIN WATTANAKUL,ป.4,On-site',
+    '151012,ด.ญ.,ณัชชา,ศิริประภา,NATCHA SIRIPRAPA,ป.5,On-site',
+    '161045,ด.ช.,ธนภัทร,เจริญสุข,THANAPAT CHAROENSUK,ป.6,On-site',
+    '162008,ด.ญ.,พิมพ์ชนก,สุวรรณรัตน์,PIMCHANOK SUWANNARAT,ป.6,Online',
+    '211003,ด.ช.,ปวริศ,อัครเดช,PAWARIT AKKHARADECH,ม.1,On-site',
+    '221019,ด.ญ.,สิรินดา,พงศ์ไพบูลย์,SIRINDA PONGPAIBOON,ม.2,On-site',
+    '231072,นาย,ภควัต,กิตติธำรง,PHAKAWAT KITTITHAMRONG,ม.3,On-site',
+    '232015,น.ส.,กัญญาวีร์,เลิศปัญญา,KANYAWEE LERTPANYA,ม.3,Online'
+  ].join('\n');
+
+  /* Inline Lucide SVG Helper Paths */
+  const ICONS = {
+    searchX: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    users: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    chevronRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+    chevronLeft: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+    hash: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>',
+    copy: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    check: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    calendar: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+    clock: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    mapPin: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    laptop: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
+    eye: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    printer: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>',
+    scissors: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>',
+    checkSquare: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>',
+    externalLink: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+    mapPinXs: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    download: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+    loader: '<svg class="icon icon-sm icon-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>'
+  };
+
+  /* ------------------------------------------------------------------------
+     Application State
+     ------------------------------------------------------------------------ */
+  const state = {
+    students: [],
+    dataSource: 'default',
+    dataMeta: { name: 'data/students.csv (ค่าเริ่มต้น)', updatedAt: '' },
+    selectedLevel: 'ALL',
+    searchQuery: '',
+    currentMatches: [],
+    selectedStudent: null,
+    fromMatchList: false,
+    previewSize: 'a6',
+    debounceTimer: null,
+    copyrightClicks: 0,
+    copyrightClickTimer: null
+  };
+
+  /* ------------------------------------------------------------------------
+     DOM References
+     ------------------------------------------------------------------------ */
+  const els = {
+    searchForm: document.getElementById('search-form'),
+    searchInput: document.getElementById('search-input'),
+    clearSearchBtn: document.getElementById('clear-search-btn'),
+    searchStatusText: document.getElementById('search-status-text'),
+    levelTabs: document.querySelectorAll('.level-tab'),
+    resultsSection: document.getElementById('results-section'),
+    copyrightTrigger: document.getElementById('copyright-trigger'),
+
+    previewModal: document.getElementById('preview-modal'),
+    closePreviewBtn: document.getElementById('close-preview-btn'),
+    cancelPreviewBtn: document.getElementById('cancel-preview-btn'),
+    inappBrowserTip: document.getElementById('inapp-browser-tip'),
+    sharePdfBtn: document.getElementById('share-pdf-btn'),
+    sharePdfLabel: document.getElementById('share-pdf-label'),
+    downloadPdfBtn: document.getElementById('download-pdf-btn'),
+    downloadPdfLabel: document.getElementById('download-pdf-label'),
+    confirmPrintBtn: document.getElementById('confirm-print-btn'),
+    confirmPrintLabel: document.getElementById('confirm-print-label'),
+    modalCardPreview: document.getElementById('modal-card-preview'),
+    sizeTabs: document.querySelectorAll('.size-tab'),
+
+    adminModal: document.getElementById('admin-modal'),
+    closeAdminBtn: document.getElementById('close-admin-btn'),
+    adminSourceName: document.getElementById('admin-source-name'),
+    adminSourceBadge: document.getElementById('admin-source-badge'),
+    statTotal: document.getElementById('stat-total'),
+    statPrimary: document.getElementById('stat-primary'),
+    statSecondary: document.getElementById('stat-secondary'),
+    statOnsite: document.getElementById('stat-onsite'),
+    statOnline: document.getElementById('stat-online'),
+    adminGroupTbody: document.getElementById('admin-group-tbody'),
+    adminDropzone: document.getElementById('admin-dropzone'),
+    adminCsvInput: document.getElementById('admin-csv-input'),
+    adminFeedback: document.getElementById('admin-feedback'),
+    downloadTemplateBtn: document.getElementById('download-template-btn'),
+    resetDefaultBtn: document.getElementById('reset-default-btn'),
+
+    printArea: document.getElementById('print-area')
+  };
+
+  /* ------------------------------------------------------------------------
+     Utility Helpers
+     ------------------------------------------------------------------------ */
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normalizeText(value) {
+    return String(value == null ? '' : value)
+      .trim()
+      .replace(/\s+/g, ' ')
+      .toLowerCase();
+  }
+
+  /* RFC-4180 Compliant CSV Parser (Handles UTF-8 BOM, Quotes, CRLF/LF) */
+  function parseCsvText(rawText) {
+    const text = String(rawText || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let currentRow = [];
+    let currentField = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i += 1) {
+      const ch = text[i];
+      const next = text[i + 1];
+
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          currentField += '"';
+          i += 1;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          currentField += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ',') {
+        currentRow.push(currentField.trim());
+        currentField = '';
+      } else if (ch === '\r' && next === '\n') {
+        currentRow.push(currentField.trim());
+        rows.push(currentRow);
+        currentRow = [];
+        currentField = '';
+        i += 1;
+      } else if (ch === '\n' || ch === '\r') {
+        currentRow.push(currentField.trim());
+        rows.push(currentRow);
+        currentRow = [];
+        currentField = '';
+      } else {
+        currentField += ch;
+      }
+    }
+
+    if (currentField.length > 0 || currentRow.length > 0) {
+      currentRow.push(currentField.trim());
+      rows.push(currentRow);
+    }
+
+    return rows.filter(function (row) {
+      return row.some(function (cell) {
+        return cell.length > 0;
+      });
+    });
+  }
+
+  /* Convert Parsed CSV Rows to Normalized Student Objects */
+  function mapRowsToStudents(rows) {
+    if (!rows || rows.length < 2) {
+      return [];
+    }
+
+    const header = rows[0].map(function (col) {
+      return col.replace(/^\uFEFF/, '').trim();
+    });
+
+    function findCol(candidates, fallbackIndex) {
+      for (let i = 0; i < candidates.length; i += 1) {
+        const idx = header.findIndex(function (h) {
+          return h.toLowerCase() === candidates[i].toLowerCase() ||
+            h.toLowerCase().includes(candidates[i].toLowerCase());
+        });
+        if (idx !== -1) {
+          return idx;
+        }
+      }
+      return fallbackIndex;
+    }
+
+    const idxCode = findCol(['รหัสสอบ 6 หลัก', 'รหัสสอบ', 'exam_id', 'code'], 0);
+    const idxPrefix = findCol(['คำนำหน้า', 'prefix', 'title'], 1);
+    const idxFirst = findCol(['ชื่อจริง', 'ชื่อ', 'first_name'], 2);
+    const idxLast = findCol(['นามสกุล', 'last_name'], 3);
+    const idxEn = findCol(['ชื่อ-นามสกุล (EN)', 'ชื่อ-นามสกุล', 'english', 'en'], 4);
+    const idxLevel = findCol(['ระดับชั้น', 'ชั้น', 'grade', 'level'], 5);
+    const idxMode = findCol(['รูปแบบการสอบ', 'รูปแบบ', 'mode', 'format'], 6);
+
+    const students = [];
+
+    for (let r = 1; r < rows.length; r += 1) {
+      const row = rows[r];
+      const rawCode = (row[idxCode] || '').replace(/\D/g, '');
+      if (!rawCode) {
+        continue;
+      }
+
+      const code = rawCode.padStart(6, '0').slice(0, 6);
+      const prefix = (row[idxPrefix] || '').trim();
+      const firstName = (row[idxFirst] || '').trim();
+      const lastName = (row[idxLast] || '').trim();
+      const nameEn = (row[idxEn] || '').trim();
+      const decoded = decodeExamCode(code, row[idxLevel], row[idxMode]);
+      const fullNameTh = [prefix, firstName, lastName].filter(Boolean).join(' ').replace(/\s+/g, ' ');
+      const compactTh = (prefix + firstName + lastName).replace(/\s+/g, '');
+
+      students.push({
+        code: code,
+        prefix: prefix,
+        firstName: firstName,
+        lastName: lastName,
+        fullNameTh: fullNameTh,
+        nameEn: nameEn,
+        level: decoded.level,
+        mode: decoded.mode,
+        decoded: decoded,
+        _searchIndex: normalizeText([
+          code,
+          prefix,
+          firstName,
+          lastName,
+          fullNameTh,
+          compactTh,
+          nameEn,
+          decoded.level,
+          decoded.mode
+        ].join(' '))
+      });
+    }
+
+    return students;
+  }
+
+  /* Decode 6-Digit Exam Code & Automatically Map Real Exam Venue/Schedule */
+  function decodeExamCode(code, csvLevel, csvMode) {
+    const cleanCode = String(code || '').replace(/\D/g, '').padStart(6, '0').slice(0, 6);
+    const d1 = cleanCode[0];
+    const d2 = cleanCode[1];
+    const d3 = cleanCode[2];
+    const seatNo = cleanCode.slice(3, 6);
+
+    const isPrimary = d1 === '1';
+    const isSecondary = d1 === '2';
+    const stageLabel = isPrimary ? 'ประถมปลาย' : isSecondary ? 'มัธยมต้น' : 'ไม่ระบุช่วงชั้น';
+
+    let levelFromCode = '';
+    if (d1 === '1' && ['4', '5', '6'].includes(d2)) {
+      levelFromCode = 'ป.' + d2;
+    } else if (d1 === '2' && ['1', '2', '3'].includes(d2)) {
+      levelFromCode = 'ม.' + d2;
+    }
+
+    const level = (csvLevel && csvLevel.trim()) ? csvLevel.trim() : (levelFromCode || 'ไม่ระบุ');
+
+    let isOnline = d3 === '2';
+    if (d3 !== '1' && d3 !== '2' && csvMode) {
+      isOnline = normalizeText(csvMode).includes('online');
+    }
+    const mode = isOnline ? 'Online' : 'On-site';
+
+    let roundName = '';
+    let roundShort = '';
+    let examTime = '';
+    let registerTime = '';
+    let reviewTime = '';
+    let venueName = '';
+    let venueNote = '';
+    let timetable = [];
+
+    if (isOnline) {
+      roundName = 'รูปแบบออนไลน์ (Online · ' + stageLabel + ')';
+      roundShort = 'Online · ' + stageLabel;
+      examTime = 'สอบออนไลน์ตามลิงก์ที่สถาบันจัดส่งทาง LINE @bkma';
+      registerTime = 'เตรียมอุปกรณ์และตรวจสอบรหัส 6 หลักก่อนเริ่มสอบ 10–15 นาที';
+      reviewTime = 'ติดตามการเฉลยและประกาศผลผ่าน LINE @bkma';
+      venueName = VENUE_ONLINE_NAME;
+      venueNote = VENUE_ONLINE_NOTE;
+      timetable = [
+        { time: 'ก่อนเวลาสอบ', detail: 'รับลิงก์เข้าสอบและคู่มือการใช้งานทาง LINE @bkma' },
+        { time: 'วันสอบ 10 ธ.ค. 69', detail: 'ทำข้อสอบออนไลน์ตามรอบเวลาที่สถาบันแจ้ง (3 ชั่วโมง)' },
+        { time: 'หลังสอบเสร็จ', detail: 'ติดตามเฉลยแนวข้อสอบและประกาศผลผ่านช่องทางสถาบัน' }
+      ];
+    } else if (isPrimary) {
+      roundName = 'รอบเช้า (ป.4–ป.6 · On-site)';
+      roundShort = 'รอบเช้า (ป.4–ป.6)';
+      examTime = '11:00–14:00 น. (เฉลย 30 นาที ถึง 14:30 น.)';
+      registerTime = '10:45–11:00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
+      reviewTime = '14:00–14:30 น. (30 นาที)';
+      venueName = VENUE_ONSITE_NAME;
+      venueNote = VENUE_ONSITE_NOTE;
+      timetable = [
+        { time: '10:45–11:00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
+        { time: '11:00–14:00 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 (3 ชั่วโมง)' },
+        { time: '14:00–14:30 น.', detail: 'ช่วงเฉลยแนวข้อสอบและสรุปประเด็นสำคัญ (30 นาที)' }
+      ];
+    } else {
+      roundName = 'รอบบ่าย (ม.1–ม.3 · On-site)';
+      roundShort = 'รอบบ่าย (ม.1–ม.3)';
+      examTime = '15:00–18:00 น. (เฉลย 30 นาที ถึง 18:30 น.)';
+      registerTime = '14:45–15:00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
+      reviewTime = '18:00–18:30 น. (30 นาที)';
+      venueName = VENUE_ONSITE_NAME;
+      venueNote = VENUE_ONSITE_NOTE;
+      timetable = [
+        { time: '14:45–15:00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
+        { time: '15:00–18:00 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 (3 ชั่วโมง)' },
+        { time: '18:00–18:30 น.', detail: 'ช่วงเฉลยแนวข้อสอบและสรุปประเด็นสำคัญ (30 นาที)' }
+      ];
+    }
+
+    return {
+      digits: cleanCode.split(''),
+      d1: d1,
+      d2: d2,
+      d3: d3,
+      seatNo: seatNo,
+      isPrimary: isPrimary,
+      isSecondary: isSecondary,
+      isOnline: isOnline,
+      stageLabel: stageLabel,
+      level: level,
+      mode: mode,
+      roundName: roundName,
+      roundShort: roundShort,
+      examDateFull: EXAM_DATE_FULL,
+      examDateShort: EXAM_DATE_SHORT,
+      examTime: examTime,
+      registerTime: registerTime,
+      reviewTime: reviewTime,
+      venueName: venueName,
+      venueNote: venueNote,
+      timetable: timetable
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     Data Loading (localStorage Override or data/students.csv)
+     ------------------------------------------------------------------------ */
+  async function loadInitialData() {
+    try {
+      const savedCsv = localStorage.getItem(STORAGE_KEY_CSV);
+      const savedMetaRaw = localStorage.getItem(STORAGE_KEY_META);
+      if (savedCsv) {
+        const parsed = mapRowsToStudents(parseCsvText(savedCsv));
+        if (parsed.length > 0) {
+          state.students = parsed;
+          state.dataSource = 'custom';
+          try {
+            state.dataMeta = savedMetaRaw ? JSON.parse(savedMetaRaw) : { name: 'ไฟล์ที่อัปโหลด (localStorage)', updatedAt: '' };
+          } catch (err) {
+            state.dataMeta = { name: 'ไฟล์ที่อัปโหลด (localStorage)', updatedAt: '' };
+          }
+          updateSearchReadyStatus();
+          updateAdminDashboard();
+          return;
+        }
+      }
+    } catch (err) {
+      /* Ignore storage access errors in restricted private browsing */
+    }
+
+    await loadDefaultCsv();
+  }
+
+  async function loadDefaultCsv() {
+    try {
+      const response = await fetch(DEFAULT_CSV_URL);
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+      }
+      const csvText = await response.text();
+      const parsed = mapRowsToStudents(parseCsvText(csvText));
+      state.students = parsed;
+      state.dataSource = 'default';
+      state.dataMeta = { name: 'data/students.csv (ค่าเริ่มต้น)', updatedAt: '' };
+      updateSearchReadyStatus();
+      updateAdminDashboard();
+    } catch (err) {
+      /* Fallback when opened directly via file:// (browsers block fetch on local file URLs) */
+      const fallbackParsed = mapRowsToStudents(parseCsvText(FALLBACK_SAMPLE_CSV));
+      state.students = fallbackParsed;
+      state.dataSource = 'default';
+      state.dataMeta = {
+        name: window.location.protocol === 'file:'
+          ? 'ข้อมูลตัวอย่างในตัว (เปิดแบบ file:// · อัปโหลด CSV หรือเปิดผ่านเซิร์ฟเวอร์เพื่ออ่าน data/students.csv)'
+          : 'ข้อมูลตัวอย่างสำรอง',
+        updatedAt: ''
+      };
+      updateSearchReadyStatus();
+      updateAdminDashboard();
+    }
+  }
+
+  function updateSearchReadyStatus() {
+    if (state.students.length === 0) {
+      els.searchStatusText.textContent = 'ยังไม่มีรายชื่อในระบบ';
+      return;
+    }
+
+    if (state.selectedLevel === 'ALL') {
+      els.searchStatusText.textContent = 'พร้อมค้นหาทันที — พิมพ์ชื่อจริง นามสกุล ชื่อภาษาอังกฤษ หรือรหัส 6 หลัก';
+    } else {
+      els.searchStatusText.textContent = 'กำลังกรองเฉพาะระดับชั้น ' + state.selectedLevel + ' — พิมพ์ชื่อ นามสกุล หรือรหัส 6 หลักเพื่อค้นหา';
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Search Logic & Rendering
+     ------------------------------------------------------------------------ */
+  function performSearch(options) {
+    const opts = options || {};
+    const rawQuery = els.searchInput.value;
+    const trimmed = rawQuery.trim();
+    state.searchQuery = trimmed;
+
+    els.clearSearchBtn.hidden = rawQuery.length === 0;
+
+    if (!trimmed) {
+      state.currentMatches = [];
+      state.selectedStudent = null;
+      state.fromMatchList = false;
+      els.resultsSection.hidden = true;
+      els.resultsSection.innerHTML = '';
+      updateSearchReadyStatus();
+      if (opts.focusIfEmpty) {
+        els.searchInput.focus();
+      }
+      return;
+    }
+
+    const tokens = normalizeText(trimmed).split(' ').filter(Boolean);
+
+    const matches = state.students.filter(function (student) {
+      if (state.selectedLevel !== 'ALL' && student.level !== state.selectedLevel) {
+        return false;
+      }
+      return tokens.every(function (token) {
+        return student._searchIndex.includes(token);
+      });
+    });
+
+    state.currentMatches = matches;
+    els.resultsSection.hidden = false;
+
+    if (matches.length === 0) {
+      state.selectedStudent = null;
+      state.fromMatchList = false;
+      renderNotFound(trimmed);
+      return;
+    }
+
+    if (matches.length === 1) {
+      state.selectedStudent = matches[0];
+      state.fromMatchList = false;
+      renderStudentResultCard(matches[0], false);
+      return;
+    }
+
+    /* Exact 6-digit code match takes immediate priority */
+    const digitsOnly = trimmed.replace(/\D/g, '');
+    if (digitsOnly.length === 6) {
+      const exactCodeMatch = matches.find(function (s) {
+        return s.code === digitsOnly;
+      });
+      if (exactCodeMatch) {
+        state.selectedStudent = exactCodeMatch;
+        state.fromMatchList = false;
+        renderStudentResultCard(exactCodeMatch, false);
+        return;
+      }
+    }
+
+    state.selectedStudent = null;
+    state.fromMatchList = false;
+    renderMatchList(matches);
+  }
+
+  function renderMatchList(matches) {
+    const visible = matches.slice(0, MAX_LIST_RESULTS);
+    const rowsHtml = visible.map(function (student) {
+      const modeClass = student.decoded.isOnline ? 'tag-gold' : 'tag-blue';
+      return (
+        '<button type="button" class="match-row" data-code="' + escapeHtml(student.code) + '">' +
+          '<div class="match-row-info">' +
+            '<span class="match-row-name">' + escapeHtml(student.fullNameTh) + '</span>' +
+            '<span class="match-row-en">' + escapeHtml(student.nameEn || '-') + '</span>' +
+          '</div>' +
+          '<div class="match-row-meta">' +
+            '<span class="session-tag ' + modeClass + '">' + escapeHtml(student.level + ' · ' + student.mode) + '</span>' +
+            '<span class="match-code-pill">' + escapeHtml(student.code) + '</span>' +
+            ICONS.chevronRight +
+          '</div>' +
+        '</button>'
+      );
+    }).join('');
+
+    const overflowNote = matches.length > MAX_LIST_RESULTS
+      ? '<p class="search-status">แสดง ' + MAX_LIST_RESULTS + ' รายการแรกจากทั้งหมด ' + matches.length + ' รายการ กรุณาพิมพ์ชื่อหรือนามสกุลเพิ่มเติมเพื่อเจาะจงรายชื่อ</p>'
+      : '';
+
+    els.resultsSection.innerHTML =
+      '<div class="card match-list-card animate-fade-slide">' +
+        '<div class="match-list-header">' +
+          '<h2 class="match-list-title">' +
+            ICONS.users +
+            '<span>กรุณาคลิกเลือกรายชื่อผู้เข้าสอบ</span>' +
+          '</h2>' +
+          '<span class="match-count-pill">พบ ' + matches.length + ' รายการ</span>' +
+        '</div>' +
+        '<div class="match-list">' + rowsHtml + '</div>' +
+        overflowNote +
+      '</div>';
+
+    const rowButtons = els.resultsSection.querySelectorAll('.match-row');
+    rowButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const code = btn.getAttribute('data-code');
+        const found = state.currentMatches.find(function (s) {
+          return s.code === code;
+        });
+        if (found) {
+          state.selectedStudent = found;
+          state.fromMatchList = true;
+          els.searchInput.blur();
+          renderStudentResultCard(found, true);
+          scrollToResultsOnMobile();
+        }
+      });
+    });
+  }
+
+  function renderStudentResultCard(student, showBackBtn) {
+    const info = student.decoded;
+    const digitLabels = ['ช่วงชั้น', 'ระดับชั้น', 'รูปแบบ', 'ที่นั่ง', 'ที่นั่ง', 'ที่นั่ง'];
+    const digitTilesHtml = info.digits.map(function (digit, index) {
+      return (
+        '<div class="digit-tile-wrap">' +
+          '<span class="digit-tile digit-pos-' + (index + 1) + '">' + escapeHtml(digit) + '</span>' +
+          '<span class="digit-pos-label">' + digitLabels[index] + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    const modeBadgeClass = info.isOnline ? 'pill-online' : 'pill-onsite';
+    const venueIcon = info.isOnline ? ICONS.laptop : ICONS.mapPin;
+    const backBtnHtml = showBackBtn
+      ? '<button type="button" id="back-to-matches-btn" class="btn btn-secondary back-to-list-btn">' +
+          ICONS.chevronLeft +
+          '<span>กลับไปดูรายชื่อที่ค้นพบ (' + state.currentMatches.length + ' รายการ)</span>' +
+        '</button>'
+      : '';
+
+    els.resultsSection.innerHTML =
+      '<article class="card result-card animate-fade-slide">' +
+        '<div class="result-top-bar">' +
+          '<div class="result-student-identity">' +
+            '<span class="result-label">ข้อมูลผู้เข้าสอบ BAANKRUMOD PRE-TEST 2027</span>' +
+            '<h2 class="result-name-th">' + escapeHtml(student.fullNameTh) + '</h2>' +
+            (student.nameEn ? '<p class="result-name-en">' + escapeHtml(student.nameEn) + '</p>' : '') +
+          '</div>' +
+          '<div class="result-badges">' +
+            '<span class="pill-badge pill-grade">ระดับชั้น ' + escapeHtml(student.level) + '</span>' +
+            '<span class="pill-badge ' + modeBadgeClass + '">' + escapeHtml(student.mode) + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="result-body">' +
+          backBtnHtml +
+
+          '<div class="code-showcase">' +
+            '<div class="code-showcase-header">' +
+              '<span class="code-showcase-label">' + ICONS.hash + '<span>เลขประจำตัวสอบ 6 หลัก</span></span>' +
+              '<button type="button" id="copy-code-btn" class="btn btn-secondary copy-code-btn">' +
+                ICONS.copy +
+                '<span>คัดลอกรหัส</span>' +
+              '</button>' +
+            '</div>' +
+
+            '<div class="digit-tiles-row" aria-label="รหัสประจำตัวสอบ ' + escapeHtml(student.code) + '">' +
+              digitTilesHtml +
+            '</div>' +
+
+            '<div class="code-breakdown-pills">' +
+              '<span class="breakdown-chip"><span class="breakdown-dot dot-d1"></span><strong>' + escapeHtml(info.d1) + '</strong> = ' + escapeHtml(info.stageLabel) + '</span>' +
+              '<span class="breakdown-chip"><span class="breakdown-dot dot-d2"></span><strong>' + escapeHtml(info.d2) + '</strong> = ' + escapeHtml(student.level) + '</span>' +
+              '<span class="breakdown-chip"><span class="breakdown-dot dot-d3"></span><strong>' + escapeHtml(info.d3) + '</strong> = ' + escapeHtml(student.mode) + '</span>' +
+              '<span class="breakdown-chip"><span class="breakdown-dot dot-d4"></span><strong>' + escapeHtml(info.seatNo) + '</strong> = ลำดับที่นั่งในกลุ่ม</span>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="exam-info-grid">' +
+            '<div class="exam-info-box">' +
+              '<div class="exam-info-icon icon-bg-blue">' + ICONS.calendar + '</div>' +
+              '<div>' +
+                '<div class="exam-info-label">วันสอบ</div>' +
+                '<div class="exam-info-value">' + escapeHtml(info.examDateFull) + '</div>' +
+                '<div class="exam-info-sub">' + escapeHtml(info.roundName) + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="exam-info-box">' +
+              '<div class="exam-info-icon icon-bg-gold">' + ICONS.clock + '</div>' +
+              '<div>' +
+                '<div class="exam-info-label">เวลาสอบ</div>' +
+                '<div class="exam-info-value">' + escapeHtml(info.examTime) + '</div>' +
+                '<div class="exam-info-sub">' + escapeHtml(info.registerTime) + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="exam-info-box full-span">' +
+              '<div class="exam-info-icon icon-bg-teal">' + venueIcon + '</div>' +
+              '<div class="exam-info-content">' +
+                '<div class="exam-info-label">' + (info.isOnline ? 'ช่องทางการสอบออนไลน์' : 'สถานที่สอบ (On-site)') + '</div>' +
+                '<div class="exam-info-value">' + escapeHtml(info.venueName) + '</div>' +
+                '<div class="exam-info-sub">' + escapeHtml(info.venueNote) + '</div>' +
+                (info.isOnline
+                  ? ''
+                  : '<div class="exam-info-map-wrap">' +
+                      '<a href="' + VENUE_ONSITE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-link-btn">' +
+                        ICONS.mapPinXs +
+                        '<span>เปิดแผนที่นำทาง Google Maps</span>' +
+                        ICONS.externalLink +
+                      '</a>' +
+                    '</div>') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="result-actions">' +
+            '<button type="button" id="open-preview-btn" class="btn btn-primary action-preview-full">' +
+              ICONS.eye +
+              '<span>ดูตัวอย่างบัตร / ดาวน์โหลด PDF / สั่งพิมพ์ (A6 · A5)</span>' +
+            '</button>' +
+            '<button type="button" id="quick-pdf-a6-btn" class="btn btn-teal">' +
+              ICONS.download +
+              '<span>ดาวน์โหลด PDF (A6)</span>' +
+            '</button>' +
+            '<button type="button" id="quick-pdf-a5-btn" class="btn btn-navy">' +
+              ICONS.download +
+              '<span>ดาวน์โหลด PDF (A5)</span>' +
+            '</button>' +
+            '<button type="button" id="quick-print-a6-btn" class="btn btn-secondary">' +
+              ICONS.printer +
+              '<span>พิมพ์ขนาด A6</span>' +
+            '</button>' +
+            '<button type="button" id="quick-print-a5-btn" class="btn btn-secondary">' +
+              ICONS.printer +
+              '<span>พิมพ์ขนาด A5</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+
+    const backBtn = document.getElementById('back-to-matches-btn');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        state.selectedStudent = null;
+        state.fromMatchList = false;
+        renderMatchList(state.currentMatches);
+      });
+    }
+
+    const copyBtn = document.getElementById('copy-code-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        copyToClipboard(student.code, copyBtn);
+      });
+    }
+
+    const previewBtn = document.getElementById('open-preview-btn');
+    if (previewBtn) {
+      previewBtn.addEventListener('click', function () {
+        openPreviewModal(student, state.previewSize);
+      });
+    }
+
+    const pdfA6Btn = document.getElementById('quick-pdf-a6-btn');
+    if (pdfA6Btn) {
+      pdfA6Btn.addEventListener('click', function () {
+        downloadAdmitCardPdf(student, 'a6', pdfA6Btn);
+      });
+    }
+
+    const pdfA5Btn = document.getElementById('quick-pdf-a5-btn');
+    if (pdfA5Btn) {
+      pdfA5Btn.addEventListener('click', function () {
+        downloadAdmitCardPdf(student, 'a5', pdfA5Btn);
+      });
+    }
+
+    const printA6Btn = document.getElementById('quick-print-a6-btn');
+    if (printA6Btn) {
+      printA6Btn.addEventListener('click', function () {
+        printAdmitCard(student, 'a6');
+      });
+    }
+
+    const printA5Btn = document.getElementById('quick-print-a5-btn');
+    if (printA5Btn) {
+      printA5Btn.addEventListener('click', function () {
+        printAdmitCard(student, 'a5');
+      });
+    }
+  }
+
+  function renderNotFound(query) {
+    const levelNote = state.selectedLevel !== 'ALL'
+      ? ' ในระดับชั้น ' + escapeHtml(state.selectedLevel)
+      : '';
+
+    els.resultsSection.innerHTML =
+      '<div class="card empty-state-card animate-fade-slide">' +
+        '<div class="empty-state-icon">' + ICONS.searchX + '</div>' +
+        '<h2 class="empty-state-title">ไม่พบข้อมูลผู้เข้าสอบ</h2>' +
+        '<p class="empty-state-desc">ไม่พบรายชื่อที่ตรงกับ “' + escapeHtml(query) + '”' + levelNote + '</p>' +
+        '<div class="empty-state-tips">' +
+          '<strong>คำแนะนำในการค้นหา:</strong>' +
+          '<span>1. ตรวจสอบตัวสะกด หรือลองพิมพ์เฉพาะชื่อจริงหรือนามสกุล</span>' +
+          '<span>2. ลองเลือกแท็บระดับชั้นเป็น “ทั้งหมด” เพื่อค้นหาทุกระดับชั้น</span>' +
+          '<span>3. หากยังไม่พบข้อมูล กรุณาติดต่อ LINE: @bkma หรือโทร 099 195 5939, 092 716 1434</span>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function copyToClipboard(text, buttonEl) {
+    function showCopied() {
+      buttonEl.innerHTML = ICONS.check + '<span>คัดลอกแล้ว</span>';
+      setTimeout(function () {
+        buttonEl.innerHTML = ICONS.copy + '<span>คัดลอกรหัส</span>';
+      }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+        fallbackCopy(text);
+        showCopied();
+      });
+    } else {
+      fallbackCopy(text);
+      showCopied();
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch (err) {
+      /* Ignore fallback copy errors */
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* ------------------------------------------------------------------------
+     Mini OMR 6-Digit Bubble Guide (Pure Vector SVG for Sharp B&W & Color Print)
+     ------------------------------------------------------------------------ */
+  function buildOmrSvg(code) {
+    const digits = String(code || '').padStart(6, '0').slice(0, 6).split('');
+    const colStart = 34;
+    const colStep = 34;
+    const headerBoxY = 15;
+    const headerBoxH = 22;
+    const headerBoxW = 24;
+    const rowStart = 50;
+    const rowStep = 17;
+    const radius = 6.6;
+
+    let parts = [];
+    parts.push('<svg class="omr-svg" viewBox="0 0 232 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ตัวอย่างการฝนกระดาษคำตอบ OMR รหัส ' + escapeHtml(code) + '">');
+
+    /* Column headers and colored 6-digit boxes */
+    for (let col = 0; col < 6; col += 1) {
+      const cx = colStart + col * colStep;
+      const boxX = cx - headerBoxW / 2;
+      const fillCol = DIGIT_COLORS[col];
+
+      parts.push(
+        '<text x="' + cx + '" y="10" text-anchor="middle" font-family="Prompt, sans-serif" font-size="7.5" font-weight="600" fill="#334155">หลัก ' + (col + 1) + '</text>'
+      );
+      parts.push(
+        '<rect x="' + boxX + '" y="' + headerBoxY + '" width="' + headerBoxW + '" height="' + headerBoxH + '" rx="4" fill="' + fillCol + '" stroke="#072448" stroke-width="1"/>'
+      );
+      parts.push(
+        '<text x="' + cx + '" y="' + (headerBoxY + 16) + '" text-anchor="middle" font-family="Prompt, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">' + escapeHtml(digits[col]) + '</text>'
+      );
+
+      /* Subtle vertical column divider */
+      if (col < 5) {
+        const divX = cx + colStep / 2;
+        const strokeColor = col === 2 ? '#94A3B8' : '#E2E8F0';
+        const dash = col === 2 ? ' stroke-dasharray="2,2"' : '';
+        parts.push('<line x1="' + divX + '" y1="41" x2="' + divX + '" y2="210" stroke="' + strokeColor + '" stroke-width="0.8"' + dash + '/>');
+      }
+    }
+
+    /* Horizontal separator under digit boxes */
+    parts.push('<line x1="12" y1="41" x2="224" y2="41" stroke="#072448" stroke-width="1"/>');
+
+    /* 10 Rows (0 to 9) */
+    for (let num = 0; num <= 9; num += 1) {
+      const cy = rowStart + num * rowStep;
+
+      /* Row index label on left */
+      parts.push(
+        '<text x="12" y="' + (cy + 3) + '" text-anchor="middle" font-family="Prompt, sans-serif" font-size="8.5" font-weight="600" fill="#475569">' + num + '</text>'
+      );
+
+      for (let col = 0; col < 6; col += 1) {
+        const cx = colStart + col * colStep;
+        const isFilled = digits[col] === String(num);
+
+        if (isFilled) {
+          parts.push(
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + radius + '" fill="#072448" stroke="#072448" stroke-width="1.3"/>'
+          );
+          parts.push(
+            '<text x="' + cx + '" y="' + (cy + 3) + '" text-anchor="middle" font-family="Prompt, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">' + num + '</text>'
+          );
+        } else {
+          parts.push(
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + radius + '" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>'
+          );
+          parts.push(
+            '<text x="' + cx + '" y="' + (cy + 3) + '" text-anchor="middle" font-family="Prompt, sans-serif" font-size="7.8" font-weight="500" fill="#334155">' + num + '</text>'
+          );
+        }
+      }
+    }
+
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  /* ------------------------------------------------------------------------
+     Admit Card HTML Builder (A6 Compact & A5 Full Preparation)
+     ------------------------------------------------------------------------ */
+  function buildAdmitCardHtml(student, size) {
+    const info = student.decoded;
+    const omrSvg = buildOmrSvg(student.code);
+
+    const logoBlock =
+      '<div class="admit-logo-box">' +
+        '<img src="assets/logo.png" alt="Baankrumod Academy" class="admit-logo-img" onerror="this.classList.add(\'img-missing\')">' +
+        '<span class="admit-logo-fallback">BKMA</span>' +
+      '</div>';
+
+    if (size === 'a5') {
+      const timetableRows = info.timetable.map(function (item) {
+        return (
+          '<tr>' +
+            '<td class="tt-time">' + escapeHtml(item.time) + '</td>' +
+            '<td>' + escapeHtml(item.detail) + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      const a5ChecklistItems = info.isOnline
+        ? [
+            'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
+            'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
+            'ดินสอ 2B / ปากกา และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
+            'ติดตามลิงก์เข้าสอบและประกาศสำคัญทาง LINE @bkma ก่อนเวลาสอบ 10–15 นาที'
+          ]
+        : [
+            'ดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา',
+            'บัตรประจำตัวสอบใบนี้ และห้ามใช้มือถือในห้องสอบ',
+            'เสื้อกันหนาว (ห้องประชุมแอร์เย็น)',
+            'ย้ำเขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ'
+          ];
+
+      const checklistHtml = a5ChecklistItems.map(function (line) {
+        return (
+          '<li class="admit-checklist-item">' +
+            '<span class="chk-box" aria-hidden="true"></span>' +
+            '<span>' + escapeHtml(line) + '</span>' +
+          '</li>'
+        );
+      }).join('');
+
+      return (
+        '<div class="admit-cut-frame frame-a5">' +
+          '<div class="admit-cut-label">' +
+            '<span class="admit-cut-label-left">' + ICONS.scissors + '<span>แนวตัด / พับครึ่งด้านบนของกระดาษ A4 (ขนาด A5 · กว้าง 186 มม.)</span></span>' +
+            '<span>BAANKRUMOD PRE-TEST 2027</span>' +
+          '</div>' +
+
+          '<div class="admit-card admit-card-a5">' +
+            '<div class="admit-header">' +
+              '<div class="admit-header-brand">' +
+                logoBlock +
+                '<div class="admit-header-titles">' +
+                  '<span class="admit-project-name">BAANKRUMOD PRE-TEST 2027</span>' +
+                  '<span class="admit-doc-title">บัตรประจำตัวสอบ · EXAMINATION ADMIT CARD</span>' +
+                '</div>' +
+              '</div>' +
+              '<span class="admit-header-tag">ขนาด A5</span>' +
+            '</div>' +
+
+            '<div class="admit-gold-ribbon">' +
+              '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateFull) + '</span>' +
+              '<span>รูปแบบ: ' + escapeHtml(student.mode) + '</span>' +
+            '</div>' +
+
+            '<div class="admit-body-a5">' +
+              '<div class="admit-a5-left">' +
+                '<div class="admit-student-box">' +
+                  '<div class="admit-student-row">' +
+                    '<div>' +
+                      '<div class="admit-student-name">' + escapeHtml(student.fullNameTh) + '</div>' +
+                      (student.nameEn ? '<div class="admit-student-en">' + escapeHtml(student.nameEn) + '</div>' : '') +
+                    '</div>' +
+                    '<div class="admit-student-badges">' +
+                      '<span class="admit-mini-pill">' + escapeHtml(student.level) + '</span>' +
+                      '<span class="admit-mini-pill">ที่นั่ง ' + escapeHtml(info.seatNo) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="admit-section-box">' +
+                  '<div class="admit-section-heading">สถานที่สอบและกำหนดการ</div>' +
+                  '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
+                  '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + escapeHtml(info.venueNote) + '</span></div>' +
+                '</div>' +
+
+                '<div class="admit-section-box">' +
+                  '<div class="admit-section-heading">ตารางเวลาสอบย่อย</div>' +
+                  '<table class="admit-timetable"><tbody>' + timetableRows + '</tbody></table>' +
+                '</div>' +
+
+                '<div class="admit-section-box">' +
+                  '<div class="admit-section-heading">' + ICONS.checkSquare + '<span>เช็กลิสต์จัดกระเป๋าก่อนเข้าสอบ</span></div>' +
+                  '<ul class="admit-checklist-items">' + checklistHtml + '</ul>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="admit-a5-right">' +
+                '<div class="omr-guide-box">' +
+                  '<div class="omr-code-hero">' +
+                    '<span class="omr-code-hero-label">เลขประจำตัวสอบ 6 หลัก (ไกด์ฝน OMR)</span>' +
+                    '<span class="omr-code-hero-value">' + escapeHtml(student.code) + '</span>' +
+                  '</div>' +
+                  '<div class="omr-svg-wrap">' + omrSvg + '</div>' +
+                  '<div class="omr-legend-note">วงกลมทึบ = ตำแหน่งที่ต้องฝนด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
+                '</div>' +
+
+                '<div class="admit-contact-footer">' +
+                  '<strong>Baankrumod Academy</strong><br>' +
+                  'LINE: @bkma · โทร 099 195 5939, 092 716 1434' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    /* Default: A6 Compact (1/4 of A4 · ~100mm x 140mm) */
+    const a6ChecklistLines = info.isOnline
+      ? [
+          'ตรวจสอบรหัส 6 หลักให้ตรงกับบัตรนี้ทุกครั้งก่อนส่งคำตอบ',
+          'เข้าลิงก์สอบออนไลน์ทาง LINE @bkma ก่อนเวลาสอบ 10–15 นาที',
+          'เตรียมอินเทอร์เน็ต อุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
+        ]
+      : [
+          'ฝนรหัสสอบ 6 หลักตามแบบด้านบนด้วยดินสอ 2B (เตรียมดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา)',
+          'เขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ',
+          'ห้ามใช้มือถือในห้องสอบ · แนะนำพกเสื้อกันหนาว (ห้องประชุมแอร์เย็น)'
+        ];
+
+    return (
+      '<div class="admit-cut-frame frame-a6">' +
+        '<div class="admit-cut-label">' +
+          '<span class="admit-cut-label-left">' + ICONS.scissors + '<span>แนวตัดขนาด A6 (100 &times; 140 มม. · 1/4 A4)</span></span>' +
+          '<span>วางข้างกระดาษ OMR</span>' +
+        '</div>' +
+
+        '<div class="admit-card admit-card-a6">' +
+          '<div class="admit-header">' +
+            '<div class="admit-header-brand">' +
+              logoBlock +
+              '<div class="admit-header-titles">' +
+                '<span class="admit-project-name">BAANKRUMOD PRE-TEST 2027</span>' +
+                '<span class="admit-doc-title">บัตรประจำตัวสอบ · ADMIT CARD</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="admit-header-tag">A6</span>' +
+          '</div>' +
+
+          '<div class="admit-gold-ribbon">' +
+            '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateShort) + '</span>' +
+            '<span>' + escapeHtml(student.mode) + '</span>' +
+          '</div>' +
+
+          '<div class="admit-body-a6">' +
+            '<div class="admit-student-box">' +
+              '<div class="admit-student-row">' +
+                '<div>' +
+                  '<div class="admit-student-name">' + escapeHtml(student.fullNameTh) + '</div>' +
+                  (student.nameEn ? '<div class="admit-student-en">' + escapeHtml(student.nameEn) + '</div>' : '') +
+                '</div>' +
+                '<div class="admit-student-badges">' +
+                  '<span class="admit-mini-pill">' + escapeHtml(student.level) + '</span>' +
+                  '<span class="admit-mini-pill">#' + escapeHtml(info.seatNo) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="admit-venue-compact">' +
+              '<div class="admit-venue-line"><strong>วัน/เวลา:</strong> <span>' + escapeHtml(info.examDateShort + ' · ' + info.examTime) + '</span></div>' +
+              '<div class="admit-venue-line"><strong>สถานที่:</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
+              (info.isOnline ? '' : '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อน 10–15 นาที</span></div>') +
+            '</div>' +
+
+            '<div class="omr-guide-box">' +
+              '<div class="omr-code-hero omr-code-hero-a6">' +
+                '<span class="omr-code-hero-label">เลขประจำตัวสอบ 6 หลัก (ไกด์ฝน OMR)</span>' +
+                '<span class="omr-code-hero-value">' + escapeHtml(student.code) + '</span>' +
+              '</div>' +
+              '<div class="omr-svg-wrap">' + omrSvg + '</div>' +
+              '<div class="omr-legend-note">ฝนวงกลมทึบตามแบบด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
+            '</div>' +
+
+            '<div class="admit-a6-checklist">' +
+              '<div class="admit-a6-checklist-title">ข้อควรจำก่อนเข้าสอบ</div>' +
+              '<ul>' +
+                a6ChecklistLines.map(function (line) {
+                  return '<li>' + escapeHtml(line) + '</li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function scrollToResultsOnMobile() {
+    if (window.innerWidth <= 768 && els.resultsSection && !els.resultsSection.hidden) {
+      requestAnimationFrame(function () {
+        els.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Preview Modal & Print Orchestration
+     ------------------------------------------------------------------------ */
+  let previewRenderToken = 0;
+
+  function openPreviewModal(student, size) {
+    state.selectedStudent = student;
+    state.previewSize = size || 'a6';
+    updateSizeTabsUI();
+
+    const pdfApi = window.BKMAAdmitCardPdf;
+    if (els.sharePdfBtn) {
+      const canShare = Boolean(pdfApi && typeof pdfApi.canSharePdf === 'function' && pdfApi.canSharePdf());
+      els.sharePdfBtn.hidden = !canShare;
+    }
+    if (els.inappBrowserTip) {
+      const isInApp = Boolean(pdfApi && typeof pdfApi.isInAppBrowser === 'function' && pdfApi.isInAppBrowser());
+      els.inappBrowserTip.hidden = !isInApp;
+    }
+
+    renderModalPreview();
+
+    els.previewModal.hidden = false;
+    requestAnimationFrame(function () {
+      els.previewModal.classList.add('is-open');
+    });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePreviewModal() {
+    els.previewModal.classList.remove('is-open');
+    setTimeout(function () {
+      els.previewModal.hidden = true;
+      if (els.adminModal.hidden) {
+        document.body.style.overflow = '';
+      }
+    }, 220);
+  }
+
+  function updateSizeTabsUI() {
+    els.sizeTabs.forEach(function (tab) {
+      const isMatch = tab.getAttribute('data-size') === state.previewSize;
+      tab.classList.toggle('is-active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
+    const sizeLabel = state.previewSize === 'a5' ? 'A5' : 'A6';
+    els.confirmPrintLabel.textContent = 'พิมพ์บัตรขนาด ' + sizeLabel;
+    if (els.downloadPdfLabel) {
+      els.downloadPdfLabel.textContent = 'ดาวน์โหลด PDF (' + sizeLabel + ')';
+    }
+    if (els.sharePdfLabel) {
+      els.sharePdfLabel.textContent = 'แชร์ / ส่งไฟล์ PDF (' + sizeLabel + ')';
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Client-Side PDF Export & Mobile Share (iOS Safari / Android Chrome / LINE)
+     ------------------------------------------------------------------------ */
+  async function downloadAdmitCardPdf(student, size, triggerBtn) {
+    const pdfSize = size === 'a5' ? 'a5' : 'a6';
+    const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.innerHTML = ICONS.loader + '<span>กำลังสร้างไฟล์ PDF...</span>';
+    }
+
+    try {
+      if (window.BKMAAdmitCardPdf && typeof window.BKMAAdmitCardPdf.download === 'function') {
+        await window.BKMAAdmitCardPdf.download(student, pdfSize);
+      } else {
+        printAdmitCard(student, pdfSize);
+      }
+    } catch (err) {
+      /* Offline / CDN blocked fallback: open browser print dialog so user can Save as PDF */
+      printAdmitCard(student, pdfSize);
+    } finally {
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.innerHTML = originalHtml;
+      }
+    }
+  }
+
+  async function shareAdmitCardPdf(student, size, triggerBtn) {
+    const pdfSize = size === 'a5' ? 'a5' : 'a6';
+    const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.innerHTML = ICONS.loader + '<span>กำลังเตรียมไฟล์ส่งต่อ...</span>';
+    }
+
+    try {
+      if (window.BKMAAdmitCardPdf && typeof window.BKMAAdmitCardPdf.share === 'function') {
+        await window.BKMAAdmitCardPdf.share(student, pdfSize);
+      } else {
+        await downloadAdmitCardPdf(student, pdfSize, null);
+      }
+    } catch (err) {
+      await downloadAdmitCardPdf(student, pdfSize, null);
+    } finally {
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.innerHTML = originalHtml;
+      }
+    }
+  }
+
+  async function renderModalPreview() {
+    if (!state.selectedStudent) {
+      return;
+    }
+
+    const currentToken = ++previewRenderToken;
+    const student = state.selectedStudent;
+    const size = state.previewSize;
+    const pdfApi = window.BKMAAdmitCardPdf;
+
+    if (pdfApi && typeof pdfApi.renderPreviewDataUrl === 'function') {
+      els.modalCardPreview.innerHTML =
+        '<div class="preview-loading">' + ICONS.loader + '<span>กำลังสร้างตัวอย่างบัตร...</span></div>';
+      try {
+        const dataUrl = await pdfApi.renderPreviewDataUrl(student, size);
+        if (currentToken !== previewRenderToken) {
+          return;
+        }
+        const sizeClass = size === 'a6' ? ' preview-card-img-a6' : '';
+        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        const hintHtml = isTouch
+          ? '<p class="preview-save-hint">แตะค้างที่รูปบัตรด้านบนเพื่อบันทึกลงคลังภาพได้ทันที</p>'
+          : '';
+        els.modalCardPreview.innerHTML =
+          '<img src="' + dataUrl + '" alt="ตัวอย่างบัตรประจำตัวสอบ ' + escapeHtml(student.code) + '" class="preview-card-img' + sizeClass + '">' +
+          hintHtml;
+        return;
+      } catch (err) {
+        /* Fallback to HTML card preview below */
+      }
+    }
+
+    if (currentToken === previewRenderToken) {
+      els.modalCardPreview.innerHTML = buildAdmitCardHtml(student, size);
+    }
+  }
+
+  function printAdmitCard(student, size) {
+    const printSize = size === 'a5' ? 'a5' : 'a6';
+    els.printArea.innerHTML = buildAdmitCardHtml(student, printSize);
+    document.body.classList.remove('print-a6', 'print-a5');
+    document.body.classList.add('print-' + printSize);
+
+    let cleaned = false;
+    function cleanupPrint() {
+      if (cleaned) {
+        return;
+      }
+      cleaned = true;
+      document.body.classList.remove('print-a6', 'print-a5');
+      window.removeEventListener('afterprint', cleanupPrint);
+    }
+
+    window.addEventListener('afterprint', cleanupPrint);
+    setTimeout(function () {
+      window.print();
+      setTimeout(cleanupPrint, 1200);
+    }, 60);
+  }
+
+  /* ------------------------------------------------------------------------
+     Hidden Admin Mode (3 Secret Triggers — Invisible to Normal Users)
+     ------------------------------------------------------------------------ */
+  function openAdminModal() {
+    updateAdminDashboard();
+    els.adminFeedback.hidden = true;
+    els.adminModal.hidden = false;
+    requestAnimationFrame(function () {
+      els.adminModal.classList.add('is-open');
+    });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAdminModal() {
+    els.adminModal.classList.remove('is-open');
+    setTimeout(function () {
+      els.adminModal.hidden = true;
+      if (els.previewModal.hidden) {
+        document.body.style.overflow = '';
+      }
+    }, 220);
+  }
+
+  function showAdminFeedback(message, isError) {
+    els.adminFeedback.textContent = message;
+    els.adminFeedback.className = 'admin-feedback ' + (isError ? 'is-error' : 'is-success');
+    els.adminFeedback.hidden = false;
+  }
+
+  function updateAdminDashboard() {
+    const list = state.students;
+    let primaryCount = 0;
+    let secondaryCount = 0;
+    let onsiteCount = 0;
+    let onlineCount = 0;
+
+    const matrix = {};
+    LEVEL_ORDER.forEach(function (lvl) {
+      matrix[lvl] = { onsite: 0, online: 0 };
+    });
+
+    list.forEach(function (s) {
+      if (s.decoded.isPrimary) {
+        primaryCount += 1;
+      } else if (s.decoded.isSecondary) {
+        secondaryCount += 1;
+      }
+
+      if (s.decoded.isOnline) {
+        onlineCount += 1;
+      } else {
+        onsiteCount += 1;
+      }
+
+      if (!matrix[s.level]) {
+        matrix[s.level] = { onsite: 0, online: 0 };
+      }
+      if (s.decoded.isOnline) {
+        matrix[s.level].online += 1;
+      } else {
+        matrix[s.level].onsite += 1;
+      }
+    });
+
+    els.statTotal.textContent = list.length.toLocaleString('th-TH');
+    els.statPrimary.textContent = primaryCount.toLocaleString('th-TH');
+    els.statSecondary.textContent = secondaryCount.toLocaleString('th-TH');
+    els.statOnsite.textContent = onsiteCount.toLocaleString('th-TH');
+    els.statOnline.textContent = onlineCount.toLocaleString('th-TH');
+
+    const metaText = state.dataMeta.updatedAt
+      ? state.dataMeta.name + ' (' + state.dataMeta.updatedAt + ')'
+      : state.dataMeta.name;
+    els.adminSourceName.textContent = metaText;
+    els.adminSourceBadge.textContent = state.dataSource === 'custom' ? 'LocalStorage' : 'Default CSV';
+    els.adminSourceBadge.classList.toggle('is-custom', state.dataSource === 'custom');
+
+    const tbodyHtml = Object.keys(matrix).map(function (lvl) {
+      const row = matrix[lvl];
+      const sum = row.onsite + row.online;
+      return (
+        '<tr>' +
+          '<td>' + escapeHtml(lvl) + '</td>' +
+          '<td>' + row.onsite.toLocaleString('th-TH') + '</td>' +
+          '<td>' + row.online.toLocaleString('th-TH') + '</td>' +
+          '<td><strong>' + sum.toLocaleString('th-TH') + '</strong></td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    els.adminGroupTbody.innerHTML = tbodyHtml;
+  }
+
+  function handleAdminCsvFile(file) {
+    if (!file) {
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (event) {
+      const text = String(event.target.result || '');
+      const rows = parseCsvText(text);
+      const parsed = mapRowsToStudents(rows);
+
+      if (parsed.length === 0) {
+        showAdminFeedback('ไม่พบข้อมูลนักเรียนที่ถูกต้องในไฟล์ CSV กรุณาตรวจสอบหัวคอลัมน์และรหัสสอบ 6 หลัก', true);
+        return;
+      }
+
+      const nowStr = new Date().toLocaleString('th-TH', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      state.students = parsed;
+      state.dataSource = 'custom';
+      state.dataMeta = { name: file.name, updatedAt: nowStr };
+
+      try {
+        localStorage.setItem(STORAGE_KEY_CSV, text);
+        localStorage.setItem(STORAGE_KEY_META, JSON.stringify(state.dataMeta));
+      } catch (err) {
+        showAdminFeedback('นำเข้าข้อมูลสำเร็จ ' + parsed.length.toLocaleString('th-TH') + ' รายการ (ไฟล์ขนาดใหญ่เกินพื้นที่ localStorage จึงใช้งานได้เฉพาะเซสชันนี้)', false);
+        updateAdminDashboard();
+        updateSearchReadyStatus();
+        performSearch();
+        return;
+      }
+
+      showAdminFeedback('นำเข้าข้อมูลสำเร็จ ' + parsed.length.toLocaleString('th-TH') + ' รายการ และบันทึกลง localStorage เรียบร้อยแล้ว', false);
+      updateAdminDashboard();
+      updateSearchReadyStatus();
+      performSearch();
+    };
+
+    reader.onerror = function () {
+      showAdminFeedback('เกิดข้อผิดพลาดในการอ่านไฟล์ CSV', true);
+    };
+
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function downloadCsvTemplate() {
+    const csvContent =
+      '\uFEFF' +
+      'รหัสสอบ 6 หลัก,คำนำหน้า,ชื่อจริง,นามสกุล,ชื่อ-นามสกุล (EN),ระดับชั้น,รูปแบบการสอบ\r\n' +
+      '141001,ด.ช.,ตัวอย่าง,ประถมศึกษา,SAMPLE PRIMARY,ป.4,On-site\r\n' +
+      '232001,น.ส.,ตัวอย่าง,มัธยมศึกษา,SAMPLE SECONDARY,ม.3,Online\r\n';
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'baankrumod-pretest-2027-template.csv';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  async function resetToDefaultData() {
+    try {
+      localStorage.removeItem(STORAGE_KEY_CSV);
+      localStorage.removeItem(STORAGE_KEY_META);
+    } catch (err) {
+      /* Ignore storage removal errors */
+    }
+    await loadDefaultCsv();
+    performSearch();
+    showAdminFeedback('คืนค่าข้อมูลเริ่มต้น (data/students.csv) เรียบร้อยแล้ว', false);
+  }
+
+  function checkAdminUrlTrigger() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get(ADMIN_QUERY_KEY) === ADMIN_QUERY_VALUE) {
+        openAdminModal();
+      }
+    } catch (err) {
+      /* Ignore URL parsing errors */
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Event Bindings
+     ------------------------------------------------------------------------ */
+  function bindEvents() {
+    /* Search input & form */
+    els.searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearTimeout(state.debounceTimer);
+      els.searchInput.blur();
+      performSearch({ focusIfEmpty: true });
+      if (els.searchInput.value.trim().length > 0) {
+        scrollToResultsOnMobile();
+      }
+    });
+
+    els.searchInput.addEventListener('input', function () {
+      els.clearSearchBtn.hidden = els.searchInput.value.length === 0;
+      clearTimeout(state.debounceTimer);
+      state.debounceTimer = setTimeout(function () {
+        performSearch();
+      }, 80);
+    });
+
+    els.clearSearchBtn.addEventListener('click', function () {
+      els.searchInput.value = '';
+      performSearch();
+      els.searchInput.focus();
+    });
+
+    /* Level filter tabs */
+    els.levelTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        const level = tab.getAttribute('data-level') || 'ALL';
+        state.selectedLevel = level;
+        els.levelTabs.forEach(function (item) {
+          const active = item === tab;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', String(active));
+        });
+        updateSearchReadyStatus();
+        if (els.searchInput.value.trim().length > 0) {
+          performSearch();
+        }
+      });
+    });
+
+    /* Preview modal controls */
+    els.sizeTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        state.previewSize = tab.getAttribute('data-size') === 'a5' ? 'a5' : 'a6';
+        updateSizeTabsUI();
+        renderModalPreview();
+      });
+    });
+
+    els.closePreviewBtn.addEventListener('click', closePreviewModal);
+    els.cancelPreviewBtn.addEventListener('click', closePreviewModal);
+    els.previewModal.addEventListener('click', function (e) {
+      if (e.target === els.previewModal) {
+        closePreviewModal();
+      }
+    });
+
+    if (els.sharePdfBtn) {
+      els.sharePdfBtn.addEventListener('click', function () {
+        if (state.selectedStudent) {
+          shareAdmitCardPdf(state.selectedStudent, state.previewSize, els.sharePdfBtn);
+        }
+      });
+    }
+
+    if (els.downloadPdfBtn) {
+      els.downloadPdfBtn.addEventListener('click', function () {
+        if (state.selectedStudent) {
+          downloadAdmitCardPdf(state.selectedStudent, state.previewSize, els.downloadPdfBtn);
+        }
+      });
+    }
+
+    els.confirmPrintBtn.addEventListener('click', function () {
+      if (state.selectedStudent) {
+        printAdmitCard(state.selectedStudent, state.previewSize);
+      }
+    });
+
+    /* Hidden Admin Mode Trigger 2: Ctrl+Shift+A / Cmd+Shift+A */
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        if (els.adminModal.hidden) {
+          openAdminModal();
+        } else {
+          closeAdminModal();
+        }
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (!els.previewModal.hidden) {
+          closePreviewModal();
+        } else if (!els.adminModal.hidden) {
+          closeAdminModal();
+        }
+      }
+    });
+
+    /* Hidden Admin Mode Trigger 3: Triple-click on Footer Copyright */
+    els.copyrightTrigger.addEventListener('click', function () {
+      state.copyrightClicks += 1;
+      clearTimeout(state.copyrightClickTimer);
+      if (state.copyrightClicks >= 3) {
+        state.copyrightClicks = 0;
+        openAdminModal();
+      } else {
+        state.copyrightClickTimer = setTimeout(function () {
+          state.copyrightClicks = 0;
+        }, 900);
+      }
+    });
+
+    /* Admin modal controls */
+    els.closeAdminBtn.addEventListener('click', closeAdminModal);
+    els.adminModal.addEventListener('click', function (e) {
+      if (e.target === els.adminModal) {
+        closeAdminModal();
+      }
+    });
+
+    els.adminDropzone.addEventListener('click', function () {
+      els.adminCsvInput.click();
+    });
+
+    els.adminDropzone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        els.adminCsvInput.click();
+      }
+    });
+
+    els.adminCsvInput.addEventListener('change', function () {
+      if (els.adminCsvInput.files && els.adminCsvInput.files[0]) {
+        handleAdminCsvFile(els.adminCsvInput.files[0]);
+        els.adminCsvInput.value = '';
+      }
+    });
+
+    els.adminDropzone.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      els.adminDropzone.classList.add('is-dragover');
+    });
+
+    els.adminDropzone.addEventListener('dragleave', function () {
+      els.adminDropzone.classList.remove('is-dragover');
+    });
+
+    els.adminDropzone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      els.adminDropzone.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleAdminCsvFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    els.downloadTemplateBtn.addEventListener('click', downloadCsvTemplate);
+    els.resetDefaultBtn.addEventListener('click', resetToDefaultData);
+  }
+
+  /* ------------------------------------------------------------------------
+     Initialize App
+     ------------------------------------------------------------------------ */
+  async function init() {
+    bindEvents();
+    await loadInitialData();
+    checkAdminUrlTrigger();
+  }
+
+  init();
+})();
