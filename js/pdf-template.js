@@ -746,39 +746,39 @@
     ctx.restore();
 
     // Top cut guide label
-    drawScissorsIcon(ctx, 2.4, 1.5, 2.8, '#475569');
-    drawLeftText(ctx, 'แนวตัดขนาด A6 (100 × 140 มม. · 1/4 A4)', 6.0, 3.0, 2.3, '#475569', 500, FONT_HEADING);
-    drawRightText(ctx, 'วางข้างกระดาษ OMR', W - 2.4, 3.0, 2.3, '#475569', 600, FONT_HEADING);
+    drawScissorsIcon(ctx, 2.4, 1.3, 2.7, '#475569');
+    drawLeftText(ctx, 'แนวตัดขนาด A6 (100 × 140 มม. · 1/4 A4)', 5.9, 2.8, 2.25, '#475569', 500, FONT_HEADING);
+    drawRightText(ctx, 'วางข้างกระดาษ OMR', W - 2.4, 2.8, 2.25, '#475569', 600, FONT_HEADING);
 
     // Inner Card Frame
     const cardX = 2.6;
-    const cardY = 5.4;
+    const cardY = 5.0;
     const cardW = W - 5.2; // 96.8mm
-    const cardH = H - 8.0; // 132mm
+    const cardH = H - 7.2; // 132.8mm (bottom at 137.8mm, 1.7mm above dashed cut line)
     fillRoundRect(ctx, cardX, cardY, cardW, cardH, 2.2, '#FFFFFF');
 
-    // Header Band (12.8mm tall)
+    // Header Band (11.8mm tall)
     drawHeaderBand(ctx, {
       x: cardX,
       y: cardY,
       w: cardW,
-      h: 12.8,
+      h: 11.8,
       r: 2.0,
-      logoCx: cardX + 7.8,
-      logoR: 4.3,
-      titleX: cardX + 14.2,
-      titleSize: 3.45,
-      subSize: 2.3,
+      logoCx: cardX + 7.6,
+      logoR: 4.0,
+      titleX: cardX + 13.8,
+      titleSize: 3.4,
+      subSize: 2.2,
       subtitle: 'บัตรประจำตัวสอบ · ADMIT CARD',
       tagW: 11.2,
-      tagH: 5.8,
+      tagH: 5.4,
       tagText: 'A6',
-      tagFontSize: 2.65
+      tagFontSize: 2.6
     }, logoImg);
 
-    // Gold Session Ribbon (7.2mm tall)
-    const ribY = cardY + 12.8;
-    const ribH = 7.2;
+    // Gold Session Ribbon (6.6mm tall)
+    const ribY = cardY + 11.8;
+    const ribH = 6.6;
     ctx.fillStyle = '#FDF6E7';
     ctx.fillRect(mm(cardX), mm(ribY), mm(cardW), mm(ribH));
     ctx.strokeStyle = '#B87D14';
@@ -788,90 +788,90 @@
     ctx.lineTo(mm(cardX + cardW), mm(ribY + ribH));
     ctx.stroke();
 
-    setFont(ctx, 700, 2.35, FONT_HEADING);
-    const pillW = (ctx.measureText(info.roundShort).width / PX_PER_MM) + 4.4;
+    setFont(ctx, 700, 2.3, FONT_HEADING);
+    const pillW = (ctx.measureText(info.roundShort).width / PX_PER_MM) + 4.2;
     const pillX = cardX + 2.6;
-    const pillY = ribY + 1.3;
-    const pillH = 4.6;
+    const pillY = ribY + 1.1;
+    const pillH = 4.4;
     fillStrokeRoundRect(ctx, pillX, pillY, pillW, pillH, 1.1, '#B87D14', '#7A5109', 0.25);
-    drawCenterText(ctx, info.roundShort, pillX + pillW / 2, pillY + pillH / 2, 2.3, '#FFFFFF', 700, FONT_HEADING);
+    drawCenterText(ctx, info.roundShort, pillX + pillW / 2, pillY + pillH / 2, 2.25, '#FFFFFF', 700, FONT_HEADING);
 
-    drawLeftText(ctx, info.examDateShort, pillX + pillW + 2.0, ribY + ribH / 2, 2.55, '#072448', 600, FONT_HEADING);
-    drawRightText(ctx, student.mode, cardX + cardW - 2.8, ribY + ribH / 2, 2.55, '#072448', 600, FONT_HEADING);
+    drawLeftText(ctx, info.examDateShort, pillX + pillW + 2.0, ribY + ribH / 2, 2.5, '#072448', 600, FONT_HEADING);
+    drawRightText(ctx, student.mode, cardX + cardW - 2.8, ribY + ribH / 2, 2.5, '#072448', 600, FONT_HEADING);
 
     const bx = cardX + 2.6;
     const bw = cardW - 5.2; // 91.6mm
 
-    // 1) Student Identity Box
-    const stuY = ribY + ribH + 2.2;
-    const stuH = 13.0;
+    // 1) Student Identity Box (11.8mm tall)
+    const stuY = ribY + ribH + 1.8;
+    const stuH = 11.8;
     fillStrokeRoundRect(ctx, bx, stuY, bw, stuH, 1.5, '#F8FAFC', '#94A3B8', 0.35);
 
     const seatW = 13.0;
     const gradeW = 10.5;
-    const badgeH = 5.0;
-    const badgeY = stuY + 2.0;
+    const badgeH = 4.6;
+    const badgeY = stuY + 1.6;
     const seatX = bx + bw - seatW - 2.2;
     const gradeX = seatX - gradeW - 1.4;
 
     fillStrokeRoundRect(ctx, gradeX, badgeY, gradeW, badgeH, 1.0, '#FFFFFF', '#072448', 0.32);
-    drawCenterText(ctx, student.level, gradeX + gradeW / 2, badgeY + badgeH / 2, 2.45, '#072448', 700, FONT_HEADING);
+    drawCenterText(ctx, student.level, gradeX + gradeW / 2, badgeY + badgeH / 2, 2.4, '#072448', 700, FONT_HEADING);
 
     fillStrokeRoundRect(ctx, seatX, badgeY, seatW, badgeH, 1.0, '#FFFFFF', '#072448', 0.32);
-    drawCenterText(ctx, '#' + info.seatNo, seatX + seatW / 2, badgeY + badgeH / 2, 2.45, '#072448', 700, FONT_HEADING);
+    drawCenterText(ctx, '#' + info.seatNo, seatX + seatW / 2, badgeY + badgeH / 2, 2.4, '#072448', 700, FONT_HEADING);
 
     const nameMaxW = (gradeX - (bx + 2.6)) - 1.6;
-    drawFitLeftText(ctx, student.fullNameTh, bx + 2.6, stuY + 4.8, nameMaxW, 3.6, 2.5, '#072448', 700, FONT_HEADING);
+    drawFitLeftText(ctx, student.fullNameTh, bx + 2.6, stuY + 4.3, nameMaxW, 3.5, 2.5, '#072448', 700, FONT_HEADING);
     if (student.nameEn) {
-      drawFitLeftText(ctx, student.nameEn, bx + 2.6, stuY + 9.8, bw - 5.2, 2.55, 2.0, '#334155', 600, FONT_BODY);
+      drawFitLeftText(ctx, student.nameEn, bx + 2.6, stuY + 9.0, bw - 5.2, 2.45, 2.0, '#334155', 600, FONT_BODY);
     }
 
-    // 2) Compact Exam Date / Time / Venue Box
-    const venY = stuY + stuH + 2.0;
-    const venH = 15.8;
+    // 2) Compact Exam Date / Time / Venue Box (14.4mm tall)
+    const venY = stuY + stuH + 1.6;
+    const venH = 14.4;
     fillStrokeRoundRect(ctx, bx, venY, bw, venH, 1.5, '#FFFFFF', '#94A3B8', 0.35);
 
-    drawLeftText(ctx, 'วัน/เวลา:', bx + 2.4, venY + 3.6, 2.45, '#072448', 700, FONT_HEADING);
-    drawFitLeftText(ctx, info.examDateShort + ' · ' + info.examTime, bx + 15.2, venY + 3.6, bw - 17.5, 2.5, 2.0, '#0F172A', 500, FONT_BODY);
+    drawLeftText(ctx, 'วัน/เวลา:', bx + 2.4, venY + 3.2, 2.4, '#072448', 700, FONT_HEADING);
+    drawFitLeftText(ctx, info.examDateShort + ' · ' + info.examTime, bx + 15.2, venY + 3.2, bw - 17.5, 2.45, 1.9, '#0F172A', 500, FONT_BODY);
 
-    drawLeftText(ctx, info.isOnline ? 'ช่องทาง:' : 'สถานที่:', bx + 2.4, venY + 8.1, 2.45, '#072448', 700, FONT_HEADING);
-    drawFitLeftText(ctx, info.venueName, bx + 14.2, venY + 8.1, bw - 16.5, 2.5, 2.0, '#0F172A', 500, FONT_BODY);
+    drawLeftText(ctx, info.isOnline ? 'ช่องทาง:' : 'สถานที่:', bx + 2.4, venY + 7.3, 2.4, '#072448', 700, FONT_HEADING);
+    drawFitLeftText(ctx, info.venueName, bx + 14.2, venY + 7.3, bw - 16.5, 2.45, 1.9, '#0F172A', 500, FONT_BODY);
 
-    drawLeftText(ctx, 'หมายเหตุ:', bx + 2.4, venY + 12.6, 2.45, '#072448', 700, FONT_HEADING);
+    drawLeftText(ctx, 'หมายเหตุ:', bx + 2.4, venY + 11.4, 2.4, '#072448', 700, FONT_HEADING);
     const noteLine = info.isOnline
       ? 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศในไลน์กลุ่มสอบ PRE-TEST'
-      : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อน 10–15 นาที';
-    drawFitLeftText(ctx, noteLine, bx + 16.2, venY + 12.6, bw - 18.5, 2.45, 2.0, '#334155', 400, FONT_BODY);
+      : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
+    drawFitLeftText(ctx, noteLine, bx + 16.2, venY + 11.4, bw - 18.5, 2.4, 1.9, '#334155', 400, FONT_BODY);
 
-    // 3) OMR Guide & Big Exam Code Box
-    const omrY = venY + venH + 2.0;
-    const omrH = 60.4;
+    // 3) OMR Guide & Big Exam Code Box (64.2mm tall — generous space below row 9 before legend)
+    const omrY = venY + venH + 1.6;
+    const omrH = 64.2;
     drawOmrBlock(ctx, student.code, {
       x: bx,
       y: omrY,
       w: bw,
       h: omrH,
-      heroH: 13.0,
-      heroLabelSize: 2.45,
-      heroDigitSize: 5.8,
+      heroH: 11.8,
+      heroLabelSize: 2.35,
+      heroDigitSize: 5.4,
       heroDigitStep: 10.4,
       colOffsetLeft: 17.6,
       colStep: 12.2,
-      colHeaderSize: 2.1,
+      colHeaderSize: 2.05,
       digitBoxW: 7.4,
-      digitBoxH: 5.2,
-      digitBoxFontSize: 3.5,
-      rowTopPad: 2.2,
+      digitBoxH: 4.8,
+      digitBoxFontSize: 3.35,
+      rowTopPad: 2.4,
       rowStep: 3.25,
-      rowIdxSize: 2.15,
+      rowIdxSize: 2.1,
       bubbleR: 1.32,
       bubbleFontSize: 1.85,
-      legendSize: 2.15,
+      legendSize: 2.1,
       legendText: 'ฝนวงกลมทึบตามแบบด้วยดินสอ 2B ให้เข้มเต็มวง'
     });
 
-    // 4) Short 3-Line Desk Checklist
-    const chkY = omrY + omrH + 2.2;
+    // 4) Short 3-Line Desk Checklist (fits cleanly inside bottom frame at 137.8mm)
+    const chkY = omrY + omrH + 1.6;
     ctx.strokeStyle = '#CBD5E1';
     ctx.lineWidth = mm(0.3);
     ctx.beginPath();
@@ -879,7 +879,7 @@
     ctx.lineTo(mm(bx + bw), mm(chkY));
     ctx.stroke();
 
-    drawLeftText(ctx, 'ข้อควรจำก่อนเข้าสอบ', bx, chkY + 3.2, 2.55, '#072448', 700, FONT_HEADING);
+    drawLeftText(ctx, 'ข้อควรจำก่อนเข้าสอบ', bx, chkY + 2.9, 2.45, '#072448', 700, FONT_HEADING);
 
     const a6Lines = info.isOnline
       ? [
@@ -894,12 +894,12 @@
         ];
 
     for (let i = 0; i < a6Lines.length; i += 1) {
-      const ly = chkY + 6.9 + i * 3.75;
+      const ly = chkY + 6.5 + i * 3.6;
       ctx.beginPath();
       ctx.arc(mm(bx + 1.2), mm(ly - 0.1), mm(0.55), 0, Math.PI * 2);
       ctx.fillStyle = '#072448';
       ctx.fill();
-      drawFitLeftText(ctx, a6Lines[i], bx + 3.2, ly, bw - 3.4, 2.4, 1.9, '#0F172A', 500, FONT_BODY);
+      drawFitLeftText(ctx, a6Lines[i], bx + 3.2, ly, bw - 3.4, 2.3, 1.85, '#0F172A', 500, FONT_BODY);
     }
 
     // Outer solid card stroke on top

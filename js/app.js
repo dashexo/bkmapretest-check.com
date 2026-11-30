@@ -314,7 +314,7 @@
     if (isOnline) {
       roundName = 'รูปแบบออนไลน์ (Online · ' + stageLabel + ')';
       roundShort = 'Online · ' + stageLabel;
-      examTime = 'สอบออนไลน์ตามกำหนดการในไลน์กลุ่มสอบ PRE-TEST';
+      examTime = 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST';
       registerTime = 'เตรียมอุปกรณ์และตรวจสอบรหัส 6 หลักก่อนเริ่มสอบ 10–15 นาที';
       reviewTime = 'ติดตามรายละเอียดและประกาศผลผ่านไลน์กลุ่มสอบ PRE-TEST';
       venueName = VENUE_ONLINE_NAME;
@@ -328,12 +328,12 @@
       roundName = 'รอบเช้า (ป.4–ป.6 · On-site)';
       roundShort = 'รอบเช้า (ป.4–ป.6)';
       examTime = '10.00 - 14.30 น.';
-      registerTime = '09.45 - 10.00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
+      registerTime = 'ลงทะเบียนก่อนสอบ 10–15 นาที';
       reviewTime = 'ตามกำหนดการรอบเช้า 10.00 - 14.30 น.';
       venueName = VENUE_ONSITE_NAME;
       venueNote = VENUE_ONSITE_NOTE;
       timetable = [
-        { time: '09.45 - 10.00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
+        { time: 'ก่อนเวลาสอบ', detail: 'ลงทะเบียนก่อนสอบ 10–15 นาที (Free Seating เข้าก่อนนั่งก่อน)' },
         { time: '10.00 - 14.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบเช้า (ป.4–ป.6)' },
         { time: 'หลังสอบเสร็จ', detail: 'ตรวจสอบอุปกรณ์ให้ครบถ้วนและติดตามประกาศผลทาง LINE @bkma' }
       ];
@@ -341,12 +341,12 @@
       roundName = 'รอบบ่าย (ม.1–ม.3 · On-site)';
       roundShort = 'รอบบ่าย (ม.1–ม.3)';
       examTime = '15.00 - 19.30 น.';
-      registerTime = '14.45 - 15.00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
+      registerTime = 'ลงทะเบียนก่อนสอบ 10–15 นาที';
       reviewTime = 'ตามกำหนดการรอบบ่าย 15.00 - 19.30 น.';
       venueName = VENUE_ONSITE_NAME;
       venueNote = VENUE_ONSITE_NOTE;
       timetable = [
-        { time: '14.45 - 15.00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
+        { time: 'ก่อนเวลาสอบ', detail: 'ลงทะเบียนก่อนสอบ 10–15 นาที (Free Seating เข้าก่อนนั่งก่อน)' },
         { time: '15.00 - 19.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบบ่าย (ม.1–ม.3)' },
         { time: 'หลังสอบเสร็จ', detail: 'ตรวจสอบอุปกรณ์ให้ครบถ้วนและติดตามประกาศผลทาง LINE @bkma' }
       ];
@@ -1057,7 +1057,7 @@
             '<div class="admit-venue-compact">' +
               '<div class="admit-venue-line"><strong>วัน/เวลา:</strong> <span>' + escapeHtml(info.examDateShort + ' · ' + info.examTime) + '</span></div>' +
               '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
-              '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อน 10–15 นาที') + '</span></div>' +
+              '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที') + '</span></div>' +
             '</div>' +
 
             '<div class="omr-guide-box">' +
