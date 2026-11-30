@@ -21,8 +21,8 @@
   const VENUE_ONSITE_NAME = 'MCC Hall, The Mall Lifestore Ngamwongwan';
   const VENUE_ONSITE_NOTE = 'ห้องประชุมใหญ่ Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
   const VENUE_ONSITE_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=MCC+Hall+The+Mall+Lifestore+Ngamwongwan';
-  const VENUE_ONLINE_NAME = 'สอบออนไลน์ตามลิงก์ที่สถาบันจัดส่งทาง LINE @bkma';
-  const VENUE_ONLINE_NOTE = 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามลิงก์และคู่มือเข้าสอบทาง LINE @bkma';
+  const VENUE_ONLINE_NAME = 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST';
+  const VENUE_ONLINE_NOTE = 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศและคู่มือเข้าสอบในไลน์กลุ่มสอบ PRE-TEST';
 
   const DIGIT_COLORS = ['#004AAD', '#00738C', '#B87D14', '#072448', '#072448', '#072448'];
 
@@ -314,41 +314,41 @@
     if (isOnline) {
       roundName = 'รูปแบบออนไลน์ (Online · ' + stageLabel + ')';
       roundShort = 'Online · ' + stageLabel;
-      examTime = 'สอบออนไลน์ตามลิงก์ที่สถาบันจัดส่งทาง LINE @bkma';
+      examTime = 'สอบออนไลน์ตามกำหนดการในไลน์กลุ่มสอบ PRE-TEST';
       registerTime = 'เตรียมอุปกรณ์และตรวจสอบรหัส 6 หลักก่อนเริ่มสอบ 10–15 นาที';
-      reviewTime = 'ติดตามการเฉลยและประกาศผลผ่าน LINE @bkma';
+      reviewTime = 'ติดตามรายละเอียดและประกาศผลผ่านไลน์กลุ่มสอบ PRE-TEST';
       venueName = VENUE_ONLINE_NAME;
       venueNote = VENUE_ONLINE_NOTE;
       timetable = [
-        { time: 'ก่อนเวลาสอบ', detail: 'รับลิงก์เข้าสอบและคู่มือการใช้งานทาง LINE @bkma' },
-        { time: 'วันสอบ 10 ธ.ค. 69', detail: 'ทำข้อสอบออนไลน์ตามรอบเวลาที่สถาบันแจ้ง (3 ชั่วโมง)' },
+        { time: 'ก่อนเวลาสอบ', detail: 'รอรับคำชี้แจงและเตรียมความพร้อมในไลน์กลุ่มสอบ PRE-TEST' },
+        { time: 'วันสอบ 10 ธ.ค. 69', detail: 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST' },
         { time: 'หลังสอบเสร็จ', detail: 'ติดตามเฉลยแนวข้อสอบและประกาศผลผ่านช่องทางสถาบัน' }
       ];
     } else if (isPrimary) {
       roundName = 'รอบเช้า (ป.4–ป.6 · On-site)';
       roundShort = 'รอบเช้า (ป.4–ป.6)';
-      examTime = '11:00–14:00 น. (เฉลย 30 นาที ถึง 14:30 น.)';
-      registerTime = '10:45–11:00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
-      reviewTime = '14:00–14:30 น. (30 นาที)';
+      examTime = '10.00 - 14.30 น.';
+      registerTime = '09.45 - 10.00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
+      reviewTime = 'ตามกำหนดการรอบเช้า 10.00 - 14.30 น.';
       venueName = VENUE_ONSITE_NAME;
       venueNote = VENUE_ONSITE_NOTE;
       timetable = [
-        { time: '10:45–11:00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
-        { time: '11:00–14:00 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 (3 ชั่วโมง)' },
-        { time: '14:00–14:30 น.', detail: 'ช่วงเฉลยแนวข้อสอบและสรุปประเด็นสำคัญ (30 นาที)' }
+        { time: '09.45 - 10.00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
+        { time: '10.00 - 14.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบเช้า (ป.4–ป.6)' },
+        { time: 'หลังสอบเสร็จ', detail: 'ตรวจสอบอุปกรณ์ให้ครบถ้วนและติดตามประกาศผลทาง LINE @bkma' }
       ];
     } else {
       roundName = 'รอบบ่าย (ม.1–ม.3 · On-site)';
       roundShort = 'รอบบ่าย (ม.1–ม.3)';
-      examTime = '15:00–18:00 น. (เฉลย 30 นาที ถึง 18:30 น.)';
-      registerTime = '14:45–15:00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
-      reviewTime = '18:00–18:30 น. (30 นาที)';
+      examTime = '15.00 - 19.30 น.';
+      registerTime = '14.45 - 15.00 น. (ลงทะเบียนก่อนสอบ 10–15 นาที)';
+      reviewTime = 'ตามกำหนดการรอบบ่าย 15.00 - 19.30 น.';
       venueName = VENUE_ONSITE_NAME;
       venueNote = VENUE_ONSITE_NOTE;
       timetable = [
-        { time: '14:45–15:00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
-        { time: '15:00–18:00 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 (3 ชั่วโมง)' },
-        { time: '18:00–18:30 น.', detail: 'ช่วงเฉลยแนวข้อสอบและสรุปประเด็นสำคัญ (30 นาที)' }
+        { time: '14.45 - 15.00 น.', detail: 'ลงทะเบียนและเข้าห้องสอบ (Free Seating เข้าก่อนนั่งก่อน)' },
+        { time: '15.00 - 19.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบบ่าย (ม.1–ม.3)' },
+        { time: 'หลังสอบเสร็จ', detail: 'ตรวจสอบอุปกรณ์ให้ครบถ้วนและติดตามประกาศผลทาง LINE @bkma' }
       ];
     }
 
@@ -442,9 +442,9 @@
     }
 
     if (state.selectedLevel === 'ALL') {
-      els.searchStatusText.textContent = 'พร้อมค้นหาทันที — พิมพ์ชื่อจริง นามสกุล ชื่อภาษาอังกฤษ หรือรหัส 6 หลัก';
+      els.searchStatusText.textContent = 'พร้อมค้นหาทันที — พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)';
     } else {
-      els.searchStatusText.textContent = 'กำลังกรองเฉพาะระดับชั้น ' + state.selectedLevel + ' — พิมพ์ชื่อ นามสกุล หรือรหัส 6 หลักเพื่อค้นหา';
+      els.searchStatusText.textContent = 'กำลังกรองเฉพาะระดับชั้น ' + state.selectedLevel + ' — พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)';
     }
   }
 
@@ -908,7 +908,7 @@
             'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
             'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
             'ดินสอ 2B / ปากกา และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
-            'ติดตามลิงก์เข้าสอบและประกาศสำคัญทาง LINE @bkma ก่อนเวลาสอบ 10–15 นาที'
+            'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST กรุณาติดตามประกาศก่อนเวลาสอบ 10–15 นาที'
           ]
         : [
             'ดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา',
@@ -1007,8 +1007,8 @@
     const a6ChecklistLines = info.isOnline
       ? [
           'ตรวจสอบรหัส 6 หลักให้ตรงกับบัตรนี้ทุกครั้งก่อนส่งคำตอบ',
-          'เข้าลิงก์สอบออนไลน์ทาง LINE @bkma ก่อนเวลาสอบ 10–15 นาที',
-          'เตรียมอินเทอร์เน็ต อุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
+          'รอรับข้อสอบที่จัดส่งให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 10–15 นาที',
+          'เตรียมอินเทอร์เน็ตและอุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
         ]
       : [
           'ฝนรหัสสอบ 6 หลักตามแบบด้านบนด้วยดินสอ 2B (เตรียมดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา)',
@@ -1056,8 +1056,8 @@
 
             '<div class="admit-venue-compact">' +
               '<div class="admit-venue-line"><strong>วัน/เวลา:</strong> <span>' + escapeHtml(info.examDateShort + ' · ' + info.examTime) + '</span></div>' +
-              '<div class="admit-venue-line"><strong>สถานที่:</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
-              (info.isOnline ? '' : '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อน 10–15 นาที</span></div>') +
+              '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
+              '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อน 10–15 นาที') + '</span></div>' +
             '</div>' +
 
             '<div class="omr-guide-box">' +
