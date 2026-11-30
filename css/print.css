@@ -125,7 +125,7 @@
   }
 
   body.print-a6 .omr-guide-box {
-    padding: 1.6mm 2mm 1.4mm !important;
+    padding: 1.6mm 2mm 1.8mm !important;
   }
 
   body.print-a6 .omr-code-hero {
@@ -144,17 +144,19 @@
   }
 
   body.print-a6 .omr-svg {
-    max-width: 58mm !important;
+    max-width: 56mm !important;
   }
 
   body.print-a6 .omr-legend-note {
-    font-size: 6.6pt !important;
+    margin-top: 1.8mm !important;
+    font-size: 6.5pt !important;
   }
 
   body.print-a6 .admit-a6-checklist {
-    padding-top: 1.5mm !important;
-    font-size: 6.9pt !important;
-    line-height: 1.28 !important;
+    padding-top: 1.4mm !important;
+    padding-bottom: 0.8mm !important;
+    font-size: 6.7pt !important;
+    line-height: 1.32 !important;
   }
 
   body.print-a6 .admit-a6-checklist-title {
