@@ -62,12 +62,13 @@
       <div class="search-card-body">
         <div class="hero-header">
           <span class="project-badge">
-            <img src="assets/logo.png" alt="BKMA Logo" class="project-badge-logo" onerror="this.classList.add('img-missing')">
+            <img src="assets/logo.png" alt="BKMA Logo" class="project-badge-logo"
+              onerror="this.classList.add('img-missing')">
             <span>BAANKRUMOD PRE-TEST 2027</span>
           </span>
           <h1 id="page-heading" class="hero-title">ตรวจสอบเลขประจำตัวสอบ 6 หลัก</h1>
-          <p class="hero-subtitle">ค้นหาด้วยชื่อจริง นามสกุล ชื่อภาษาอังกฤษ หรือรหัสประจำตัวสอบ 6 หลัก
-            เพื่อดูรายละเอียดรอบสอบและพิมพ์บัตรประจำตัวสอบ</p>
+          <p class="hero-subtitle">ค้นหาด้วยการพิมพ์ ชื่อจริง หรือ นามสกุล
+            (ได้ทั้งภาษาไทยและภาษาอังกฤษ)<br>เพื่อดูรายละเอียดรอบสอบและพิมพ์บัตรประจำตัวสอบ</p>
         </div>
 
         <!-- Level Filter Tabs -->
@@ -87,15 +88,15 @@
 
         <!-- Search Form -->
         <form id="search-form" class="search-form" novalidate>
-          <label for="search-input" class="sr-only">ค้นหาชื่อ นามสกุล หรือรหัสสอบ 6 หลัก</label>
+          <label for="search-input" class="sr-only">พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)</label>
           <div class="search-input-wrap">
             <svg class="icon search-leading-icon" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
             <input type="search" id="search-input" class="search-input"
-              placeholder="พิมพ์ชื่อจริง นามสกุล ชื่อภาษาอังกฤษ หรือรหัส 6 หลัก..." autocomplete="off"
-              spellcheck="false" inputmode="search">
+              placeholder="พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)" autocomplete="off" spellcheck="false"
+              inputmode="search">
             <button type="button" id="clear-search-btn" class="clear-btn" aria-label="ล้างคำค้นหา" hidden>
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M18 6 6 18" />
@@ -251,8 +252,8 @@
               <span class="session-tag tag-blue">รอบเช้า · On-site</span>
               <span class="session-grade">ป.4–ป.6</span>
             </div>
-            <p class="session-time">สอบ 11:00–14:00 น.</p>
-            <p class="session-note">เฉลย 30 นาที ถึง 14:30 น.</p>
+            <p class="session-time">10.00 - 14.30 น.</p>
+            <p class="session-note">ประถมปลาย · ลงทะเบียนก่อนสอบ 10–15 นาที</p>
           </div>
 
           <div class="session-box session-afternoon">
@@ -260,8 +261,8 @@
               <span class="session-tag tag-navy">รอบบ่าย · On-site</span>
               <span class="session-grade">ม.1–ม.3</span>
             </div>
-            <p class="session-time">สอบ 15:00–18:00 น.</p>
-            <p class="session-note">เฉลย 30 นาที ถึง 18:30 น.</p>
+            <p class="session-time">15.00 - 19.30 น.</p>
+            <p class="session-note">มัธยมต้น · ลงทะเบียนก่อนสอบ 10–15 นาที</p>
           </div>
 
           <div class="session-box session-online">
@@ -269,8 +270,8 @@
               <span class="session-tag tag-gold">Online · ทุกระดับชั้น</span>
               <span class="session-grade">ป.4–ม.3</span>
             </div>
-            <p class="session-time">สอบออนไลน์ตามลิงก์สถาบัน</p>
-            <p class="session-note">จัดส่งลิงก์เข้าสอบทาง LINE @bkma</p>
+            <p class="session-time">จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST</p>
+            <p class="session-note">ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศในไลน์กลุ่มสอบ PRE-TEST</p>
           </div>
         </div>
       </section>
@@ -289,8 +290,7 @@
       </div>
 
       <div class="footer-contacts">
-        <a href="https://www.facebook.com/baankrumod1" target="_blank" rel="noopener noreferrer"
-          class="contact-pill">
+        <a href="https://www.facebook.com/baankrumod1" target="_blank" rel="noopener noreferrer" class="contact-pill">
           <img src="assets/Facebook_Logo_(2019).png" alt="Facebook" class="social-icon"
             onerror="this.classList.add('img-missing')">
           <span>Baankrumod Academy</span>
@@ -373,7 +373,8 @@
             <path d="M12 16v-4" />
             <path d="M12 8h.01" />
           </svg>
-          <span>กำลังเปิดผ่านแอป LINE / Facebook — หากกดดาวน์โหลด PDF ไม่ติด แนะนำกดปุ่ม “แชร์ส่งไฟล์ PDF” หรือแตะค้างที่รูปบัตรด้านล่างเพื่อบันทึกรูปภาพ หรือเลือก “เปิดใน Safari / Chrome”</span>
+          <span>กำลังเปิดผ่านแอป LINE / Facebook — หากกดดาวน์โหลด PDF ไม่ติด แนะนำกดปุ่ม “แชร์ส่งไฟล์ PDF”
+            หรือแตะค้างที่รูปบัตรด้านล่างเพื่อบันทึกรูปภาพ หรือเลือก “เปิดใน Safari / Chrome”</span>
         </div>
         <div id="modal-card-preview" class="preview-stage"></div>
       </div>
@@ -384,7 +385,8 @@
           <path d="M12 16v-4" />
           <path d="M12 8h.01" />
         </svg>
-        <span>ดาวน์โหลดไฟล์ PDF (หน้า A4 แนวตั้ง) ส่งร้านพิมพ์ หรือแตะค้างที่รูปบัตรบนมือถือเพื่อบันทึกรูปภาพได้ทันที</span>
+        <span>ดาวน์โหลดไฟล์ PDF (หน้า A4 แนวตั้ง) ส่งร้านพิมพ์
+          หรือแตะค้างที่รูปบัตรบนมือถือเพื่อบันทึกรูปภาพได้ทันที</span>
       </div>
 
       <div class="modal-footer">
@@ -472,7 +474,7 @@
             <strong id="stat-onsite" class="stat-value">0</strong>
           </div>
           <div class="stat-box stat-online">
-            <span class="stat-label">Online (LINE @bkma)</span>
+            <span class="stat-label">Online (ไลน์กลุ่มสอบ PRE-TEST)</span>
             <strong id="stat-online" class="stat-value">0</strong>
           </div>
         </div>
