@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#004AAD">
+  <meta name="theme-color" content="#F2F2F7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
@@ -19,270 +19,181 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261130">
-  <link rel="stylesheet" href="css/print.css?v=20261130">
+  <link rel="stylesheet" href="css/styles.css?v=20261201e">
+  <link rel="stylesheet" href="css/print.css?v=20261201e">
 </head>
 
 <body>
-  <!-- Top Navigation Bar -->
-  <header class="navbar no-print">
+  <!-- Subtle Ambient Mesh Backdrop -->
+  <div class="ambient-mesh no-print" aria-hidden="true"></div>
+
+  <!-- Minimal iOS 27 Sticky Top Bar -->
+  <header id="site-navbar" class="navbar no-print">
     <div class="navbar-inner">
-      <a href="./" class="brand" aria-label="BAANKRUMOD PRE-TEST 2027">
+      <a href="./" id="brand-home-link" class="brand" aria-label="Pre-Test 2027">
         <div class="brand-logo-wrap">
           <img src="assets/logo.png" alt="Baankrumod Academy Logo" class="brand-logo"
             onerror="this.classList.add('img-missing')">
           <span class="brand-logo-fallback" aria-hidden="true">BKMA</span>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">BAANKRUMOD PRE-TEST 2027</span>
-          <span class="brand-subtitle">ระบบตรวจสอบเลขประจำตัวสอบและพิมพ์บัตรเข้าสอบ</span>
-        </div>
+        <span class="brand-title">Pre-Test 2027</span>
       </a>
-      <div class="navbar-meta">
-        <span class="exam-date-pill">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect width="18" height="18" x="3" y="4" rx="2" />
-            <line x1="16" x2="16" y1="2" y2="6" />
-            <line x1="8" x2="8" y1="2" y2="6" />
-            <line x1="3" x2="21" y1="10" y2="10" />
-          </svg>
-          <span>วันสอบ 10 ธ.ค. 2569</span>
-        </span>
-      </div>
+      <a href="https://line.me/R/ti/p/@bkma" target="_blank" rel="noopener noreferrer" class="nav-contact-pill"
+        aria-label="ติดต่อ LINE @bkma">
+        <span>ติดต่อ @bkma</span>
+      </a>
     </div>
   </header>
 
-  <!-- Main Content -->
+  <!-- Main Content (Open Apple Spotlight + iOS Settings Grouped Layout) -->
   <main class="main-container no-print">
-    <!-- Primary Centered Search Card -->
-    <section class="card search-card" aria-labelledby="page-heading">
-      <div class="card-accent-bar" aria-hidden="true"></div>
-      <div class="search-card-body">
-        <div class="hero-header">
-          <span class="project-badge">
-            <img src="assets/logo.png" alt="BKMA Logo" class="project-badge-logo"
-              onerror="this.classList.add('img-missing')">
-            <span>BAANKRUMOD PRE-TEST 2027</span>
-          </span>
-          <h1 id="page-heading" class="hero-title">ตรวจสอบเลขประจำตัวสอบ 6 หลัก</h1>
-          <p class="hero-subtitle">ค้นหาด้วยการพิมพ์ ชื่อจริง หรือ นามสกุล
-            (ได้ทั้งภาษาไทยและภาษาอังกฤษ)<br>เพื่อดูรายละเอียดรอบสอบและพิมพ์บัตรประจำตัวสอบ</p>
+    <!-- Hero & Spotlight Search Directly on Clean System Background -->
+    <section class="hero-search-section" aria-labelledby="page-heading">
+      <div class="hero-header">
+        <div class="hero-status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>สอบวันพฤหัสบดีที่ 10 ธ.ค. 69</span>
         </div>
+        <h1 id="page-heading" class="hero-title">ตรวจสอบเลขประจำตัวสอบ 6 หลัก</h1>
+        <p class="hero-subtitle">ค้นหาด้วยการพิมพ์ ชื่อจริง หรือ นามสกุล
+          (ได้ทั้งภาษาไทยและภาษาอังกฤษ)<br>เพื่อดูรายละเอียดรอบสอบและพิมพ์บัตรประจำตัวสอบ</p>
+      </div>
 
-        <!-- Level Filter Tabs -->
-        <div class="filter-bar">
-          <span class="filter-label">กรองตามระดับชั้น</span>
-          <div class="level-tabs" role="tablist" aria-label="เลือกระดับชั้น">
-            <button type="button" class="level-tab is-active" role="tab" aria-selected="true"
-              data-level="ALL">ทั้งหมด</button>
-            <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ป.4">ป.4</button>
-            <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ป.5">ป.5</button>
-            <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ป.6">ป.6</button>
-            <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ม.1">ม.1</button>
-            <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ม.2">ม.2</button>
-            <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ม.3">ม.3</button>
-          </div>
-        </div>
-
-        <!-- Search Form -->
-        <form id="search-form" class="search-form" novalidate>
-          <label for="search-input" class="sr-only">พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)</label>
-          <div class="search-input-wrap">
-            <svg class="icon search-leading-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <input type="search" id="search-input" class="search-input"
-              placeholder="พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)" autocomplete="off" spellcheck="false"
-              inputmode="search">
-            <button type="button" id="clear-search-btn" class="clear-btn" aria-label="ล้างคำค้นหา" hidden>
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
-          </div>
-          <button type="submit" id="search-submit-btn" class="btn btn-primary search-submit-btn">
+      <!-- Floating Liquid Glass Pill Search Bar -->
+      <form id="search-form" class="search-form" novalidate>
+        <label for="search-input" class="sr-only">พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)</label>
+        <div class="search-input-wrap">
+          <svg class="icon search-leading-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="search-input" class="search-input"
+            placeholder="พิมพ์ชื่อจริง หรือ นามสกุล (ภาษาไทย / ภาษาอังกฤษ)" autocomplete="off" spellcheck="false"
+            inputmode="search">
+          <button type="button" id="clear-search-btn" class="clear-btn" aria-label="ล้างคำค้นหา" hidden>
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
             </svg>
+          </button>
+          <button type="submit" id="search-submit-btn" class="search-inline-btn" aria-label="ค้นหา">
             <span>ค้นหา</span>
           </button>
-        </form>
+        </div>
+      </form>
 
-        <div id="search-status" class="search-status" aria-live="polite">
-          <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 16v-4" />
-            <path d="M12 8h.01" />
-          </svg>
-          <span id="search-status-text">กำลังโหลดรายชื่อผู้เข้าสอบ...</span>
+      <!-- Sliding Pill Grade Filter (iOS Segmented Control) -->
+      <div class="filter-bar">
+        <div class="level-tabs" id="level-tabs" role="tablist" aria-label="เลือกระดับชั้น">
+          <span class="level-tabs-indicator" id="level-tabs-indicator" aria-hidden="true"></span>
+          <button type="button" class="level-tab is-active" role="tab" aria-selected="true"
+            data-level="ALL">ทั้งหมด</button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ป.4">ป.4</button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ป.5">ป.5</button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ป.6">ป.6</button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ม.1">ม.1</button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ม.2">ม.2</button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-level="ม.3">ม.3</button>
         </div>
       </div>
+
+      <span id="search-status-text" class="sr-only" aria-live="polite">กำลังโหลดรายชื่อผู้เข้าสอบ...</span>
     </section>
 
     <!-- Dynamic Search Results Area -->
     <section id="results-section" class="results-section" aria-live="polite" hidden></section>
 
-    <!-- Information Cards Grid -->
-    <div class="info-sections">
-      <!-- 6-Digit Exam Code Structure -->
-      <section class="card info-card" aria-labelledby="code-guide-heading">
-        <div class="info-card-header">
-          <div class="info-icon-badge badge-primary">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="4" x2="20" y1="9" y2="9" />
-              <line x1="4" x2="20" y1="15" y2="15" />
-              <line x1="10" x2="8" y1="3" y2="21" />
-              <line x1="16" x2="14" y1="3" y2="21" />
-            </svg>
-          </div>
-          <div>
-            <h2 id="code-guide-heading" class="info-card-title">โครงสร้างรหัสประจำตัวสอบ 6 หลัก</h2>
-            <p class="info-card-subtitle">ความหมายของตัวเลขแต่ละหลักสำหรับใช้ฝนบนกระดาษคำตอบ OMR</p>
-          </div>
+    <!-- Exam Schedule: Single iOS Settings Inset Grouped List -->
+    <section class="ios-group-section" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading" class="ios-group-header">กำหนดการสอบ</h2>
+      <div class="ios-grouped-list">
+        <div class="ios-list-row">
+          <span class="ios-row-lead">
+            <span class="ios-squircle-icon ios-icon-blue" aria-hidden="true">
+              <svg class="icon-ios" viewBox="0 0 24 24">
+                <rect width="18" height="18" x="3" y="4" rx="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+              </svg>
+            </span>
+            <span class="ios-row-label">วันสอบ</span>
+          </span>
+          <span class="ios-row-value">พฤ. 10 ธ.ค. 69</span>
         </div>
-
-        <div class="code-sample-strip" aria-label="ตัวอย่างโครงสร้างรหัส 6 หลัก">
-          <div class="sample-digit-group">
-            <span class="sample-box box-d1">1</span>
-            <span class="sample-caption">หลักที่ 1</span>
-          </div>
-          <div class="sample-digit-group">
-            <span class="sample-box box-d2">6</span>
-            <span class="sample-caption">หลักที่ 2</span>
-          </div>
-          <div class="sample-digit-group">
-            <span class="sample-box box-d3">1</span>
-            <span class="sample-caption">หลักที่ 3</span>
-          </div>
-          <div class="sample-digit-group sample-group-seat">
-            <div class="sample-seat-boxes">
-              <span class="sample-box box-d4">0</span>
-              <span class="sample-box box-d4">4</span>
-              <span class="sample-box box-d4">5</span>
-            </div>
-            <span class="sample-caption">หลักที่ 4–6</span>
-          </div>
+        <div class="ios-list-row">
+          <span class="ios-row-lead">
+            <span class="ios-squircle-icon ios-icon-gold" aria-hidden="true">
+              <svg class="icon-ios" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </span>
+            <span class="ios-row-label">รอบเช้า (ป.4–ป.6)</span>
+          </span>
+          <span class="ios-row-value">10.00 - 14.30 น.</span>
         </div>
-
-        <ul class="code-legend-list">
-          <li class="code-legend-item">
-            <span class="legend-dot dot-d1" aria-hidden="true"></span>
-            <div class="legend-content">
-              <strong>หลักที่ 1 (ช่วงชั้น):</strong> 1 = ประถมปลาย, 2 = มัธยมต้น
-            </div>
-          </li>
-          <li class="code-legend-item">
-            <span class="legend-dot dot-d2" aria-hidden="true"></span>
-            <div class="legend-content">
-              <strong>หลักที่ 2 (ระดับชั้น):</strong> 1–3 = ม.1–ม.3, 4–6 = ป.4–ป.6
-            </div>
-          </li>
-          <li class="code-legend-item">
-            <span class="legend-dot dot-d3" aria-hidden="true"></span>
-            <div class="legend-content">
-              <strong>หลักที่ 3 (รูปแบบการสอบ):</strong> 1 = On-site, 2 = Online
-            </div>
-          </li>
-          <li class="code-legend-item">
-            <span class="legend-dot dot-d4" aria-hidden="true"></span>
-            <div class="legend-content">
-              <strong>หลักที่ 4–6 (ลำดับที่นั่ง):</strong> 001–999 เรียง ก–ฮ แยกชุดใหม่ 12 กลุ่ม
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Real Exam Schedule & Venue Card -->
-      <section class="card info-card" aria-labelledby="schedule-heading">
-        <div class="info-card-header">
-          <div class="info-icon-badge badge-teal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-          </div>
-          <div>
-            <h2 id="schedule-heading" class="info-card-title">กำหนดการและสนามสอบจริง</h2>
-            <p class="info-card-subtitle">วันพฤหัสบดีที่ 10 ธันวาคม 2569 (10 ธ.ค. 69)</p>
-          </div>
+        <div class="ios-list-row">
+          <span class="ios-row-lead">
+            <span class="ios-squircle-icon ios-icon-navy" aria-hidden="true">
+              <svg class="icon-ios" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <span class="ios-row-label">รอบบ่าย (ม.1–ม.3)</span>
+          </span>
+          <span class="ios-row-value">15.00 - 19.30 น.</span>
         </div>
-
-        <div class="venue-highlight">
-          <div class="venue-highlight-row">
-            <div class="venue-highlight-info">
-              <div class="venue-highlight-title">
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
-                  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
-                  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
-                  <path d="M10 6h4" />
-                  <path d="M10 10h4" />
-                  <path d="M10 14h4" />
-                  <path d="M10 18h4" />
-                </svg>
-                <span>สนามสอบ On-site: MCC Hall, The Mall Lifestore Ngamwongwan</span>
-              </div>
-              <p class="venue-highlight-desc">ห้องประชุมใหญ่ Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที
-              </p>
-            </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=MCC+Hall+The+Mall+Lifestore+Ngamwongwan"
-              target="_blank" rel="noopener noreferrer" class="map-link-btn">
-              <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="ios-list-row">
+          <span class="ios-row-lead">
+            <span class="ios-squircle-icon ios-icon-teal" aria-hidden="true">
+              <svg class="icon-ios" viewBox="0 0 24 24">
+                <path
+                  d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" />
+              </svg>
+            </span>
+            <span class="ios-row-label">ออนไลน์</span>
+          </span>
+          <span class="ios-row-value">จัดส่งข้อสอบในไลน์กลุ่ม PRE-TEST</span>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=MCC+Hall+The+Mall+Lifestore+Ngamwongwan"
+          target="_blank" rel="noopener noreferrer" class="ios-list-row ios-list-row-link">
+          <span class="ios-row-lead">
+            <span class="ios-squircle-icon ios-icon-mint" aria-hidden="true">
+              <svg class="icon-ios" viewBox="0 0 24 24">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span>เปิดแผนที่ Google Maps</span>
-              <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 3h6v6" />
-                <path d="M10 14 21 3" />
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="session-grid">
-          <div class="session-box session-morning">
-            <div class="session-box-top">
-              <span class="session-tag tag-blue">รอบเช้า · On-site</span>
-              <span class="session-grade">ป.4–ป.6</span>
-            </div>
-            <p class="session-time">10.00 - 14.30 น.</p>
-            <p class="session-note">ประถมปลาย · ลงทะเบียนก่อนสอบ 10–15 นาที</p>
-          </div>
-
-          <div class="session-box session-afternoon">
-            <div class="session-box-top">
-              <span class="session-tag tag-navy">รอบบ่าย · On-site</span>
-              <span class="session-grade">ม.1–ม.3</span>
-            </div>
-            <p class="session-time">15.00 - 19.30 น.</p>
-            <p class="session-note">มัธยมต้น · ลงทะเบียนก่อนสอบ 10–15 นาที</p>
-          </div>
-
-          <div class="session-box session-online">
-            <div class="session-box-top">
-              <span class="session-tag tag-gold">Online · ทุกระดับชั้น</span>
-              <span class="session-grade">ป.4–ม.3</span>
-            </div>
-            <p class="session-time">จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST</p>
-            <p class="session-note">ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศในไลน์กลุ่มสอบ PRE-TEST</p>
-          </div>
-        </div>
-      </section>
-    </div>
+            </span>
+            <span class="ios-row-label">สถานที่ (On-site)</span>
+          </span>
+          <span class="ios-row-value ios-row-value-link">
+            <span>MCC Hall เดอะมอลล์ งามวงศ์วาน</span>
+            <svg class="icon icon-xs ios-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </span>
+        </a>
+      </div>
+      <p class="ios-group-footer">ลงทะเบียนก่อนสอบ 10–15 นาที · ห้องสอบ Free Seating เข้าก่อนนั่งก่อน</p>
+    </section>
   </main>
 
-  <!-- Site Footer -->
+  <!-- Light iOS 27 Liquid Glass Footer -->
   <footer class="site-footer no-print">
     <div class="footer-inner">
       <div class="footer-achievement">
-        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="8" r="6" />
           <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
         </svg>
@@ -297,13 +208,13 @@
         </a>
 
         <a href="https://line.me/R/ti/p/@bkma" target="_blank" rel="noopener noreferrer" class="contact-pill">
-          <img src="assets/LINE_New_App_Icon_(2020-12).png" alt="LINE" class="social-icon"
+          <img src="assets/LINE_New_App_Icon_(2020-12).png" alt="LINE" class="social-icon social-icon-line"
             onerror="this.classList.add('img-missing')">
           <span>LINE: @bkma</span>
         </a>
 
         <div class="contact-pill contact-phones">
-          <svg class="icon icon-sm phone-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="icon icon-xs phone-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
@@ -326,7 +237,7 @@
         </a>
       </div>
 
-      <p id="copyright-trigger" class="footer-copyright">
+      <p class="footer-copyright">
         &copy; 2026 Baankrumod Academy &middot; BAANKRUMOD PRE-TEST 2027. All rights reserved.
       </p>
     </div>
@@ -336,6 +247,7 @@
   <div id="preview-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true"
     aria-labelledby="preview-modal-title" hidden>
     <div class="modal-panel modal-preview-panel">
+      <div class="sheet-grabber" aria-hidden="true"><span></span></div>
       <div class="modal-header">
         <div class="modal-title-group">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -425,6 +337,7 @@
   <div id="admin-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true"
     aria-labelledby="admin-modal-title" hidden>
     <div class="modal-panel modal-admin-panel">
+      <div class="sheet-grabber" aria-hidden="true"><span></span></div>
       <div class="modal-header admin-modal-header">
         <div class="modal-title-group">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -540,8 +453,8 @@
   <!-- Dedicated Print Container (Visible ONLY during @media print) -->
   <div id="print-area" class="print-area" aria-hidden="true"></div>
 
-  <script src="js/pdf-template.js?v=20261130" defer></script>
-  <script src="js/app.js?v=20261130" defer></script>
+  <script src="js/pdf-template.js?v=20261201e" defer></script>
+  <script src="js/app.js?v=20261201e" defer></script>
 </body>
 
 </html>
