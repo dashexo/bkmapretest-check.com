@@ -51,9 +51,14 @@
     copy: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
     check: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
     calendar: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+    calendarIos: '<svg class="icon-ios" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+    sunIos: '<svg class="icon-ios" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
     clock: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    clockIos: '<svg class="icon-ios" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
     mapPin: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    mapPinIos: '<svg class="icon-ios" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
     laptop: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
+    laptopIos: '<svg class="icon-ios" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
     eye: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
     printer: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>',
     scissors: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>',
@@ -77,22 +82,23 @@
     selectedStudent: null,
     fromMatchList: false,
     previewSize: 'a6',
-    debounceTimer: null,
-    copyrightClicks: 0,
-    copyrightClickTimer: null
+    debounceTimer: null
   };
 
   /* ------------------------------------------------------------------------
      DOM References
      ------------------------------------------------------------------------ */
   const els = {
+    navbar: document.getElementById('site-navbar'),
+    brandHomeLink: document.getElementById('brand-home-link'),
     searchForm: document.getElementById('search-form'),
     searchInput: document.getElementById('search-input'),
     clearSearchBtn: document.getElementById('clear-search-btn'),
     searchStatusText: document.getElementById('search-status-text'),
+    levelTabsWrap: document.getElementById('level-tabs'),
+    levelTabsIndicator: document.getElementById('level-tabs-indicator'),
     levelTabs: document.querySelectorAll('.level-tab'),
     resultsSection: document.getElementById('results-section'),
-    copyrightTrigger: document.getElementById('copyright-trigger'),
 
     previewModal: document.getElementById('preview-modal'),
     closePreviewBtn: document.getElementById('close-preview-btn'),
@@ -436,6 +442,9 @@
   }
 
   function updateSearchReadyStatus() {
+    if (!els.searchStatusText) {
+      return;
+    }
     if (state.students.length === 0) {
       els.searchStatusText.textContent = 'ยังไม่มีรายชื่อในระบบ';
       return;
@@ -521,34 +530,29 @@
 
   function renderMatchList(matches) {
     const visible = matches.slice(0, MAX_LIST_RESULTS);
-    const rowsHtml = visible.map(function (student) {
-      const modeClass = student.decoded.isOnline ? 'tag-gold' : 'tag-blue';
+    const rowsHtml = visible.map(function (student, idx) {
       return (
-        '<button type="button" class="match-row" data-code="' + escapeHtml(student.code) + '">' +
+        '<button type="button" class="match-row stagger-item" style="--stagger-i:' + Math.min(idx, 8) + '" data-code="' + escapeHtml(student.code) + '">' +
           '<div class="match-row-info">' +
             '<span class="match-row-name">' + escapeHtml(student.fullNameTh) + '</span>' +
-            '<span class="match-row-en">' + escapeHtml(student.nameEn || '-') + '</span>' +
+            '<span class="match-row-en">' + escapeHtml((student.nameEn ? student.nameEn + ' · ' : '') + student.level + ' · ' + student.mode) + '</span>' +
           '</div>' +
           '<div class="match-row-meta">' +
-            '<span class="session-tag ' + modeClass + '">' + escapeHtml(student.level + ' · ' + student.mode) + '</span>' +
             '<span class="match-code-pill">' + escapeHtml(student.code) + '</span>' +
-            ICONS.chevronRight +
+            '<span class="ios-chevron">' + ICONS.chevronRight + '</span>' +
           '</div>' +
         '</button>'
       );
     }).join('');
 
     const overflowNote = matches.length > MAX_LIST_RESULTS
-      ? '<p class="search-status">แสดง ' + MAX_LIST_RESULTS + ' รายการแรกจากทั้งหมด ' + matches.length + ' รายการ กรุณาพิมพ์ชื่อหรือนามสกุลเพิ่มเติมเพื่อเจาะจงรายชื่อ</p>'
+      ? '<p class="ios-group-footer">แสดง ' + MAX_LIST_RESULTS + ' รายการแรกจากทั้งหมด ' + matches.length + ' รายการ พิมพ์ชื่อหรือนามสกุลเพิ่มเพื่อกรองให้แคบลง</p>'
       : '';
 
     els.resultsSection.innerHTML =
-      '<div class="card match-list-card animate-fade-slide">' +
+      '<div class="match-list-wrap animate-fade-slide">' +
         '<div class="match-list-header">' +
-          '<h2 class="match-list-title">' +
-            ICONS.users +
-            '<span>กรุณาคลิกเลือกรายชื่อผู้เข้าสอบ</span>' +
-          '</h2>' +
+          '<h2 class="match-list-title">เลือกรายชื่อผู้เข้าสอบ</h2>' +
           '<span class="match-count-pill">พบ ' + matches.length + ' รายการ</span>' +
         '</div>' +
         '<div class="match-list">' + rowsHtml + '</div>' +
@@ -575,123 +579,118 @@
 
   function renderStudentResultCard(student, showBackBtn) {
     const info = student.decoded;
-    const digitLabels = ['ช่วงชั้น', 'ระดับชั้น', 'รูปแบบ', 'ที่นั่ง', 'ที่นั่ง', 'ที่นั่ง'];
-    const digitTilesHtml = info.digits.map(function (digit, index) {
-      return (
-        '<div class="digit-tile-wrap">' +
-          '<span class="digit-tile digit-pos-' + (index + 1) + '">' + escapeHtml(digit) + '</span>' +
-          '<span class="digit-pos-label">' + digitLabels[index] + '</span>' +
-        '</div>'
-      );
-    }).join('');
-
-    const modeBadgeClass = info.isOnline ? 'pill-online' : 'pill-onsite';
-    const venueIcon = info.isOnline ? ICONS.laptop : ICONS.mapPin;
+    const accentClass = info.isOnline ? 'wallet-accent-online' : 'wallet-accent-onsite';
+    const modePillClass = info.isOnline ? 'wallet-pill-online' : 'wallet-pill-onsite';
     const backBtnHtml = showBackBtn
-      ? '<button type="button" id="back-to-matches-btn" class="btn btn-secondary back-to-list-btn">' +
+      ? '<button type="button" id="back-to-matches-btn" class="back-to-list-btn">' +
           ICONS.chevronLeft +
-          '<span>กลับไปดูรายชื่อที่ค้นพบ (' + state.currentMatches.length + ' รายการ)</span>' +
+          '<span>กลับไปดูรายชื่อที่ค้นพบ (' + state.currentMatches.length + ')</span>' +
         '</button>'
       : '';
 
-    els.resultsSection.innerHTML =
-      '<article class="card result-card animate-fade-slide">' +
-        '<div class="result-top-bar">' +
-          '<div class="result-student-identity">' +
-            '<span class="result-label">ข้อมูลผู้เข้าสอบ BAANKRUMOD PRE-TEST 2027</span>' +
-            '<h2 class="result-name-th">' + escapeHtml(student.fullNameTh) + '</h2>' +
-            (student.nameEn ? '<p class="result-name-en">' + escapeHtml(student.nameEn) + '</p>' : '') +
+    const digitTilesHtml = info.digits.map(function (digit) {
+      return '<span class="wallet-digit-tile">' + escapeHtml(digit) + '</span>';
+    }).join('');
+
+    const timeIconHtml = info.isOnline
+      ? '<span class="ios-squircle-icon ios-icon-teal" aria-hidden="true">' + ICONS.laptopIos + '</span>'
+      : info.isPrimary
+        ? '<span class="ios-squircle-icon ios-icon-gold" aria-hidden="true">' + ICONS.sunIos + '</span>'
+        : '<span class="ios-squircle-icon ios-icon-navy" aria-hidden="true">' + ICONS.clockIos + '</span>';
+
+    const venueRowHtml = info.isOnline
+      ? '<div class="wallet-detail-row">' +
+          '<span class="wallet-detail-lead">' +
+            '<span class="ios-squircle-icon ios-icon-teal" aria-hidden="true">' + ICONS.laptopIos + '</span>' +
+            '<span class="wallet-detail-label">ช่องทาง</span>' +
+          '</span>' +
+          '<div class="wallet-detail-right">' +
+            '<span class="wallet-detail-value">จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST</span>' +
           '</div>' +
-          '<div class="result-badges">' +
-            '<span class="pill-badge pill-grade">ระดับชั้น ' + escapeHtml(student.level) + '</span>' +
-            '<span class="pill-badge ' + modeBadgeClass + '">' + escapeHtml(student.mode) + '</span>' +
+        '</div>'
+      : '<div class="wallet-detail-row">' +
+          '<span class="wallet-detail-lead">' +
+            '<span class="ios-squircle-icon ios-icon-mint" aria-hidden="true">' + ICONS.mapPinIos + '</span>' +
+            '<span class="wallet-detail-label">สถานที่</span>' +
+          '</span>' +
+          '<div class="wallet-detail-right">' +
+            '<a href="' + VENUE_ONSITE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="wallet-detail-link">' +
+              '<span>MCC Hall เดอะมอลล์ งามวงศ์วาน</span>' +
+              '<span class="ios-chevron">' + ICONS.chevronRight + '</span>' +
+            '</a>' +
+            '<span class="wallet-detail-sub">Free Seating เข้าก่อนนั่งก่อน</span>' +
+          '</div>' +
+        '</div>';
+
+    els.resultsSection.innerHTML =
+      '<article class="wallet-card animate-fade-slide">' +
+        '<div class="wallet-accent-line ' + accentClass + '" aria-hidden="true"></div>' +
+
+        '<div class="wallet-top-section">' +
+          backBtnHtml +
+          '<div class="wallet-header">' +
+            '<div class="wallet-identity">' +
+              '<span class="wallet-eyebrow">BAANKRUMOD PRE-TEST 2027</span>' +
+              '<h2 class="wallet-name-th">' + escapeHtml(student.fullNameTh) + '</h2>' +
+              (student.nameEn ? '<p class="wallet-name-en">' + escapeHtml(student.nameEn) + '</p>' : '') +
+            '</div>' +
+            '<div class="wallet-badges">' +
+              '<span class="wallet-pill wallet-pill-grade">' + escapeHtml(student.level) + '</span>' +
+              '<span class="wallet-pill ' + modePillClass + '">' + escapeHtml(student.mode) + '</span>' +
+            '</div>' +
           '</div>' +
         '</div>' +
 
-        '<div class="result-body">' +
-          backBtnHtml +
+        '<div class="wallet-ticket-divider" aria-hidden="true">' +
+          '<span class="wallet-notch wallet-notch-left"></span>' +
+          '<span class="wallet-notch wallet-notch-right"></span>' +
+        '</div>' +
 
-          '<div class="code-showcase">' +
-            '<div class="code-showcase-header">' +
-              '<span class="code-showcase-label">' + ICONS.hash + '<span>เลขประจำตัวสอบ 6 หลัก</span></span>' +
-              '<button type="button" id="copy-code-btn" class="btn btn-secondary copy-code-btn">' +
+        '<div class="wallet-bottom-section">' +
+          '<div class="wallet-code-box stagger-item" style="--stagger-i:0">' +
+            '<div class="wallet-code-top">' +
+              '<span class="wallet-code-label">เลขประจำตัวสอบ 6 หลัก</span>' +
+              '<button type="button" id="copy-code-btn" class="copy-code-btn">' +
                 ICONS.copy +
-                '<span>คัดลอกรหัส</span>' +
+                '<span>คัดลอก</span>' +
               '</button>' +
             '</div>' +
-
-            '<div class="digit-tiles-row" aria-label="รหัสประจำตัวสอบ ' + escapeHtml(student.code) + '">' +
+            '<div class="wallet-digit-tiles" aria-label="รหัสประจำตัวสอบ ' + escapeHtml(student.code) + '">' +
               digitTilesHtml +
             '</div>' +
-
-            '<div class="code-breakdown-pills">' +
-              '<span class="breakdown-chip"><span class="breakdown-dot dot-d1"></span><strong>' + escapeHtml(info.d1) + '</strong> = ' + escapeHtml(info.stageLabel) + '</span>' +
-              '<span class="breakdown-chip"><span class="breakdown-dot dot-d2"></span><strong>' + escapeHtml(info.d2) + '</strong> = ' + escapeHtml(student.level) + '</span>' +
-              '<span class="breakdown-chip"><span class="breakdown-dot dot-d3"></span><strong>' + escapeHtml(info.d3) + '</strong> = ' + escapeHtml(student.mode) + '</span>' +
-              '<span class="breakdown-chip"><span class="breakdown-dot dot-d4"></span><strong>' + escapeHtml(info.seatNo) + '</strong> = ลำดับที่นั่งในกลุ่ม</span>' +
-            '</div>' +
+            '<p class="wallet-code-meta">' + escapeHtml(info.stageLabel + ' · ' + student.level + ' · ' + student.mode + ' · ลำดับที่นั่ง ' + info.seatNo) + '</p>' +
           '</div>' +
 
-          '<div class="exam-info-grid">' +
-            '<div class="exam-info-box">' +
-              '<div class="exam-info-icon icon-bg-blue">' + ICONS.calendar + '</div>' +
-              '<div>' +
-                '<div class="exam-info-label">วันสอบ</div>' +
-                '<div class="exam-info-value">' + escapeHtml(info.examDateFull) + '</div>' +
-                '<div class="exam-info-sub">' + escapeHtml(info.roundName) + '</div>' +
+          '<div class="wallet-details-list stagger-item" style="--stagger-i:1">' +
+            '<div class="wallet-detail-row">' +
+              '<span class="wallet-detail-lead">' +
+                '<span class="ios-squircle-icon ios-icon-blue" aria-hidden="true">' + ICONS.calendarIos + '</span>' +
+                '<span class="wallet-detail-label">วันสอบ</span>' +
+              '</span>' +
+              '<div class="wallet-detail-right">' +
+                '<span class="wallet-detail-value">' + escapeHtml(info.examDateShort) + '</span>' +
+                '<span class="wallet-detail-sub">' + escapeHtml(info.roundShort) + '</span>' +
               '</div>' +
             '</div>' +
 
-            '<div class="exam-info-box">' +
-              '<div class="exam-info-icon icon-bg-gold">' + ICONS.clock + '</div>' +
-              '<div>' +
-                '<div class="exam-info-label">เวลาสอบ</div>' +
-                '<div class="exam-info-value">' + escapeHtml(info.examTime) + '</div>' +
-                '<div class="exam-info-sub">' + escapeHtml(info.registerTime) + '</div>' +
+            '<div class="wallet-detail-row">' +
+              '<span class="wallet-detail-lead">' +
+                timeIconHtml +
+                '<span class="wallet-detail-label">เวลาสอบ</span>' +
+              '</span>' +
+              '<div class="wallet-detail-right">' +
+                '<span class="wallet-detail-value">' + escapeHtml(info.examTime) + '</span>' +
+                (info.isOnline ? '' : '<span class="wallet-detail-sub">' + escapeHtml(info.registerTime) + '</span>') +
               '</div>' +
             '</div>' +
 
-            '<div class="exam-info-box full-span">' +
-              '<div class="exam-info-icon icon-bg-teal">' + venueIcon + '</div>' +
-              '<div class="exam-info-content">' +
-                '<div class="exam-info-label">' + (info.isOnline ? 'ช่องทางการสอบออนไลน์' : 'สถานที่สอบ (On-site)') + '</div>' +
-                '<div class="exam-info-value">' + escapeHtml(info.venueName) + '</div>' +
-                '<div class="exam-info-sub">' + escapeHtml(info.venueNote) + '</div>' +
-                (info.isOnline
-                  ? ''
-                  : '<div class="exam-info-map-wrap">' +
-                      '<a href="' + VENUE_ONSITE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-link-btn">' +
-                        ICONS.mapPinXs +
-                        '<span>เปิดแผนที่นำทาง Google Maps</span>' +
-                        ICONS.externalLink +
-                      '</a>' +
-                    '</div>') +
-              '</div>' +
-            '</div>' +
+            venueRowHtml +
           '</div>' +
 
-          '<div class="result-actions">' +
-            '<button type="button" id="open-preview-btn" class="btn btn-primary action-preview-full">' +
-              ICONS.eye +
-              '<span>ดูตัวอย่างบัตร / ดาวน์โหลด PDF / สั่งพิมพ์ (A6 · A5)</span>' +
-            '</button>' +
-            '<button type="button" id="quick-pdf-a6-btn" class="btn btn-teal">' +
-              ICONS.download +
-              '<span>ดาวน์โหลด PDF (A6)</span>' +
-            '</button>' +
-            '<button type="button" id="quick-pdf-a5-btn" class="btn btn-navy">' +
-              ICONS.download +
-              '<span>ดาวน์โหลด PDF (A5)</span>' +
-            '</button>' +
-            '<button type="button" id="quick-print-a6-btn" class="btn btn-secondary">' +
-              ICONS.printer +
-              '<span>พิมพ์ขนาด A6</span>' +
-            '</button>' +
-            '<button type="button" id="quick-print-a5-btn" class="btn btn-secondary">' +
-              ICONS.printer +
-              '<span>พิมพ์ขนาด A5</span>' +
-            '</button>' +
-          '</div>' +
+          '<button type="button" id="open-preview-btn" class="wallet-primary-btn stagger-item" style="--stagger-i:2">' +
+            ICONS.download +
+            '<span>ดูบัตรประจำตัวสอบ / ดาวน์โหลด PDF</span>' +
+          '</button>' +
         '</div>' +
       '</article>';
 
@@ -717,34 +716,6 @@
         openPreviewModal(student, state.previewSize);
       });
     }
-
-    const pdfA6Btn = document.getElementById('quick-pdf-a6-btn');
-    if (pdfA6Btn) {
-      pdfA6Btn.addEventListener('click', function () {
-        downloadAdmitCardPdf(student, 'a6', pdfA6Btn);
-      });
-    }
-
-    const pdfA5Btn = document.getElementById('quick-pdf-a5-btn');
-    if (pdfA5Btn) {
-      pdfA5Btn.addEventListener('click', function () {
-        downloadAdmitCardPdf(student, 'a5', pdfA5Btn);
-      });
-    }
-
-    const printA6Btn = document.getElementById('quick-print-a6-btn');
-    if (printA6Btn) {
-      printA6Btn.addEventListener('click', function () {
-        printAdmitCard(student, 'a6');
-      });
-    }
-
-    const printA5Btn = document.getElementById('quick-print-a5-btn');
-    if (printA5Btn) {
-      printA5Btn.addEventListener('click', function () {
-        printAdmitCard(student, 'a5');
-      });
-    }
   }
 
   function renderNotFound(query) {
@@ -753,24 +724,24 @@
       : '';
 
     els.resultsSection.innerHTML =
-      '<div class="card empty-state-card animate-fade-slide">' +
+      '<div class="empty-state-card animate-fade-slide">' +
         '<div class="empty-state-icon">' + ICONS.searchX + '</div>' +
         '<h2 class="empty-state-title">ไม่พบข้อมูลผู้เข้าสอบ</h2>' +
         '<p class="empty-state-desc">ไม่พบรายชื่อที่ตรงกับ “' + escapeHtml(query) + '”' + levelNote + '</p>' +
-        '<div class="empty-state-tips">' +
-          '<strong>คำแนะนำในการค้นหา:</strong>' +
-          '<span>1. ตรวจสอบตัวสะกด หรือลองพิมพ์เฉพาะชื่อจริงหรือนามสกุล</span>' +
-          '<span>2. ลองเลือกแท็บระดับชั้นเป็น “ทั้งหมด” เพื่อค้นหาทุกระดับชั้น</span>' +
-          '<span>3. หากยังไม่พบข้อมูล กรุณาติดต่อ LINE: @bkma หรือโทร 099 195 5939, 092 716 1434</span>' +
-        '</div>' +
+        '<p class="empty-state-hint">ลองตรวจสอบตัวสะกด เลือกระดับชั้น “ทั้งหมด” หรือติดต่อ LINE @bkma</p>' +
       '</div>';
   }
 
   function copyToClipboard(text, buttonEl) {
     function showCopied() {
+      if (buttonEl._copyTimer) {
+        clearTimeout(buttonEl._copyTimer);
+      }
+      buttonEl.classList.add('is-copied');
       buttonEl.innerHTML = ICONS.check + '<span>คัดลอกแล้ว</span>';
-      setTimeout(function () {
-        buttonEl.innerHTML = ICONS.copy + '<span>คัดลอกรหัส</span>';
+      buttonEl._copyTimer = setTimeout(function () {
+        buttonEl.classList.remove('is-copied');
+        buttonEl.innerHTML = ICONS.copy + '<span>คัดลอก</span>';
       }, 1800);
     }
 
@@ -1127,7 +1098,7 @@
       if (els.adminModal.hidden) {
         document.body.style.overflow = '';
       }
-    }, 220);
+    }, 360);
   }
 
   function updateSizeTabsUI() {
@@ -1261,7 +1232,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Hidden Admin Mode (3 Secret Triggers — Invisible to Normal Users)
+     Hidden Admin Mode (URL ?admin=bkma2027 & Ctrl+Shift+A ONLY)
      ------------------------------------------------------------------------ */
   function openAdminModal() {
     updateAdminDashboard();
@@ -1280,7 +1251,7 @@
       if (els.previewModal.hidden) {
         document.body.style.overflow = '';
       }
-    }, 220);
+    }, 360);
   }
 
   function showAdminFeedback(message, isError) {
@@ -1475,7 +1446,7 @@
       els.searchInput.focus();
     });
 
-    /* Level filter tabs */
+    /* Level filter tabs (iOS 27 Sliding Pill Segmented Control) */
     els.levelTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         const level = tab.getAttribute('data-level') || 'ALL';
@@ -1485,6 +1456,7 @@
           item.classList.toggle('is-active', active);
           item.setAttribute('aria-selected', String(active));
         });
+        updateLevelIndicator(false);
         updateSearchReadyStatus();
         if (els.searchInput.value.trim().length > 0) {
           performSearch();
@@ -1531,7 +1503,26 @@
       }
     });
 
-    /* Hidden Admin Mode Trigger 2: Ctrl+Shift+A / Cmd+Shift+A */
+    /* Brand logo / title home reset (clears search, resets filter & scrolls smoothly to top) */
+    if (els.brandHomeLink) {
+      els.brandHomeLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        clearTimeout(state.debounceTimer);
+        els.searchInput.value = '';
+        els.searchInput.blur();
+        state.selectedLevel = 'ALL';
+        els.levelTabs.forEach(function (item) {
+          const isAll = item.getAttribute('data-level') === 'ALL';
+          item.classList.toggle('is-active', isAll);
+          item.setAttribute('aria-selected', String(isAll));
+        });
+        updateLevelIndicator(false);
+        performSearch();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* Hidden Admin Mode Trigger: Ctrl+Shift+A / Cmd+Shift+A (only keyboard shortcut + ?admin=bkma2027 URL) */
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
@@ -1549,20 +1540,6 @@
         } else if (!els.adminModal.hidden) {
           closeAdminModal();
         }
-      }
-    });
-
-    /* Hidden Admin Mode Trigger 3: Triple-click on Footer Copyright */
-    els.copyrightTrigger.addEventListener('click', function () {
-      state.copyrightClicks += 1;
-      clearTimeout(state.copyrightClickTimer);
-      if (state.copyrightClicks >= 3) {
-        state.copyrightClicks = 0;
-        openAdminModal();
-      } else {
-        state.copyrightClickTimer = setTimeout(function () {
-          state.copyrightClicks = 0;
-        }, 900);
       }
     });
 
@@ -1614,10 +1591,81 @@
   }
 
   /* ------------------------------------------------------------------------
+     iOS 27 Micro-Interactions (Sliding Pill Segmented Control & Scroll Edge)
+     ------------------------------------------------------------------------ */
+  function updateLevelIndicator(immediate) {
+    if (!els.levelTabsWrap || !els.levelTabsIndicator) {
+      return;
+    }
+    const activeTab = els.levelTabsWrap.querySelector('.level-tab.is-active');
+    if (!activeTab) {
+      return;
+    }
+
+    if (immediate) {
+      els.levelTabsIndicator.classList.remove('is-ready');
+    }
+
+    const left = activeTab.offsetLeft;
+    const top = activeTab.offsetTop;
+    const width = activeTab.offsetWidth;
+    const height = activeTab.offsetHeight;
+
+    els.levelTabsIndicator.style.width = width + 'px';
+    els.levelTabsIndicator.style.height = height + 'px';
+    els.levelTabsIndicator.style.transform = 'translate3d(' + left + 'px, ' + top + 'px, 0)';
+    els.levelTabsWrap.classList.add('has-indicator');
+    els.levelTabsIndicator.classList.add('is-visible');
+
+    if (immediate) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          els.levelTabsIndicator.classList.add('is-ready');
+        });
+      });
+    }
+  }
+
+  function initLiquidGlassInteractions() {
+    /* Sticky Top Bar Scroll Edge Effect */
+    if (els.navbar) {
+      let ticking = false;
+      function syncScrollState() {
+        ticking = false;
+        els.navbar.classList.toggle('is-scrolled', window.scrollY > 10);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(syncScrollState);
+        }
+      }, { passive: true });
+      syncScrollState();
+    }
+
+    /* Sliding Pill Segmented Control Layout Sync */
+    updateLevelIndicator(true);
+    let resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        updateLevelIndicator(true);
+      }, 60);
+    }, { passive: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        updateLevelIndicator(true);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize App
      ------------------------------------------------------------------------ */
   async function init() {
     bindEvents();
+    initLiquidGlassInteractions();
     await loadInitialData();
     checkAdminUrlTrigger();
   }
