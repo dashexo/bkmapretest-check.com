@@ -972,6 +972,36 @@ img {
   color: var(--color-primary);
 }
 
+.match-code-pill.is-withdrawn {
+  color: #B91C1C;
+  opacity: 0.74;
+  text-decoration: line-through;
+}
+
+.match-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.match-status-pill.is-withdrawn {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+}
+
+.match-status-pill.is-transferred {
+  background: #FEF6E4;
+  color: #9A6700;
+  border: 1px solid rgba(184, 125, 20, 0.28);
+}
+
 /* Apple Wallet Pass — Single Student Result Card (Double-Edge + Ticket Divider) */
 .wallet-card {
   position: relative;
@@ -981,6 +1011,10 @@ img {
   box-shadow: var(--shadow-apple-elevated);
   overflow: hidden;
   transition: box-shadow 0.26s var(--ease-spring), transform 0.26s var(--ease-spring), border-color 0.26s ease;
+}
+
+.wallet-card-withdrawn {
+  border-color: rgba(220, 38, 38, 0.22);
 }
 
 .wallet-card:hover {
@@ -1018,6 +1052,10 @@ img {
 
 .wallet-accent-online {
   background: linear-gradient(90deg, #00738C 0%, #B87D14 100%);
+}
+
+.wallet-accent-withdrawn {
+  background: linear-gradient(90deg, #DC2626 0%, #B91C1C 100%);
 }
 
 .wallet-top-section {
@@ -1136,6 +1174,8 @@ img {
 .wallet-badges {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
   flex-shrink: 0;
 }
@@ -1143,11 +1183,18 @@ img {
 .wallet-pill {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 600;
+}
+
+.wallet-pill .icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 .wallet-pill-grade {
@@ -1165,6 +1212,56 @@ img {
   color: var(--color-gold);
 }
 
+.wallet-pill-withdrawn {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+}
+
+.wallet-pill-transferred {
+  background: #FEF6E4;
+  color: #9A6700;
+  border: 1px solid rgba(184, 125, 20, 0.28);
+}
+
+/* Status Notice Banners (Transferred & Withdrawn) */
+.wallet-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.wallet-status-banner .icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wallet-status-banner.is-transferred {
+  background: #FEF6E4;
+  border: 1px solid rgba(184, 125, 20, 0.28);
+  color: #9A6700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 1px 2px rgba(154, 103, 0, 0.06);
+}
+
+.wallet-status-banner.is-withdrawn {
+  background: #FEF2F2;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+  color: #B91C1C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 1px 2px rgba(185, 28, 28, 0.06);
+}
+
 /* Tactile 6-Digit Glass Tiles Well (Recessed Inset Well + Sculpted Keycap Tiles) */
 .wallet-code-box {
   background: linear-gradient(180deg, #F3F6FB 0%, #EBF0F8 100%);
@@ -1176,6 +1273,11 @@ img {
     0 1px 0 rgba(255, 255, 255, 0.92);
   padding: 16px 18px 15px;
   text-align: center;
+}
+
+.wallet-code-box.is-withdrawn {
+  background: linear-gradient(180deg, #FDF8F8 0%, #F8EEEE 100%);
+  border-color: rgba(220, 38, 38, 0.16);
 }
 
 .wallet-code-top {
@@ -1238,12 +1340,66 @@ img {
   animation: checkPop 0.24s var(--ease-spring) both;
 }
 
+.wallet-digit-stage {
+  position: relative;
+  display: block;
+}
+
 .wallet-digit-tiles {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   margin-bottom: 12px;
+}
+
+.wallet-code-box.is-withdrawn .wallet-digit-tiles {
+  opacity: 0.36;
+  filter: grayscale(0.2);
+  pointer-events: none;
+}
+
+.withdrawn-stamp-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 18px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border: 2px solid rgba(220, 38, 38, 0.88);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.92),
+    inset 0 0 0 3px rgba(220, 38, 38, 0.45),
+    0 4px 14px -4px rgba(185, 28, 28, 0.22);
+  color: #DC2626;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.withdrawn-stamp-th {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+
+.withdrawn-stamp-en {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.18em;
+  opacity: 0.92;
 }
 
 .wallet-digit-tile {
@@ -1403,6 +1559,50 @@ img {
 }
 
 .wallet-primary-btn:active {
+  transform: scale(0.98);
+}
+
+.wallet-withdrawn-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-withdrawn-preview-btn {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(220, 38, 38, 0.26);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FEF5F5 100%);
+  color: #B91C1C;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 1px 2px rgba(185, 28, 28, 0.06),
+    0 6px 14px -6px rgba(185, 28, 28, 0.12);
+  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.wallet-withdrawn-preview-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDECEC 100%);
+  border-color: rgba(220, 38, 38, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 5px rgba(185, 28, 28, 0.09),
+    0 8px 18px -6px rgba(185, 28, 28, 0.16);
+}
+
+.wallet-withdrawn-preview-btn:active {
   transform: scale(0.98);
 }
 
@@ -2236,11 +2436,63 @@ a.contact-pill:active,
 }
 
 .admit-card {
+  position: relative;
   background: #FFFFFF;
   border: 2px solid var(--color-navy);
   border-radius: 8px;
   overflow: hidden;
   color: #0F172A;
+}
+
+.admit-withdrawn-stamp {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 26px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 3px solid rgba(220, 38, 38, 0.86);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.72),
+    inset 0 0 0 4.5px rgba(220, 38, 38, 0.5);
+  color: rgba(220, 38, 38, 0.9);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.admit-withdrawn-stamp-th {
+  font-family: "Prompt", var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.admit-withdrawn-stamp-en {
+  font-family: "Prompt", var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.admit-card-a6 .admit-withdrawn-stamp {
+  padding: 8px 18px 7px;
+}
+
+.admit-card-a6 .admit-withdrawn-stamp-th {
+  font-size: 25px;
+}
+
+.admit-card-a6 .admit-withdrawn-stamp-en {
+  font-size: 9px;
 }
 
 .admit-header {
@@ -2434,6 +2686,35 @@ a.contact-pill:active,
   font-family: "Prompt", var(--font-display);
   color: var(--color-navy);
   white-space: nowrap;
+}
+
+.admit-transfer-note {
+  margin-top: 4px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #FEF6E4;
+  border: 1px solid rgba(184, 125, 20, 0.42);
+  color: #9A6700;
+  font-size: 9.8px;
+  line-height: 1.32;
+}
+
+.admit-transfer-note strong {
+  font-family: "Prompt", var(--font-display);
+  color: #9A6700;
+}
+
+.admit-transfer-line {
+  margin-top: 2px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #FEF6E4;
+  border: 1px solid rgba(184, 125, 20, 0.42);
+  color: #9A6700;
+}
+
+.admit-transfer-line strong {
+  color: #9A6700;
 }
 
 .omr-guide-box {
@@ -2726,6 +3007,22 @@ a.contact-pill:active,
     font-size: 1.52rem;
   }
 
+  .withdrawn-stamp-badge {
+    padding: 4px 14px 3px;
+  }
+
+  .withdrawn-stamp-th {
+    font-size: 0.96rem;
+  }
+
+  .withdrawn-stamp-en {
+    font-size: 0.56rem;
+  }
+
+  .wallet-badges {
+    justify-content: flex-start;
+  }
+
   .wallet-detail-row {
     padding: 11px 0;
   }
@@ -2822,6 +3119,7 @@ a.contact-pill:active,
   .site-footer,
   .footer-achievement,
   .contact-pill,
+  .withdrawn-stamp-badge,
   .modal-backdrop,
   .modal-panel {
     -webkit-backdrop-filter: none !important;
