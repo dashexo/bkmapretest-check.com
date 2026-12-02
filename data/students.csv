@@ -9,7 +9,7 @@
 141008,ด.ญ.,กวิสรา,รุ่งสิริโอภาส,GAVISARA RUNGSIRIOPAS,ป.4,On-site
 141009,ด.ญ.,กวิสรา,วรสุทธิ์,Gawisara Warasuth,ป.4,On-site
 141010,ด.ช.,กวีวัธน์,ประกอบกิจ,Kawiwath Prakobkit,ป.4,On-site
-141011,ด.ช.,กษิดิ์พัฑฒิ,ใจบุญ,KASIPAT-JAIBOON,ป.4,On-site
+141011,ด.ช.,กษิดิ์พัฑฒิ,ใจบุญ,KASIPAT JAIBOON,ป.4,On-site
 141012,ด.ญ.,กัญญณัช,พานิชวงษ์,Kanyanut Panitchawong,ป.4,On-site
 141013,ด.ญ.,กัญญาภัทร,ลัภนะก่อเกียรติ,KANYAPHAT LAPANAGORKIET,ป.4,On-site
 141014,ด.ญ.,กันต์กมล,กัลป์เสาวภาคย์กุล,Kankamon Kansawapackun,ป.4,On-site
@@ -29,7 +29,7 @@
 141028,ด.ญ.,ชัชชญา,ตั้งสกุลสถาพร,Chatchaya tangsakulsathapron,ป.4,On-site
 141029,ด.ญ.,ชัญญาพัชญ์,นักบุญ,CHANYAPAT NUKBOON,ป.4,On-site
 141030,ด.ช.,ฐานัส,เพ็งมณี,Thanas pangmanee,ป.4,On-site
-141031,ด.ช.,ฐาปนพงษ์,คงสำราญ,Thapanapong. Khongsumran,ป.4,On-site
+141031,ด.ช.,ฐาปนพงษ์,คงสำราญ,Thapanapong Khongsumran,ป.4,On-site
 141032,ด.ญ.,ฐิตินาถ,พาณิชสรรค,Titinat Panitsak,ป.4,On-site
 141033,ด.ช.,ณฐกฤต,กิจศิริพันธ์,Natakrit Kitsiripant,ป.4,On-site
 141034,ด.ช.,ณฐพงศ์,สุขะพันธ์,Nathaphong Sukaphan,ป.4,On-site
@@ -71,13 +71,13 @@
 141070,ด.ญ.,ธีรตา,เย็นสม,Theerata Yensom,ป.4,On-site
 141071,ด.ญ.,ธีร์วิสา,กังวานเกียรติชัย,Teevisa Kungwankiatichai,ป.4,On-site
 141072,ด.ญ.,นภัตสร,ประดิษฐบาทุกา,Napatsorn Praditbatuka,ป.4,On-site
-141073,ด.ช.,นภัทร,สุนทรแก้ว,์Naphat Soonthornkawe,ป.4,On-site
+141073,ด.ช.,นภัทร,สุนทรแก้ว,Naphat Soonthornkawe,ป.4,On-site
 141074,ด.ช.,นฤทัชช,พงศ์สุวภาพ,Narutouch Pongsuvaparp,ป.4,On-site
 141075,ด.ช.,นัธทวัฒน์,ไชยานุวัติวงษ์,Natthawat Chaiyanuwatiwong,ป.4,On-site
 141076,ด.ญ.,นันท์นลิน,ชื่นอุระจิตร,Nantnalin Chuenurajit,ป.4,On-site
 141077,ด.ช.,นันทนัช,พานะมัย,NUNTANAT PANAMAI,ป.4,On-site
 141078,ด.ญ.,นันท์ปภัสร์,เลียบจันทร์,Nanpaphat Liapchan,ป.4,On-site
-141079,ด.ญ.,นันทภัค,สายมายา,์Nanthapak Saimaya,ป.4,On-site
+141079,ด.ญ.,นันทภัค,สายมายา,Nanthapak Saimaya,ป.4,On-site
 141080,ด.ญ.,นาราชา,อินทรสวัสดิ์,Narasha Indrasawas,ป.4,On-site
 141081,ด.ช.,นาวิน,พึ่งพรสวรรค์,Nawin phungphornsawan,ป.4,On-site
 141082,ด.ช.,บุญศิริ,ระสิตานนท์,Boonsiri Rasitanon,ป.4,On-site
@@ -120,7 +120,7 @@
 141119,ด.ญ.,พลอยภัทร์ชา,พลอยทับทิม,Ploypatcha Ploytabtim,ป.4,On-site
 141120,ด.ญ.,พอเพียง,สมบูรณ์ภักดีกุล,Porpeang Somboonpakdeekun,ป.4,On-site
 141121,ด.ญ.,พัชร์ธมน,กลัดเข็มทอง,Patthamon Kladkemthong,ป.4,On-site
-141122,ด.ญ.,พัชรินทร์พร,ไม้รอด,Patcharinporn. Mairod,ป.4,On-site
+141122,ด.ญ.,พัชรินทร์พร,ไม้รอด,Patcharinporn Mairod,ป.4,On-site
 141123,ด.ญ.,พัชรียา,ทันนิเทศ,Patchareeya Tunnites,ป.4,On-site
 141124,ด.ญ.,พิชชา,ทองประเสริฐ,Pitcha Thongprasert,ป.4,On-site
 141125,ด.ญ.,พิชชาภา,บุตรชำนิ,PITCHAPA BOOTCHAMNI,ป.4,On-site
@@ -232,6 +232,7 @@
 142032,ด.ญ.,ศุภิสรา,ขำภักตร์,SUPHITSARA KHAMPHAK,ป.4,Online
 142033,ด.ช.,อคิน,รัตนศรีเมธา,Akin Rattanasrimetha,ป.4,Online
 142034,ด.ช.,อติวิชญ์,ขุนฤทธิ์มนตรี,Atiwit Khunritmontree,ป.4,Online
+142035,ด.ญ.,เฌอกานต์,ใจซื่อ,Sherkarn jaisue,ป.4,Online
 151001,ด.ช.,กรพรรธ,ทรัพยะโตษก,Korrapat Sapayatosok,ป.5,On-site
 151002,ด.ญ.,กรศญาภรณ์,ศรีแก้ว,Kornsayaporn Srikaew,ป.5,On-site
 151003,ด.ช.,กรัณย์พล,คงสมนาม,Kranphol kongsomnam,ป.5,On-site
@@ -247,7 +248,7 @@
 151013,ด.ญ.,กัญญ์วรา,เหมะเทวัน,Kanwara Hemathewan,ป.5,On-site
 151014,ด.ญ.,กัญญาภัค,ภู่ทรัพย์,Kunyapuk Poosub,ป.5,On-site
 151015,ด.ช.,กัณตกานส์,อารยะชีพปรีชา,Kantakan arayacheeppreecha,ป.5,On-site
-151016,ด.ช.,กันต์,พัชรารัตน์,KAN. PATCHARARAT,ป.5,On-site
+151016,ด.ช.,กันต์,พัชรารัตน์,KAN PATCHARARAT,ป.5,On-site
 151017,ด.ช.,กันตพิชญ์,วุฒินันท์กุล,Kantapit Wuttinangul,ป.5,On-site
 151018,ด.ญ.,กิ่งทิตย์,กุลพรหม,Kingtit kulprom,ป.5,On-site
 151019,ด.ญ.,กิตติญา,เกิดปั้น,Kittiya Kerdpan,ป.5,On-site
@@ -311,7 +312,7 @@
 151077,ด.ช.,ณัฐวรดนย์,อุทิศชลานนท์,Natwaradol Udhitchalanont,ป.5,On-site
 151078,ด.ช.,ณัฐวรรธน์,ชะเอมสินธุ์,Nattawat Chaemsin,ป.5,On-site
 151079,ด.ช.,ณัฐวินทร์,เหลี่ยมไกร,Natthawin Laemkrai,ป.5,On-site
-151080,ด.ญ.,ณัฐสิริญ,พรหมจารีย์,ืNatsirin Brahmajaree,ป.5,On-site
+151080,ด.ญ.,ณัฐสิริญ,พรหมจารีย์,Natsirin Brahmajaree,ป.5,On-site
 151081,ด.ญ.,ณาลิลญาน์,ธนศิราโชติวัชร์,Nalinya thanasirachotwat,ป.5,On-site
 151082,ด.ญ.,ณิชา,พึ่งแก้ว,Nicha Puengkeo,ป.5,On-site
 151083,ด.ญ.,ณิชาภัทร,มุททาหัตถากร,NICHAPATZ MUTTAHUTTAKORN,ป.5,On-site
@@ -331,7 +332,7 @@
 151097,ด.ช.,ธนกฤต,สิริภัทรคุณากร,THANAKRIT SIRIPHATTARAKUNAKORN,ป.5,On-site
 151098,ด.ช.,ธนดล,ขัดมูล,Thanadol Kudmoon,ป.5,On-site
 151099,ด.ช.,ธนธัส,อ่อนหวาน,THANATHAT ONWAN,ป.5,On-site
-151100,ด.ช.,ธนพล.,โอด้วง,Thanaphon O-duang,ป.5,On-site
+151100,ด.ช.,ธนพล,โอด้วง,Thanaphon O-duang,ป.5,On-site
 151101,ด.ญ.,ธนวรรณ,นิลสนธิ,Thanawan Nilsonthi,ป.5,On-site
 151102,ด.ญ.,ธนัญชญา,วรบุญญากรณ์,TANANCHAYA WORABOONYAKORN,ป.5,On-site
 151103,ด.ญ.,ธนัญญา,เอี่ยมธนากุล,Tananya Aiemtanakul,ป.5,On-site
@@ -362,7 +363,7 @@
 151128,ด.ญ.,นุชวรัตน์,จันทรวรชาต,Nuchawarat Chantaravorachat,ป.5,On-site
 151129,ด.ช.,บดีศร,ศุภมงคลพร,Bordeesorn supphamongkolporn,ป.5,On-site
 151130,ด.ช.,บรรณสรณ์,การินทร์,Bannasorn Karin,ป.5,On-site
-151131,ด.ช.,บุญญวัฒน์,บัวผึ้ง,Boonyawat. Bourphung,ป.5,On-site
+151131,ด.ช.,บุญญวัฒน์,บัวผึ้ง,Boonyawat Bourphung,ป.5,On-site
 151132,ด.ช.,ปฐวี,ท้วมมุ,Pattawee Tuammu,ป.5,On-site
 151133,ด.ช.,ปณชัย,เติมธนะศักดิ์,Panachai Termthanasak,ป.5,On-site
 151134,ด.ญ.,ปนัสยาภรณ์,สาครพันธ์,Pranassayaporn Sakornphan,ป.5,On-site
@@ -384,7 +385,7 @@
 151150,ด.ญ.,ปาวรา,วงศ์ธีรการ,PAWARA WONGTEERAKARN,ป.5,On-site
 151151,ด.ช.,ปุณณ์ทวี,เรืองจันทร์,PUNNTHAWEE RUENGCHAN,ป.5,On-site
 151152,ด.ช.,ปุณณพัฒน์,พันธุ์ประสิทธิ์,poonnapat punprasit,ป.5,On-site
-151153,ด.ช.,ปุณณพัฒน์,อ้วนมี,PUNNAPATH. AOUNMEE,ป.5,On-site
+151153,ด.ช.,ปุณณพัฒน์,อ้วนมี,PUNNAPATH AOUNMEE,ป.5,On-site
 151154,ด.ช.,ปุณณภพ,เสขะนันทน์,PHUNNAPHOB SEKHANAN,ป.5,On-site
 151155,ด.ช.,พชร,กฤษณะพันธ์,Pachara Kritsanapun,ป.5,On-site
 151156,ด.ญ.,พชิรา,ครูธนะเบญจกุล,Pachira Kruthanabenchakul,ป.5,On-site
@@ -420,7 +421,7 @@
 151186,ด.ญ.,มนสิชา,ศรีจันทร์,Monsicha Srichan,ป.5,On-site
 151187,ด.ช.,มาวิน,พืชพงษ์,Mawin Punechpong,ป.5,On-site
 151188,ด.ช.,โมวฉะ,คาร์สัน สมิท,Moishe Carson Smith,ป.5,On-site
-151189,ด.ช.,ยศธน,ประกอบกิจ,ํYotsathon Prakobkit,ป.5,On-site
+151189,ด.ช.,ยศธน,ประกอบกิจ,Yotsathon Prakobkit,ป.5,On-site
 151190,ด.ช.,รณกร,เกียรติกสิกร,RONNAKORN KIATKASIKORN,ป.5,On-site
 151191,ด.ช.,รณพีร์,สุนทรวิจารณ์,Roonnapee Sunthornwichan,ป.5,On-site
 151192,ด.ญ.,รดา,จึงสมจิตต์,Rada Juengsomjit,ป.5,On-site
@@ -435,7 +436,7 @@
 151201,ด.ญ.,ลภัสรดา,ปิ่นประยงค์,Laphatrada pinprayong,ป.5,On-site
 151202,ด.ญ.,ลัลน์ญดา,กลันทกสุวัณณ์,Lanyada Kalantakasuwan,ป.5,On-site
 151203,ด.ญ.,ลัลน์ณภัทร,ดวงแจ่ม,Lannaphat Duangjam,ป.5,On-site
-151204,ด.ญ.,วชิรญาณ์.,ศรีคช,Wachiraya. Sricode,ป.5,On-site
+151204,ด.ญ.,วชิรญาณ์.,ศรีคช,Wachiraya Sricode,ป.5,On-site
 151205,ด.ช.,วชิร์รุจ,สิทธิสาครศิลป์,WACHIRUJ SITTISAKORNSILP,ป.5,On-site
 151206,ด.ช.,วชิรวิชญ์,นันทวงศ์,Wachirawit Nantawong,ป.5,On-site
 151207,ด.ช.,วชิรวิทย์,เหมือนคราม,Wachirawit Muankram,ป.5,On-site
@@ -461,7 +462,7 @@
 151227,ด.ญ.,สิริบดี,โกสุม,Siribodee Kosoom,ป.5,On-site
 151228,ด.ญ.,สิริบุญ,ชุ่มเย็น,Siriboon Chumyen,ป.5,On-site
 151229,ด.ญ.,สิริพัณวดี,ฉันทวรลักษณ์,SIRIPHANVADEE CHANTAVARALUK,ป.5,On-site
-151230,ด.ช.,สุบรรณ,ธรรมชูเวท,Suban-Thamchoowet,ป.5,On-site
+151230,ด.ช.,สุบรรณ,ธรรมชูเวท,Suban Thamchoowet,ป.5,On-site
 151231,ด.ญ.,สุพิชยกาญจน์,โพธิ์พุ่มเย็น,Supichayakarn Phopumyen,ป.5,On-site
 151232,ด.ช.,แสงเหนือ,หะริณนิติสุข,Sangnuea Harinnitisuk,ป.5,On-site
 151233,ด.ญ.,โสธรา,ชูช่วย,Sotara Choochouy,ป.5,On-site
@@ -481,9 +482,13 @@
 151247,ด.ญ.,อุมาพร,วงศ์สวัสดิ์,Umabhorn Wongsawat,ป.5,On-site
 151248,ด.ญ.,เอรีญา,โพธิหิรัญ,AREEYA POTIHIRUN,ป.5,On-site
 151249,ด.ญ.,เอวาริน,สี่พร,Avarin Seeporn,ป.5,On-site
+151250,ด.ญ.,ปพิชญาดา,ปอศิริ,PAPHITCHAYADA PORSIRI,ป.5,On-site
+151251,ด.ญ.,ปัณณภัสร์,ช่วยเพ็ญชัยภัทร,Pannapat Chuaypenchaipat,ป.5,On-site
+151252,ด.ช.,ภาคิน,เจียรนัย,pakin jearranai,ป.5,On-site
+151253,ด.ญ.,มิณฑิตา,ผันอากาศ,Minthita Phanarkad,ป.5,On-site
 152001,ด.ญ.,กชพร,ว่องวิวัฒน์ไวทยะ,Kotchapon Wongwiwatwaitaya,ป.5,Online
 152002,ด.ช.,กฤติน,ปัญญวุฒิ,Krittin Punyavut,ป.5,Online
-152003,ด.ญ.,กศมณฐ์,ไชยทอง,KASAMON. CHAITHONG,ป.5,Online
+152003,ด.ญ.,กศมณฐ์,ไชยทอง,KASAMON CHAITHONG,ป.5,Online
 152004,ด.ญ.,กัญญาณัฐ,ศรีทอง,Kanyanat srithong,ป.5,Online
 152005,ด.ญ.,กัญวรา,เพียรการดี,Kanwara Piankandee,ป.5,Online
 152006,ด.ญ.,กัณฐมณี,สุวรรณสิทธิ์,Kantamanee Suvannasit,ป.5,Online
@@ -533,6 +538,9 @@
 152050,ด.ญ.,อริสรา,เจียรณ์มงคล,Arisara Jienmongkol,ป.5,Online
 152051,ด.ญ.,อริสา,ติตะปัญ,Arisa Titapun,ป.5,Online
 152052,ด.ญ.,อัญนิกา,นิตยกิจ,Anika Nittayakit,ป.5,Online
+152053,ด.ช.,คณพศ,ไทยรัก,KHANAPHOJ THAIRAK,ป.5,Online
+152054,ด.ช.,ณัฐปพน,ลีวิรัตน์,Natpapon Leewirat,ป.5,Online
+152055,ด.ช.,ศิริมงคล,ฝากฟ้าดิน,SIRIMONGKOL FAGFADIN,ป.5,Online
 161001,ด.ญ.,กชกมล,ทาใจ,Kochkamon Tajai,ป.6,On-site
 161002,ด.ญ.,กชนิภา,จันทรศุภวงษ์,Kotchanipa Chantarasupawong,ป.6,On-site
 161003,ด.ญ.,กชนิภา,ทิศลาว,Kochanipa Tidlao,ป.6,On-site
@@ -553,10 +561,10 @@
 161018,ด.ช.,ก้องกิดากานต์,ศิลาแก้ว,Kongkidakarn Silakaew,ป.6,On-site
 161019,ด.ญ.,กัญจน์รัตน์,เทียนชูพงษ์,Kanjarat Thienchupong,ป.6,On-site
 161020,ด.ญ.,กัญญาภัทร,ธีระธาดา,Kanyapatr Dheeradhada,ป.6,On-site
-161021,ด.ช.,กัณฐกะ,ธรรมชูเวท,Kanthaga-Thamchoowet,ป.6,On-site
+161021,ด.ช.,กัณฐกะ,ธรรมชูเวท,Kanthaga Thamchoowet,ป.6,On-site
 161022,ด.ช.,กัณฑ์นธร,มีศรี,Kannathorn Meesri,ป.6,On-site
 161023,ด.ช.,กัณตภัช,อินอักษร,Kantapat Inaksorn,ป.6,On-site
-161024,ด.ญ.,กันต์กนิษฐ์,เสนะวีณิน,Kankanit. senavinin,ป.6,On-site
+161024,ด.ญ.,กันต์กนิษฐ์,เสนะวีณิน,Kankanit senavinin,ป.6,On-site
 161025,ด.ช.,กันตนิติ์,เปรมไธสง,Kantanit Premthaisong,ป.6,On-site
 161026,ด.ญ.,กัลยรัตน์,จันทร์ทอง,Kanyarat Janthong,ป.6,On-site
 161027,ด.ญ.,กานต์ธีรา,ขำประเสริฐ,Kantira Khamprasert,ป.6,On-site
@@ -630,7 +638,7 @@
 161095,ด.ญ.,ณปภัช,งามภักดิ์,Napaphat Ngampak,ป.6,On-site
 161096,ด.ช.,ณพล,อุดมผล,Napol udomphol,ป.6,On-site
 161097,ด.ช.,ณภัค,สุขสำราญ,Napak Suksamran,ป.6,On-site
-161098,ด.ช.,ณภัทร,เจริญสุข,์Naphat Charoensuk,ป.6,On-site
+161098,ด.ช.,ณภัทร,เจริญสุข,Naphat Charoensuk,ป.6,On-site
 161099,ด.ช.,ณภัทร,วงค์ต่อม,Naphat Wongtom,ป.6,On-site
 161100,ด.ญ.,ณภาภัช,รุจิศาสตร์,Napapat Rujisat,ป.6,On-site
 161101,ด.ญ.,ณรัชจ์ชวัล,ลิมป์สุทธิรัชต์,Naratchawan limsutiruch,ป.6,On-site
@@ -664,13 +672,13 @@
 161129,ด.ช.,ณัฐวรรธน์,รักษาเกียรติศักดิ์,Natthawat Raksakiettisak,ป.6,On-site
 161130,ด.ช.,ณัฐวรรธน์,วรวิวัฒน์,NATTHAWAT VORAVIWAT,ป.6,On-site
 161131,ด.ญ.,ณัฐวศา,วงศ์ตั้งตน,Natwasa Wongtangton,ป.6,On-site
-161132,ด.ช.,ณัฐวัฒน์,นิลมาลี,Nathawat. Nilmalee,ป.6,On-site
+161132,ด.ช.,ณัฐวัฒน์,นิลมาลี,Nathawat Nilmalee,ป.6,On-site
 161133,ด.ช.,ณัฐวัตร,แจ้งสว่าง,Nattawat Jangsawang,ป.6,On-site
 161134,ด.ช.,ณัฐวีร์,ภักดีวณิชย์,Natthawee Pakdeewanich,ป.6,On-site
 161135,ด.ช.,ณาม,นามเขต,Nam Namkhet,ป.6,On-site
 161136,ด.ญ.,ณิชาภา,สวนนันท์,Nichapa Suannan,ป.6,On-site
 161137,ด.ช.,ดนัย,พุฒศิริ,Danai Putsiri,ป.6,On-site
-161138,ด.ช.,ดลธรรม,ปานขาว,Dollatham.pankhao,ป.6,On-site
+161138,ด.ช.,ดลธรรม,ปานขาว,Dollatham pankhao,ป.6,On-site
 161139,ด.ญ.,ดีนน่า,ศรีบุณยาภิรัต,Deenna Sriboonyapirat,ป.6,On-site
 161140,ด.ช.,ตรัยคุณ,คุปติมนัส,TRIKHUN KUPTIMANUS,ป.6,On-site
 161141,ด.ญ.,เตชิตา,ศรีดี,TECHITA SRIDEE,ป.6,On-site
@@ -810,7 +818,7 @@
 161275,ด.ญ.,พาขวัญ,สระทองเวียน,Phakwan Sathongvian,ป.6,On-site
 161276,ด.ช.,พาคินทร์,รัตนเวโรจนวิไล,Parkin Rattanaverojvilai,ป.6,On-site
 161277,ด.ญ.,พาพิชชา,มีแต้ม,Papitcha Meetaem,ป.6,On-site
-161278,ด.ญ.,พิชชานันท์,สมบัติศรีเจริญ,Pichanan. Sombatsrijaroen,ป.6,On-site
+161278,ด.ญ.,พิชชานันท์,สมบัติศรีเจริญ,Pichanan Sombatsrijaroen,ป.6,On-site
 161279,ด.ญ.,พิชชาภา,แก้วทอง,Pitchapa Kaewthong,ป.6,On-site
 161280,ด.ญ.,พิชชาภา,ธาดาตั้งสกุล,Pitchapa Tadatangsakul,ป.6,On-site
 161281,ด.ญ.,พิชญกานต์,ปั้นจาด,Pitchayakarn Punjad,ป.6,On-site
@@ -863,7 +871,7 @@
 161328,ด.ช.,รชานนท์,สิงห์ปรุ,Rachanon Singpru,ป.6,On-site
 161329,ด.ญ.,รณิดา,กวินภูวดลมาศ,Ranida Kawinpuvadonmas,ป.6,On-site
 161330,ด.ญ.,รดา,ทิมกุล,RADA THIMKUL,ป.6,On-site
-161331,ด.ช.,รพีพัฒน์,พลีดี,Rapeepat. pleedee,ป.6,On-site
+161331,ด.ช.,รพีพัฒน์,พลีดี,Rapeepat pleedee,ป.6,On-site
 161332,ด.ช.,รวินท์,ดอนกระโทก,RAWIN DONKATHOK,ป.6,On-site
 161333,ด.ญ.,รวีวรรณ,แช่มช้อย,Raweewan chamchoy,ป.6,On-site
 161334,ด.ญ.,รินทร์ลิตา,ฉัตรอัศราวัชร์,Rinlita Chatasarawach,ป.6,On-site
@@ -951,6 +959,8 @@
 161416,ด.ญ.,โอปอล,พิริยาโภคานนท์,Opal Piriyaphokanont,ป.6,On-site
 161417,ด.ญ.,ไอลดา,รัศมีเทศ,ILADA RATSAMETED,ป.6,On-site
 161418,ด.ช.,ฮาด,เพ็ชรทองคำ,Haad Phettongkam,ป.6,On-site
+161419,ด.ญ.,ณฐธิดา,อ่วมเครือ,Nathatida Uamkruea,ป.6,On-site
+161420,ด.ญ.,อริญชยา,เกิดจั่น,Arinchaya Koedchan,ป.6,On-site
 162001,ด.ญ.,กรชิตา,สุคันธจันทร์,Gornchita Sukantachan,ป.6,Online
 162002,ด.ช.,กฤชณัท,สุรทัตโชค,Kritchanut Surathatchoke,ป.6,Online
 162003,ด.ช.,กฤษณพัฒน์,ชาวนาป่า,Kritsanapst Chaonapa,ป.6,Online
@@ -1045,6 +1055,11 @@
 162092,ด.ญ.,อมลณัฐ,คชรัตน์,Amolnat Kotcharat,ป.6,Online
 162093,ด.ช.,อรรถ,ศรีมาเสริม,Att Srimaserm,ป.6,Online
 162094,ด.ญ.,อลิสา,ทองพิทักษ์,Alisa Thongpitak,ป.6,Online
+162095,ด.ญ.,กัญญ์ณพัชร์,ภัทรวรเศรษฐ์,Kannaphat Pattaraworasej,ป.6,Online
+162096,ด.ญ.,จินตภิญาณ์,อุบลบาน,Jintapiyaa Aubornbun,ป.6,Online
+162097,ด.ช.,พงศ์พล,ตันติพิสิทธิ์,Pongpol Tuntipisit,ป.6,Online
+162098,ด.ญ.,มิลินท์,พุทธิวิศิษฏ์,Milin Puttivisit,ป.6,Online
+162099,ด.ญ.,เอวารินทร์,ศรีจักรโคตร,Avarin Srijugkote,ป.6,Online
 211001,ด.ญ.,กชกร,สุนทร,Kotchakorn sunthorn,ม.1,On-site
 211002,ด.ญ.,กชพร,กล่อมภิรมย์,Kochaporn Klompirom,ม.1,On-site
 211003,ด.ญ.,กนกพรรณ,หอมหวล,Kanokphan Homhual,ม.1,On-site
@@ -1078,7 +1093,7 @@
 211031,ด.ญ.,ณัฐชานันท์,พัชรอารียา,NATCHANAN PATCHARAAREEYA,ม.1,On-site
 211032,ด.ญ.,ณัฐณรีย์,กรอบเพ็ชร์,Natnaree krobpecth,ม.1,On-site
 211033,ด.ญ.,ณัฐณิชา,ดุลยพันธ์,natnicha dulyaphan,ม.1,On-site
-211034,ด.ช.,ณัฐภูมิวัชร์,ประสิทธิ์พันธ์,Mr. Nattaphoomiwat Prasitpun,ม.1,On-site
+211034,ด.ช.,ณัฐภูมิวัชร์,ประสิทธิ์พันธ์,Nattaphoomiwat Prasitpun,ม.1,On-site
 211035,ด.ญ.,ดวงจรัสพรรณ,เทียมเศวต,Duangjaruspan teamsawet,ม.1,On-site
 211036,ด.ญ.,ธนภร,จิรเดโชชัย,Tanaporn Jiradaychochai,ม.1,On-site
 211037,ด.ช.,ธัชธรรม์,กลันทกสุวัณณ์,Touchchathan Kalantakasuwan,ม.1,On-site
@@ -1090,10 +1105,10 @@
 211043,ด.ช.,นนทนันท์,นกจันทร์,Nonthanant Nokjun,ม.1,On-site
 211044,ด.ช.,นนทพันธ์,แก้งคำ,Nontaphan Keangkum,ม.1,On-site
 211045,ด.ช.,นันทพัทธ์,พานะมัย,NUNTAPAT PANAMAI,ม.1,On-site
-211046,ด.ญ.,นิชา,เปรมใจ,์Nicha Premjai,ม.1,On-site
+211046,ด.ญ.,นิชา,เปรมใจ,Nicha Premjai,ม.1,On-site
 211047,ด.ช.,ปฐวี,ภิรมย์รักษ์,Pattawee Phiromrak,ม.1,On-site
 211048,ด.ช.,ปภินวิช,ถนอมปกรณ์,Papinwish Thanompakorn,ม.1,On-site
-211049,ด.ช.,ประกาศิต,กาญจนไตรภพ,Prakasit. Kanchanatraipop,ม.1,On-site
+211049,ด.ช.,ประกาศิต,กาญจนไตรภพ,Prakasit Kanchanatraipop,ม.1,On-site
 211050,ด.ญ.,ปรินทร,พวงทอง,Parintorn Phuangthong,ม.1,On-site
 211051,ด.ช.,ปัญญวิทย์,ประยงค์พันธุ์,Punyawit Prayongpun,ม.1,On-site
 211052,ด.ญ.,ปัณฑารีย์,ชูวา,Pantharee Chuwa,ม.1,On-site
@@ -1115,7 +1130,7 @@
 211068,ด.ช.,ฟาริส,มูรุน,Faris Murun,ม.1,On-site
 211069,ด.ญ.,ภัคชัญญา,ทำพันธุ์จาก,Pakchanya Tampanjag,ม.1,On-site
 211070,ด.ช.,ภัคอนันต์,พิมใจดี,Pakanan Pimjaidee,ม.1,On-site
-211071,ด.ญ.,ภัทรวดี,จันทร์สุย,Miss Pattarawadee Chansui,ม.1,On-site
+211071,ด.ญ.,ภัทรวดี,จันทร์สุย,Pattarawadee Chansui,ม.1,On-site
 211072,ด.ญ.,ภัทรวิริญญ์,ยุทธวราภรณ์,Pattarawirin yutthawaraporn,ม.1,On-site
 211073,ด.ช.,ภูมิภัทร,ภาคภูมิจิตต์,Phumiphat Pakpoomjit,ม.1,On-site
 211074,ด.ช.,ภูสิทธิ์บดินล์,รอดมาธนาไชย,Phusitbodin Rodmatarnachai,ม.1,On-site
@@ -1142,9 +1157,10 @@
 211095,ด.ช.,สิรวิชญ์,บุญจันทร์เชย,Sirawit Boonjanchoei,ม.1,On-site
 211096,ด.ช.,หิรัณยพงศ์,สุขสวัสดิ์,Hiranyapong Suksawat,ม.1,On-site
 211097,ด.ช.,อธิวัฒน์,ตนภู,Athiwat Tonpu,ม.1,On-site
-211098,ด.ญ.,อภิรุจี,ใจเย็น,Apirujee. Jaiyen,ม.1,On-site
+211098,ด.ญ.,อภิรุจี,ใจเย็น,Apirujee Jaiyen,ม.1,On-site
 211099,ด.ญ.,อรกัญญา,บุตรเมือง,Orrakanya Butmuang,ม.1,On-site
 211100,ด.ญ.,อริญรดา,ภูหวดน้อย,Alinrada Poohoudnoi,ม.1,On-site
+211101,ด.ช.,ฐิติพันธ์,เสมสันต์,Thitipant Semson,ม.1,On-site
 212001,ด.ช.,กฤตเมส,ศรีโมรา,KRITTAMET SRIMORA,ม.1,Online
 212002,ด.ช.,คณพศ,เรืองแสงทอง,Kanaphot Ruangsaengthong,ม.1,Online
 212003,ด.ญ.,ชัชชา,พัฒนภิรมย์,CHATCHA PHATANAPHEROM,ม.1,Online
@@ -1193,10 +1209,10 @@
 221010,ด.ช.,ชยุตธัช,ติรชุลี,Chayuttat Thirachuree,ม.2,On-site
 221011,ด.ญ.,ชวัลนุช,เมืองใหม่,Chawannuch Muangmai,ม.2,On-site
 221012,ด.ญ.,ชัญญา,โอบอ้อม,CHANYA OABOAM,ม.2,On-site
-221013,ด.ช.,ชินะธัญณิฬฌ์,อัครจิระณาธรรม,Chinathannin. Akkharajiranatham,ม.2,On-site
+221013,ด.ช.,ชินะธัญณิฬฌ์,อัครจิระณาธรรม,Chinathannin Akkharajiranatham,ม.2,On-site
 221014,ด.ญ.,ฌอร,กิตธารเมธี,Cheron Kittarnmaytee,ม.2,On-site
 221015,ด.ญ.,ญดา,ปัณณกาญจนวงศ์,Yada Pannakarnjanawong,ม.2,On-site
-221016,ด.ญ.,ญาณิน,พิริยะชีวิน,Yanin.Piriyachewin,ม.2,On-site
+221016,ด.ญ.,ญาณิน,พิริยะชีวิน,Yanin Piriyachewin,ม.2,On-site
 221017,ด.ช.,ฐปนนท์,ศรลัมพ์,Thapanont Soralump,ม.2,On-site
 221018,ด.ช.,ณชณต,เรืองเกษา,Nachanot ruangkasa,ม.2,On-site
 221019,ด.ญ.,ณปภัช,พันธ์อุโมงค์,Napaphat Panumong,ม.2,On-site
@@ -1278,6 +1294,7 @@
 221095,ด.ช.,อัครวินท์,พลอยองุ่นศรี,AKRAWIN PLOYANGOONSRI,ม.2,On-site
 221096,ด.ญ.,อาภาภัทร,สมวงศ์,Arpapat Somwong,ม.2,On-site
 221097,ด.ญ.,อิงกริด,ภาระกานนท์,Ingrid bharakananda,ม.2,On-site
+221098,ด.ญ.,ณิชาวรรณ,เชื่อมสามัคคี,Nichawan Chuemsamakkee,ม.2,On-site
 222001,ด.ญ.,กัณญาพัชญ์,ปิ่นแก้ว,Kanyaphatch Pinkaew,ม.2,Online
 222002,ด.ช.,กิจติพัชญ์,พรรณบัวหลวง,Kitipat Phunbualuang,ม.2,Online
 222003,ด.ญ.,แก้วเจ้าจอม,วิเชียรรัตน์,Kaewjaojom Vichienrut,ม.2,Online
@@ -1332,7 +1349,7 @@
 231018,ด.ญ.,ญาณกร,หลีกหีม,Yanakorn leakhim,ม.3,On-site
 231019,ด.ช.,ญาณาธร,แซ่เล้า,Yanatorn Saelao,ม.3,On-site
 231020,ด.ช.,ญาณาธิป,สะพานทอง,Yanatip sapanthong,ม.3,On-site
-231021,น.ส.,ฐิตินันท์.,ภิโสรมย์,Thitinun. Pisorom,ม.3,On-site
+231021,น.ส.,ฐิตินันท์.,ภิโสรมย์,Thitinun Pisorom,ม.3,On-site
 231022,นาย,ฐิติพงศ์,พ่วงชิงงาม,Thitiphong Phuangchingngam,ม.3,On-site
 231023,ด.ช.,ณกานต์,ตั้งวรชัย,Nakorn Tangworachai,ม.3,On-site
 231024,ด.ญ.,ณชนก,คงพันธ์คุ้ม,Nachanok kongpunkoom,ม.3,On-site
@@ -1420,11 +1437,14 @@
 231106,ด.ญ.,สลิล,อัชชะ,SALYN ACHCHA,ม.3,On-site
 231107,ด.ญ.,สุกฤตา,ศรีพล,Sukrita Sripol,ม.3,On-site
 231108,นาย,สุทธิภัทร,ภู่ศิริฤทธิ์,SUTTHIPAT PUSIRIRIT,ม.3,On-site
-231109,ด.ญ.,สุพิชชา,อิศรเดช,Miss Supicha. Issaradej,ม.3,On-site
+231109,ด.ญ.,สุพิชชา,อิศรเดช,Supicha Issaradej,ม.3,On-site
 231110,ด.ช.,อธิปัตย์,โภคาพานิช,Athipat Prokapanic,ม.3,On-site
 231111,ด.ช.,อภิวิชญ์,อภิชัยทรัพย์,Aphiwit Aphichaisap,ม.3,On-site
 231112,ด.ญ.,อังสนา,ชุ่มเมืองเย็น,Aungsana Chummueangyen,ม.3,On-site
 231113,ด.ญ.,อินทุอร,จันทร์วิไลศรี,Intuorn Janvilaisri,ม.3,On-site
+231114,ด.ญ.,อมลรดา,ยิ้มอยู่,AMONRADA YIMYU,ม.3,On-site
+231115,ด.ช.,กันตพัฒน์,อิทธิพลกรวินท์,KUNTAPATH ITTIPOLKORRAWIN,ม.3,On-site
+231116,ด.ช.,ภูริณัฐ,สาดประดับ,PHURINAT SADPRADUB,ม.3,On-site
 232001,ด.ญ.,กมลพร,ทองรัตน์แก้ว,Kamonphon Thongratkaew,ม.3,Online
 232002,นาย,กฤตภาส,ชีรณวาณิช,Kittapas Chiranavanich,ม.3,Online
 232003,น.ส.,กันต์ชญานิศ,กิจรุ่งไพบูลย์,Kanchayanit kitrungpaiboon,ม.3,Online
@@ -1463,5 +1483,5 @@
 232036,ด.ญ.,สัณห์ธิชา,อัศวโกสีย์,Santicha ussawakosee,ม.3,Online
 232037,ด.ช.,สาริศณัฐ,ริยาพันธ์,SARISNUT RIYAPHAN,ม.3,Online
 232038,ด.ช.,สุวิจักขณ์,กิจถาวรสวัสดิ์,suvijak kittharwonsawant,ม.3,Online
-232039,ด.ญ.,อมลรดา,ยิ้มอยู่,AMONRADA YIMYU,ม.3,Online
-231888,ด.ช.,ตัวอย่าง,บ้านครูมด,Tuayang Baankrumod,ม.3,On-site
+232039,ด.ญ.,ชญานิษฐ์,อุปตา,Chayanit upata,ม.3,Online
+232040,ด.ช.,รณกร,มังกโรทัย,Ronnakorn Mungkarothai,ม.3,Online
