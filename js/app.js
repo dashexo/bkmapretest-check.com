@@ -22,7 +22,7 @@
   const VENUE_ONSITE_NOTE = 'ห้องประชุมใหญ่ Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
   const VENUE_ONSITE_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=MCC+Hall+The+Mall+Lifestore+Ngamwongwan';
   const VENUE_ONLINE_NAME = 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST';
-  const VENUE_ONLINE_NOTE = 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศและคู่มือเข้าสอบในไลน์กลุ่มสอบ PRE-TEST';
+  const VENUE_ONLINE_NOTE = 'ไม่ต้องเดินทางมาสนามสอบ · จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST';
 
   const DIGIT_COLORS = ['#004AAD', '#00738C', '#B87D14', '#072448', '#072448', '#072448'];
 
@@ -318,16 +318,17 @@
     let timetable = [];
 
     if (isOnline) {
+      const onlineTime = isPrimary ? '11.00 - 14.30 น.' : '15.00 - 18.30 น.';
       roundName = 'รูปแบบออนไลน์ (Online · ' + stageLabel + ')';
       roundShort = 'Online · ' + stageLabel;
-      examTime = 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST';
-      registerTime = 'เตรียมอุปกรณ์และตรวจสอบรหัส 6 หลักก่อนเริ่มสอบ 10–15 นาที';
+      examTime = onlineTime;
+      registerTime = 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที';
       reviewTime = 'ติดตามรายละเอียดและประกาศผลผ่านไลน์กลุ่มสอบ PRE-TEST';
       venueName = VENUE_ONLINE_NAME;
       venueNote = VENUE_ONLINE_NOTE;
       timetable = [
-        { time: 'ก่อนเวลาสอบ', detail: 'รอรับคำชี้แจงและเตรียมความพร้อมในไลน์กลุ่มสอบ PRE-TEST' },
-        { time: 'วันสอบ 10 ธ.ค. 69', detail: 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST' },
+        { time: 'ก่อนเวลาสอบ', detail: 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที' },
+        { time: onlineTime, detail: 'ทำข้อสอบออนไลน์ BAANKRUMOD PRE-TEST 2027 (' + stageLabel + ')' },
         { time: 'หลังสอบเสร็จ', detail: 'ติดตามเฉลยแนวข้อสอบและประกาศผลผ่านช่องทางสถาบัน' }
       ];
     } else if (isPrimary) {
@@ -592,11 +593,9 @@
       return '<span class="wallet-digit-tile">' + escapeHtml(digit) + '</span>';
     }).join('');
 
-    const timeIconHtml = info.isOnline
-      ? '<span class="ios-squircle-icon ios-icon-teal" aria-hidden="true">' + ICONS.laptopIos + '</span>'
-      : info.isPrimary
-        ? '<span class="ios-squircle-icon ios-icon-gold" aria-hidden="true">' + ICONS.sunIos + '</span>'
-        : '<span class="ios-squircle-icon ios-icon-navy" aria-hidden="true">' + ICONS.clockIos + '</span>';
+    const timeIconHtml = info.isPrimary
+      ? '<span class="ios-squircle-icon ios-icon-gold" aria-hidden="true">' + ICONS.sunIos + '</span>'
+      : '<span class="ios-squircle-icon ios-icon-navy" aria-hidden="true">' + ICONS.clockIos + '</span>';
 
     const venueRowHtml = info.isOnline
       ? '<div class="wallet-detail-row">' +
@@ -680,7 +679,7 @@
               '</span>' +
               '<div class="wallet-detail-right">' +
                 '<span class="wallet-detail-value">' + escapeHtml(info.examTime) + '</span>' +
-                (info.isOnline ? '' : '<span class="wallet-detail-sub">' + escapeHtml(info.registerTime) + '</span>') +
+                '<span class="wallet-detail-sub">' + escapeHtml(info.registerTime) + '</span>' +
               '</div>' +
             '</div>' +
 
@@ -879,7 +878,7 @@
             'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
             'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
             'ดินสอ 2B / ปากกา และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
-            'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST กรุณาติดตามประกาศก่อนเวลาสอบ 10–15 นาที'
+            'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที'
           ]
         : [
             'ดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา',
@@ -978,7 +977,7 @@
     const a6ChecklistLines = info.isOnline
       ? [
           'ตรวจสอบรหัส 6 หลักให้ตรงกับบัตรนี้ทุกครั้งก่อนส่งคำตอบ',
-          'รอรับข้อสอบที่จัดส่งให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 10–15 นาที',
+          'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที',
           'เตรียมอินเทอร์เน็ตและอุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
         ]
       : [
@@ -1028,7 +1027,7 @@
             '<div class="admit-venue-compact">' +
               '<div class="admit-venue-line"><strong>วัน/เวลา:</strong> <span>' + escapeHtml(info.examDateShort + ' · ' + info.examTime) + '</span></div>' +
               '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
-              '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'ไม่ต้องเดินทางมาสนามสอบ · ติดตามประกาศในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที') + '</span></div>' +
+              '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที') + '</span></div>' +
             '</div>' +
 
             '<div class="omr-guide-box">' +
