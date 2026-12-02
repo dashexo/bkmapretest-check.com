@@ -66,7 +66,10 @@
     externalLink: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
     mapPinXs: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
     download: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
-    loader: '<svg class="icon icon-sm icon-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>'
+    loader: '<svg class="icon icon-sm icon-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>',
+    xCircle: '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+    ban: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',
+    arrowLeftRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>'
   };
 
   /* ------------------------------------------------------------------------
@@ -228,6 +231,74 @@
       return fallbackIndex;
     }
 
+    function findOptionalCol(exactCandidates, includeCandidates, excludeIndices) {
+      const excluded = excludeIndices || [];
+      for (let i = 0; i < exactCandidates.length; i += 1) {
+        const idx = header.findIndex(function (h, hIdx) {
+          return excluded.indexOf(hIdx) === -1 && h.toLowerCase() === exactCandidates[i].toLowerCase();
+        });
+        if (idx !== -1) {
+          return idx;
+        }
+      }
+      for (let i = 0; i < includeCandidates.length; i += 1) {
+        const idx = header.findIndex(function (h, hIdx) {
+          return excluded.indexOf(hIdx) === -1 && h.toLowerCase().includes(includeCandidates[i].toLowerCase());
+        });
+        if (idx !== -1) {
+          return idx;
+        }
+      }
+      return -1;
+    }
+
+    function parseStudentStatus(rawStatus, rawNote) {
+      const statusText = String(rawStatus || '').trim();
+      const statusNote = String(rawNote || '').trim();
+      const lowerStatus = normalizeText(statusText);
+
+      if (
+        statusText.includes('สละสิทธิ์') ||
+        lowerStatus === 'withdrawn' ||
+        lowerStatus === 'cancelled' ||
+        lowerStatus === 'canceled'
+      ) {
+        return {
+          status: 'withdrawn',
+          statusLabel: 'สละสิทธิ์',
+          statusNote: statusNote,
+          transferNote: '',
+          isWithdrawn: true,
+          isTransferred: false
+        };
+      }
+
+      if (
+        statusText.includes('ย้าย') ||
+        lowerStatus === 'transferred' ||
+        lowerStatus === 'moved' ||
+        statusNote.indexOf('ย้ายมาจาก') === 0
+      ) {
+        return {
+          status: 'transferred',
+          statusLabel: 'ย้ายรูปแบบ',
+          statusNote: statusNote,
+          transferNote: statusNote || 'ย้ายรูปแบบการสอบแล้ว',
+          isWithdrawn: false,
+          isTransferred: true
+        };
+      }
+
+      return {
+        status: 'normal',
+        statusLabel: 'ปกติ',
+        statusNote: statusNote,
+        transferNote: '',
+        isWithdrawn: false,
+        isTransferred: false
+      };
+    }
+
     const idxCode = findCol(['รหัสสอบ 6 หลัก', 'รหัสสอบ', 'exam_id', 'code'], 0);
     const idxPrefix = findCol(['คำนำหน้า', 'prefix', 'title'], 1);
     const idxFirst = findCol(['ชื่อจริง', 'ชื่อ', 'first_name'], 2);
@@ -235,6 +306,17 @@
     const idxEn = findCol(['ชื่อ-นามสกุล (EN)', 'ชื่อ-นามสกุล', 'english', 'en'], 4);
     const idxLevel = findCol(['ระดับชั้น', 'ชั้น', 'grade', 'level'], 5);
     const idxMode = findCol(['รูปแบบการสอบ', 'รูปแบบ', 'mode', 'format'], 6);
+    const baseCols = [idxCode, idxPrefix, idxFirst, idxLast, idxEn, idxLevel, idxMode];
+    const idxStatusNote = findOptionalCol(
+      ['หมายเหตุสถานะ', 'status_note', 'status note', 'remark'],
+      ['หมายเหตุ', 'note', 'remark'],
+      baseCols
+    );
+    const idxStatus = findOptionalCol(
+      ['สถานะ', 'status'],
+      ['สถานะ', 'status'],
+      baseCols.concat(idxStatusNote !== -1 ? [idxStatusNote] : [])
+    );
 
     const students = [];
 
@@ -253,6 +335,9 @@
       const decoded = decodeExamCode(code, row[idxLevel], row[idxMode]);
       const fullNameTh = [prefix, firstName, lastName].filter(Boolean).join(' ').replace(/\s+/g, ' ');
       const compactTh = (prefix + firstName + lastName).replace(/\s+/g, '');
+      const rawStatus = idxStatus !== -1 ? row[idxStatus] : '';
+      const rawStatusNote = idxStatusNote !== -1 ? row[idxStatusNote] : '';
+      const statusInfo = parseStudentStatus(rawStatus, rawStatusNote);
 
       students.push({
         code: code,
@@ -263,6 +348,12 @@
         nameEn: nameEn,
         level: decoded.level,
         mode: decoded.mode,
+        status: statusInfo.status,
+        statusLabel: statusInfo.statusLabel,
+        statusNote: statusInfo.statusNote,
+        transferNote: statusInfo.transferNote,
+        isWithdrawn: statusInfo.isWithdrawn,
+        isTransferred: statusInfo.isTransferred,
         decoded: decoded,
         _searchIndex: normalizeText([
           code,
@@ -273,7 +364,8 @@
           compactTh,
           nameEn,
           decoded.level,
-          decoded.mode
+          decoded.mode,
+          statusInfo.statusNote
         ].join(' '))
       });
     }
@@ -532,16 +624,22 @@
   function renderMatchList(matches) {
     const visible = matches.slice(0, MAX_LIST_RESULTS);
     const rowsHtml = visible.map(function (student, idx) {
+      const statusTagHtml = student.isWithdrawn
+        ? '<span class="match-status-pill is-withdrawn">สละสิทธิ์</span>'
+        : student.isTransferred
+          ? '<span class="match-status-pill is-transferred">ย้ายรูปแบบ</span>'
+          : '';
       return (
         '<button type="button" class="match-row stagger-item" style="--stagger-i:' + Math.min(idx, 8) + '" data-code="' + escapeHtml(student.code) + '">' +
-          '<div class="match-row-info">' +
-            '<span class="match-row-name">' + escapeHtml(student.fullNameTh) + '</span>' +
-            '<span class="match-row-en">' + escapeHtml((student.nameEn ? student.nameEn + ' · ' : '') + student.level + ' · ' + student.mode) + '</span>' +
-          '</div>' +
-          '<div class="match-row-meta">' +
-            '<span class="match-code-pill">' + escapeHtml(student.code) + '</span>' +
-            '<span class="ios-chevron">' + ICONS.chevronRight + '</span>' +
-          '</div>' +
+        '<div class="match-row-info">' +
+        '<span class="match-row-name">' + escapeHtml(student.fullNameTh) + '</span>' +
+        '<span class="match-row-en">' + escapeHtml((student.nameEn ? student.nameEn + ' · ' : '') + student.level + ' · ' + student.mode) + '</span>' +
+        '</div>' +
+        '<div class="match-row-meta">' +
+        statusTagHtml +
+        '<span class="match-code-pill' + (student.isWithdrawn ? ' is-withdrawn' : '') + '">' + escapeHtml(student.code) + '</span>' +
+        '<span class="ios-chevron">' + ICONS.chevronRight + '</span>' +
+        '</div>' +
         '</button>'
       );
     }).join('');
@@ -552,12 +650,12 @@
 
     els.resultsSection.innerHTML =
       '<div class="match-list-wrap animate-fade-slide">' +
-        '<div class="match-list-header">' +
-          '<h2 class="match-list-title">เลือกรายชื่อผู้เข้าสอบ</h2>' +
-          '<span class="match-count-pill">พบ ' + matches.length + ' รายการ</span>' +
-        '</div>' +
-        '<div class="match-list">' + rowsHtml + '</div>' +
-        overflowNote +
+      '<div class="match-list-header">' +
+      '<h2 class="match-list-title">เลือกรายชื่อผู้เข้าสอบ</h2>' +
+      '<span class="match-count-pill">พบ ' + matches.length + ' รายการ</span>' +
+      '</div>' +
+      '<div class="match-list">' + rowsHtml + '</div>' +
+      overflowNote +
       '</div>';
 
     const rowButtons = els.resultsSection.querySelectorAll('.match-row');
@@ -580,13 +678,19 @@
 
   function renderStudentResultCard(student, showBackBtn) {
     const info = student.decoded;
-    const accentClass = info.isOnline ? 'wallet-accent-online' : 'wallet-accent-onsite';
+    const isWithdrawn = Boolean(student.isWithdrawn);
+    const isTransferred = Boolean(student.isTransferred);
+    const accentClass = isWithdrawn
+      ? 'wallet-accent-withdrawn'
+      : info.isOnline
+        ? 'wallet-accent-online'
+        : 'wallet-accent-onsite';
     const modePillClass = info.isOnline ? 'wallet-pill-online' : 'wallet-pill-onsite';
     const backBtnHtml = showBackBtn
       ? '<button type="button" id="back-to-matches-btn" class="back-to-list-btn">' +
-          ICONS.chevronLeft +
-          '<span>กลับไปดูรายชื่อที่ค้นพบ (' + state.currentMatches.length + ')</span>' +
-        '</button>'
+      ICONS.chevronLeft +
+      '<span>กลับไปดูรายชื่อที่ค้นพบ (' + state.currentMatches.length + ')</span>' +
+      '</button>'
       : '';
 
     const digitTilesHtml = info.digits.map(function (digit) {
@@ -597,100 +701,140 @@
       ? '<span class="ios-squircle-icon ios-icon-gold" aria-hidden="true">' + ICONS.sunIos + '</span>'
       : '<span class="ios-squircle-icon ios-icon-navy" aria-hidden="true">' + ICONS.clockIos + '</span>';
 
+    const badgesHtml = isWithdrawn
+      ? '<span class="wallet-pill wallet-pill-grade">' + escapeHtml(student.level) + '</span>' +
+      '<span class="wallet-pill wallet-pill-withdrawn">' + ICONS.xCircle + '<span>สละสิทธิ์การเข้าสอบ</span></span>'
+      : '<span class="wallet-pill wallet-pill-grade">' + escapeHtml(student.level) + '</span>' +
+      '<span class="wallet-pill ' + modePillClass + '">' + escapeHtml(student.mode) + '</span>' +
+      (isTransferred ? '<span class="wallet-pill wallet-pill-transferred">' + ICONS.arrowLeftRight + '<span>ย้ายรูปแบบ</span></span>' : '');
+
+    const transferBannerHtml = isTransferred
+      ? '<div class="wallet-status-banner is-transferred stagger-item" style="--stagger-i:0" role="status">' +
+      ICONS.arrowLeftRight +
+      '<span>' + escapeHtml(student.transferNote || 'ย้ายรูปแบบการสอบแล้ว') + '</span>' +
+      '</div>'
+      : '';
+
+    const copyBtnHtml = isWithdrawn
+      ? ''
+      : '<button type="button" id="copy-code-btn" class="copy-code-btn">' +
+      ICONS.copy +
+      '<span>คัดลอก</span>' +
+      '</button>';
+
+    const withdrawnStampHtml = isWithdrawn
+      ? '<div class="withdrawn-stamp-badge" aria-label="สละสิทธิ์ CANCELLED">' +
+      '<span class="withdrawn-stamp-th">สละสิทธิ์</span>' +
+      '<span class="withdrawn-stamp-en">CANCELLED</span>' +
+      '</div>'
+      : '';
+
+    const actionAreaHtml = isWithdrawn
+      ? '<div class="wallet-withdrawn-footer stagger-item" style="--stagger-i:2">' +
+      '<div class="wallet-status-banner is-withdrawn" role="alert">' +
+      ICONS.ban +
+      '<span>รายการนี้ได้แจ้งสละสิทธิ์แล้ว ไม่สามารถใช้สิทธิ์เข้าสอบได้</span>' +
+      '</div>' +
+      '<button type="button" id="open-preview-btn" class="wallet-withdrawn-preview-btn">' +
+      ICONS.eye +
+      '<span>ดูตัวอย่างเอกสาร (ประทับตราสละสิทธิ์)</span>' +
+      '</button>' +
+      '</div>'
+      : '<button type="button" id="open-preview-btn" class="wallet-primary-btn stagger-item" style="--stagger-i:2">' +
+      ICONS.download +
+      '<span>ดูบัตรประจำตัวสอบ / ดาวน์โหลด PDF</span>' +
+      '</button>';
+
     const venueRowHtml = info.isOnline
       ? '<div class="wallet-detail-row">' +
-          '<span class="wallet-detail-lead">' +
-            '<span class="ios-squircle-icon ios-icon-teal" aria-hidden="true">' + ICONS.laptopIos + '</span>' +
-            '<span class="wallet-detail-label">ช่องทาง</span>' +
-          '</span>' +
-          '<div class="wallet-detail-right">' +
-            '<span class="wallet-detail-value">จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST</span>' +
-          '</div>' +
-        '</div>'
+      '<span class="wallet-detail-lead">' +
+      '<span class="ios-squircle-icon ios-icon-teal" aria-hidden="true">' + ICONS.laptopIos + '</span>' +
+      '<span class="wallet-detail-label">ช่องทาง</span>' +
+      '</span>' +
+      '<div class="wallet-detail-right">' +
+      '<span class="wallet-detail-value">จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST</span>' +
+      '</div>' +
+      '</div>'
       : '<div class="wallet-detail-row">' +
-          '<span class="wallet-detail-lead">' +
-            '<span class="ios-squircle-icon ios-icon-mint" aria-hidden="true">' + ICONS.mapPinIos + '</span>' +
-            '<span class="wallet-detail-label">สถานที่</span>' +
-          '</span>' +
-          '<div class="wallet-detail-right">' +
-            '<a href="' + VENUE_ONSITE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="wallet-detail-link">' +
-              '<span>MCC Hall เดอะมอลล์ งามวงศ์วาน</span>' +
-              '<span class="ios-chevron">' + ICONS.chevronRight + '</span>' +
-            '</a>' +
-            '<span class="wallet-detail-sub">Free Seating เข้าก่อนนั่งก่อน</span>' +
-          '</div>' +
-        '</div>';
+      '<span class="wallet-detail-lead">' +
+      '<span class="ios-squircle-icon ios-icon-mint" aria-hidden="true">' + ICONS.mapPinIos + '</span>' +
+      '<span class="wallet-detail-label">สถานที่</span>' +
+      '</span>' +
+      '<div class="wallet-detail-right">' +
+      '<a href="' + VENUE_ONSITE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="wallet-detail-link">' +
+      '<span>MCC Hall เดอะมอลล์ งามวงศ์วาน</span>' +
+      '<span class="ios-chevron">' + ICONS.chevronRight + '</span>' +
+      '</a>' +
+      '<span class="wallet-detail-sub">Free Seating เข้าก่อนนั่งก่อน</span>' +
+      '</div>' +
+      '</div>';
 
     els.resultsSection.innerHTML =
-      '<article class="wallet-card animate-fade-slide">' +
-        '<div class="wallet-accent-line ' + accentClass + '" aria-hidden="true"></div>' +
+      '<article class="wallet-card' + (isWithdrawn ? ' wallet-card-withdrawn' : '') + ' animate-fade-slide">' +
+      '<div class="wallet-accent-line ' + accentClass + '" aria-hidden="true"></div>' +
 
-        '<div class="wallet-top-section">' +
-          backBtnHtml +
-          '<div class="wallet-header">' +
-            '<div class="wallet-identity">' +
-              '<span class="wallet-eyebrow">BAANKRUMOD PRE-TEST 2027</span>' +
-              '<h2 class="wallet-name-th">' + escapeHtml(student.fullNameTh) + '</h2>' +
-              (student.nameEn ? '<p class="wallet-name-en">' + escapeHtml(student.nameEn) + '</p>' : '') +
-            '</div>' +
-            '<div class="wallet-badges">' +
-              '<span class="wallet-pill wallet-pill-grade">' + escapeHtml(student.level) + '</span>' +
-              '<span class="wallet-pill ' + modePillClass + '">' + escapeHtml(student.mode) + '</span>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
+      '<div class="wallet-top-section">' +
+      backBtnHtml +
+      '<div class="wallet-header">' +
+      '<div class="wallet-identity">' +
+      '<span class="wallet-eyebrow">BAANKRUMOD PRE-TEST 2027</span>' +
+      '<h2 class="wallet-name-th">' + escapeHtml(student.fullNameTh) + '</h2>' +
+      (student.nameEn ? '<p class="wallet-name-en">' + escapeHtml(student.nameEn) + '</p>' : '') +
+      '</div>' +
+      '<div class="wallet-badges">' + badgesHtml + '</div>' +
+      '</div>' +
+      '</div>' +
 
-        '<div class="wallet-ticket-divider" aria-hidden="true">' +
-          '<span class="wallet-notch wallet-notch-left"></span>' +
-          '<span class="wallet-notch wallet-notch-right"></span>' +
-        '</div>' +
+      '<div class="wallet-ticket-divider" aria-hidden="true">' +
+      '<span class="wallet-notch wallet-notch-left"></span>' +
+      '<span class="wallet-notch wallet-notch-right"></span>' +
+      '</div>' +
 
-        '<div class="wallet-bottom-section">' +
-          '<div class="wallet-code-box stagger-item" style="--stagger-i:0">' +
-            '<div class="wallet-code-top">' +
-              '<span class="wallet-code-label">เลขประจำตัวสอบ 6 หลัก</span>' +
-              '<button type="button" id="copy-code-btn" class="copy-code-btn">' +
-                ICONS.copy +
-                '<span>คัดลอก</span>' +
-              '</button>' +
-            '</div>' +
-            '<div class="wallet-digit-tiles" aria-label="รหัสประจำตัวสอบ ' + escapeHtml(student.code) + '">' +
-              digitTilesHtml +
-            '</div>' +
-            '<p class="wallet-code-meta">' + escapeHtml(info.stageLabel + ' · ' + student.level + ' · ' + student.mode + ' · ลำดับที่นั่ง ' + info.seatNo) + '</p>' +
-          '</div>' +
+      '<div class="wallet-bottom-section">' +
+      transferBannerHtml +
 
-          '<div class="wallet-details-list stagger-item" style="--stagger-i:1">' +
-            '<div class="wallet-detail-row">' +
-              '<span class="wallet-detail-lead">' +
-                '<span class="ios-squircle-icon ios-icon-blue" aria-hidden="true">' + ICONS.calendarIos + '</span>' +
-                '<span class="wallet-detail-label">วันสอบ</span>' +
-              '</span>' +
-              '<div class="wallet-detail-right">' +
-                '<span class="wallet-detail-value">' + escapeHtml(info.examDateShort) + '</span>' +
-                '<span class="wallet-detail-sub">' + escapeHtml(info.roundShort) + '</span>' +
-              '</div>' +
-            '</div>' +
+      '<div class="wallet-code-box' + (isWithdrawn ? ' is-withdrawn' : '') + ' stagger-item" style="--stagger-i:0">' +
+      '<div class="wallet-code-top">' +
+      '<span class="wallet-code-label">เลขประจำตัวสอบ 6 หลัก</span>' +
+      copyBtnHtml +
+      '</div>' +
+      '<div class="wallet-digit-stage">' +
+      '<div class="wallet-digit-tiles" aria-label="รหัสประจำตัวสอบ ' + escapeHtml(student.code) + '">' +
+      digitTilesHtml +
+      '</div>' +
+      withdrawnStampHtml +
+      '</div>' +
+      '<p class="wallet-code-meta">' + escapeHtml(info.stageLabel + ' · ' + student.level + ' · ' + student.mode + ' · ลำดับที่นั่ง ' + info.seatNo) + '</p>' +
+      '</div>' +
 
-            '<div class="wallet-detail-row">' +
-              '<span class="wallet-detail-lead">' +
-                timeIconHtml +
-                '<span class="wallet-detail-label">เวลาสอบ</span>' +
-              '</span>' +
-              '<div class="wallet-detail-right">' +
-                '<span class="wallet-detail-value">' + escapeHtml(info.examTime) + '</span>' +
-                '<span class="wallet-detail-sub">' + escapeHtml(info.registerTime) + '</span>' +
-              '</div>' +
-            '</div>' +
+      '<div class="wallet-details-list stagger-item" style="--stagger-i:1">' +
+      '<div class="wallet-detail-row">' +
+      '<span class="wallet-detail-lead">' +
+      '<span class="ios-squircle-icon ios-icon-blue" aria-hidden="true">' + ICONS.calendarIos + '</span>' +
+      '<span class="wallet-detail-label">วันสอบ</span>' +
+      '</span>' +
+      '<div class="wallet-detail-right">' +
+      '<span class="wallet-detail-value">' + escapeHtml(info.examDateShort) + '</span>' +
+      '<span class="wallet-detail-sub">' + escapeHtml(info.roundShort) + '</span>' +
+      '</div>' +
+      '</div>' +
 
-            venueRowHtml +
-          '</div>' +
+      '<div class="wallet-detail-row">' +
+      '<span class="wallet-detail-lead">' +
+      timeIconHtml +
+      '<span class="wallet-detail-label">เวลาสอบ</span>' +
+      '</span>' +
+      '<div class="wallet-detail-right">' +
+      '<span class="wallet-detail-value">' + escapeHtml(info.examTime) + '</span>' +
+      '<span class="wallet-detail-sub">' + escapeHtml(info.registerTime) + '</span>' +
+      '</div>' +
+      '</div>' +
 
-          '<button type="button" id="open-preview-btn" class="wallet-primary-btn stagger-item" style="--stagger-i:2">' +
-            ICONS.download +
-            '<span>ดูบัตรประจำตัวสอบ / ดาวน์โหลด PDF</span>' +
-          '</button>' +
-        '</div>' +
+      venueRowHtml +
+      '</div>' +
+
+      actionAreaHtml +
+      '</div>' +
       '</article>';
 
     const backBtn = document.getElementById('back-to-matches-btn');
@@ -724,10 +868,10 @@
 
     els.resultsSection.innerHTML =
       '<div class="empty-state-card animate-fade-slide">' +
-        '<div class="empty-state-icon">' + ICONS.searchX + '</div>' +
-        '<h2 class="empty-state-title">ไม่พบข้อมูลผู้เข้าสอบ</h2>' +
-        '<p class="empty-state-desc">ไม่พบรายชื่อที่ตรงกับ “' + escapeHtml(query) + '”' + levelNote + '</p>' +
-        '<p class="empty-state-hint">ลองตรวจสอบตัวสะกด เลือกระดับชั้น “ทั้งหมด” หรือติดต่อ LINE @bkma</p>' +
+      '<div class="empty-state-icon">' + ICONS.searchX + '</div>' +
+      '<h2 class="empty-state-title">ไม่พบข้อมูลผู้เข้าสอบ</h2>' +
+      '<p class="empty-state-desc">ไม่พบรายชื่อที่ตรงกับ “' + escapeHtml(query) + '”' + levelNote + '</p>' +
+      '<p class="empty-state-hint">ลองตรวจสอบตัวสะกด เลือกระดับชั้น “ทั้งหมด” หรือติดต่อ LINE @bkma</p>' +
       '</div>';
   }
 
@@ -856,119 +1000,130 @@
   function buildAdmitCardHtml(student, size) {
     const info = student.decoded;
     const omrSvg = buildOmrSvg(student.code);
+    const isWithdrawn = Boolean(student.isWithdrawn);
+    const isTransferred = Boolean(student.isTransferred);
+    const withdrawnStampOverlay = isWithdrawn
+      ? '<div class="admit-withdrawn-stamp" aria-label="สละสิทธิ์ ยกเลิกสิทธิ์เข้าสอบ">' +
+      '<span class="admit-withdrawn-stamp-th">สละสิทธิ์</span>' +
+      '<span class="admit-withdrawn-stamp-en">WITHDRAWN · ยกเลิกสิทธิ์เข้าสอบ</span>' +
+      '</div>'
+      : '';
+    const transferNoteText = student.transferNote || 'ย้ายรูปแบบการสอบแล้ว';
 
     const logoBlock =
       '<div class="admit-logo-box">' +
-        '<img src="assets/logo.png" alt="Baankrumod Academy" class="admit-logo-img" onerror="this.classList.add(\'img-missing\')">' +
-        '<span class="admit-logo-fallback">BKMA</span>' +
+      '<img src="assets/logo.png" alt="Baankrumod Academy" class="admit-logo-img" onerror="this.classList.add(\'img-missing\')">' +
+      '<span class="admit-logo-fallback">BKMA</span>' +
       '</div>';
 
     if (size === 'a5') {
       const timetableRows = info.timetable.map(function (item) {
         return (
           '<tr>' +
-            '<td class="tt-time">' + escapeHtml(item.time) + '</td>' +
-            '<td>' + escapeHtml(item.detail) + '</td>' +
+          '<td class="tt-time">' + escapeHtml(item.time) + '</td>' +
+          '<td>' + escapeHtml(item.detail) + '</td>' +
           '</tr>'
         );
       }).join('');
 
       const a5ChecklistItems = info.isOnline
         ? [
-            'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
-            'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
-            'ดินสอ 2B / ปากกา และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
-            'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที'
-          ]
+          'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
+          'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
+          'ดินสอ 2B / ปากกา และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
+          'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที'
+        ]
         : [
-            'ดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา',
-            'บัตรประจำตัวสอบใบนี้ และห้ามใช้มือถือในห้องสอบ',
-            'เสื้อกันหนาว (ห้องประชุมแอร์เย็น)',
-            'ย้ำเขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ'
-          ];
+          'ดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา',
+          'บัตรประจำตัวสอบใบนี้ และห้ามใช้มือถือในห้องสอบ',
+          'เสื้อกันหนาว (ห้องประชุมแอร์เย็น)',
+          'ย้ำเขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ'
+        ];
 
       const checklistHtml = a5ChecklistItems.map(function (line) {
         return (
           '<li class="admit-checklist-item">' +
-            '<span class="chk-box" aria-hidden="true"></span>' +
-            '<span>' + escapeHtml(line) + '</span>' +
+          '<span class="chk-box" aria-hidden="true"></span>' +
+          '<span>' + escapeHtml(line) + '</span>' +
           '</li>'
         );
       }).join('');
 
       return (
         '<div class="admit-cut-frame frame-a5">' +
-          '<div class="admit-cut-label">' +
-            '<span class="admit-cut-label-left">' + ICONS.scissors + '<span>แนวตัด / พับครึ่งด้านบนของกระดาษ A4 (ขนาด A5 · กว้าง 186 มม.)</span></span>' +
-            '<span>BAANKRUMOD PRE-TEST 2027</span>' +
-          '</div>' +
+        '<div class="admit-cut-label">' +
+        '<span class="admit-cut-label-left">' + ICONS.scissors + '<span>แนวตัด / พับครึ่งด้านบนของกระดาษ A4 (ขนาด A5 · กว้าง 186 มม.)</span></span>' +
+        '<span>BAANKRUMOD PRE-TEST 2027</span>' +
+        '</div>' +
 
-          '<div class="admit-card admit-card-a5">' +
-            '<div class="admit-header">' +
-              '<div class="admit-header-brand">' +
-                logoBlock +
-                '<div class="admit-header-titles">' +
-                  '<span class="admit-project-name">BAANKRUMOD PRE-TEST 2027</span>' +
-                  '<span class="admit-doc-title">บัตรประจำตัวสอบ · EXAMINATION ADMIT CARD</span>' +
-                '</div>' +
-              '</div>' +
-              '<span class="admit-header-tag">ขนาด A5</span>' +
-            '</div>' +
+        '<div class="admit-card admit-card-a5">' +
+        '<div class="admit-header">' +
+        '<div class="admit-header-brand">' +
+        logoBlock +
+        '<div class="admit-header-titles">' +
+        '<span class="admit-project-name">BAANKRUMOD PRE-TEST 2027</span>' +
+        '<span class="admit-doc-title">บัตรประจำตัวสอบ · EXAMINATION ADMIT CARD</span>' +
+        '</div>' +
+        '</div>' +
+        '<span class="admit-header-tag">ขนาด A5</span>' +
+        '</div>' +
 
-            '<div class="admit-gold-ribbon">' +
-              '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateFull) + '</span>' +
-              '<span>รูปแบบ: ' + escapeHtml(student.mode) + '</span>' +
-            '</div>' +
+        '<div class="admit-gold-ribbon">' +
+        '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateFull) + '</span>' +
+        '<span>รูปแบบ: ' + escapeHtml(student.mode) + '</span>' +
+        '</div>' +
 
-            '<div class="admit-body-a5">' +
-              '<div class="admit-a5-left">' +
-                '<div class="admit-student-box">' +
-                  '<div class="admit-student-row">' +
-                    '<div>' +
-                      '<div class="admit-student-name">' + escapeHtml(student.fullNameTh) + '</div>' +
-                      (student.nameEn ? '<div class="admit-student-en">' + escapeHtml(student.nameEn) + '</div>' : '') +
-                    '</div>' +
-                    '<div class="admit-student-badges">' +
-                      '<span class="admit-mini-pill">' + escapeHtml(student.level) + '</span>' +
-                      '<span class="admit-mini-pill">ที่นั่ง ' + escapeHtml(info.seatNo) + '</span>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>' +
+        '<div class="admit-body-a5">' +
+        '<div class="admit-a5-left">' +
+        '<div class="admit-student-box">' +
+        '<div class="admit-student-row">' +
+        '<div>' +
+        '<div class="admit-student-name">' + escapeHtml(student.fullNameTh) + '</div>' +
+        (student.nameEn ? '<div class="admit-student-en">' + escapeHtml(student.nameEn) + '</div>' : '') +
+        '</div>' +
+        '<div class="admit-student-badges">' +
+        '<span class="admit-mini-pill">' + escapeHtml(student.level) + '</span>' +
+        '<span class="admit-mini-pill">ที่นั่ง ' + escapeHtml(info.seatNo) + '</span>' +
+        '</div>' +
+        '</div>' +
+        '</div>' +
 
-                '<div class="admit-section-box">' +
-                  '<div class="admit-section-heading">สถานที่สอบและกำหนดการ</div>' +
-                  '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
-                  '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + escapeHtml(info.venueNote) + '</span></div>' +
-                '</div>' +
+        '<div class="admit-section-box">' +
+        '<div class="admit-section-heading">สถานที่สอบและกำหนดการ</div>' +
+        '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
+        '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + escapeHtml(info.venueNote) + '</span></div>' +
+        (isTransferred ? '<div class="admit-transfer-note"><strong>หมายเหตุย้ายรูปแบบ:</strong> <span>' + escapeHtml(transferNoteText) + '</span></div>' : '') +
+        '</div>' +
 
-                '<div class="admit-section-box">' +
-                  '<div class="admit-section-heading">ตารางเวลาสอบย่อย</div>' +
-                  '<table class="admit-timetable"><tbody>' + timetableRows + '</tbody></table>' +
-                '</div>' +
+        '<div class="admit-section-box">' +
+        '<div class="admit-section-heading">ตารางเวลาสอบย่อย</div>' +
+        '<table class="admit-timetable"><tbody>' + timetableRows + '</tbody></table>' +
+        '</div>' +
 
-                '<div class="admit-section-box">' +
-                  '<div class="admit-section-heading">' + ICONS.checkSquare + '<span>เช็กลิสต์จัดกระเป๋าก่อนเข้าสอบ</span></div>' +
-                  '<ul class="admit-checklist-items">' + checklistHtml + '</ul>' +
-                '</div>' +
-              '</div>' +
+        '<div class="admit-section-box">' +
+        '<div class="admit-section-heading">' + ICONS.checkSquare + '<span>เช็กลิสต์จัดกระเป๋าก่อนเข้าสอบ</span></div>' +
+        '<ul class="admit-checklist-items">' + checklistHtml + '</ul>' +
+        '</div>' +
+        '</div>' +
 
-              '<div class="admit-a5-right">' +
-                '<div class="omr-guide-box">' +
-                  '<div class="omr-code-hero">' +
-                    '<span class="omr-code-hero-label">เลขประจำตัวสอบ 6 หลัก (ไกด์ฝน OMR)</span>' +
-                    '<span class="omr-code-hero-value">' + escapeHtml(student.code) + '</span>' +
-                  '</div>' +
-                  '<div class="omr-svg-wrap">' + omrSvg + '</div>' +
-                  '<div class="omr-legend-note">วงกลมทึบ = ตำแหน่งที่ต้องฝนด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
-                '</div>' +
+        '<div class="admit-a5-right">' +
+        '<div class="omr-guide-box">' +
+        '<div class="omr-code-hero">' +
+        '<span class="omr-code-hero-label">เลขประจำตัวสอบ 6 หลัก (ไกด์ฝน OMR)</span>' +
+        '<span class="omr-code-hero-value">' + escapeHtml(student.code) + '</span>' +
+        '</div>' +
+        '<div class="omr-svg-wrap">' + omrSvg + '</div>' +
+        '<div class="omr-legend-note">วงกลมทึบ = ตำแหน่งที่ต้องฝนด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
+        '</div>' +
 
-                '<div class="admit-contact-footer">' +
-                  '<strong>Baankrumod Academy</strong><br>' +
-                  'LINE: @bkma · โทร 099 195 5939, 092 716 1434' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
+        '<div class="admit-contact-footer">' +
+        '<strong>Baankrumod Academy</strong><br>' +
+        'LINE: @bkma · โทร 099 195 5939, 092 716 1434' +
+        '</div>' +
+        '</div>' +
+        '</div>' +
+        withdrawnStampOverlay +
+        '</div>' +
         '</div>'
       );
     }
@@ -976,79 +1131,82 @@
     /* Default: A6 Compact (1/4 of A4 · ~100mm x 140mm) */
     const a6ChecklistLines = info.isOnline
       ? [
-          'ตรวจสอบรหัส 6 หลักให้ตรงกับบัตรนี้ทุกครั้งก่อนส่งคำตอบ',
-          'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที',
-          'เตรียมอินเทอร์เน็ตและอุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
-        ]
+        'ตรวจสอบรหัส 6 หลักให้ตรงกับบัตรนี้ทุกครั้งก่อนส่งคำตอบ',
+        'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที',
+        'เตรียมอินเทอร์เน็ตและอุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
+      ]
       : [
-          'ฝนรหัสสอบ 6 หลักตามแบบด้านบนด้วยดินสอ 2B (เตรียมดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา)',
-          'เขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ',
-          'ห้ามใช้มือถือในห้องสอบ · แนะนำพกเสื้อกันหนาว (ห้องประชุมแอร์เย็น)'
-        ];
+        'ฝนรหัสสอบ 6 หลักตามแบบด้านบนด้วยดินสอ 2B (เตรียมดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา)',
+        'เขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ',
+        'ห้ามใช้มือถือในห้องสอบ · แนะนำพกเสื้อกันหนาว (ห้องประชุมแอร์เย็น)'
+      ];
 
     return (
       '<div class="admit-cut-frame frame-a6">' +
-        '<div class="admit-cut-label">' +
-          '<span class="admit-cut-label-left">' + ICONS.scissors + '<span>แนวตัดขนาด A6 (100 &times; 140 มม. · 1/4 A4)</span></span>' +
-          '<span>วางข้างกระดาษ OMR</span>' +
-        '</div>' +
+      '<div class="admit-cut-label">' +
+      '<span class="admit-cut-label-left">' + ICONS.scissors + '<span>แนวตัดขนาด A6 (100 &times; 140 มม. · 1/4 A4)</span></span>' +
+      '<span>วางข้างกระดาษ OMR</span>' +
+      '</div>' +
 
-        '<div class="admit-card admit-card-a6">' +
-          '<div class="admit-header">' +
-            '<div class="admit-header-brand">' +
-              logoBlock +
-              '<div class="admit-header-titles">' +
-                '<span class="admit-project-name">BAANKRUMOD PRE-TEST 2027</span>' +
-                '<span class="admit-doc-title">บัตรประจำตัวสอบ · ADMIT CARD</span>' +
-              '</div>' +
-            '</div>' +
-            '<span class="admit-header-tag">A6</span>' +
-          '</div>' +
+      '<div class="admit-card admit-card-a6">' +
+      '<div class="admit-header">' +
+      '<div class="admit-header-brand">' +
+      logoBlock +
+      '<div class="admit-header-titles">' +
+      '<span class="admit-project-name">BAANKRUMOD PRE-TEST 2027</span>' +
+      '<span class="admit-doc-title">บัตรประจำตัวสอบ · ADMIT CARD</span>' +
+      '</div>' +
+      '</div>' +
+      '<span class="admit-header-tag">A6</span>' +
+      '</div>' +
 
-          '<div class="admit-gold-ribbon">' +
-            '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateShort) + '</span>' +
-            '<span>' + escapeHtml(student.mode) + '</span>' +
-          '</div>' +
+      '<div class="admit-gold-ribbon">' +
+      '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateShort) + '</span>' +
+      '<span>' + escapeHtml(student.mode) + '</span>' +
+      '</div>' +
 
-          '<div class="admit-body-a6">' +
-            '<div class="admit-student-box">' +
-              '<div class="admit-student-row">' +
-                '<div>' +
-                  '<div class="admit-student-name">' + escapeHtml(student.fullNameTh) + '</div>' +
-                  (student.nameEn ? '<div class="admit-student-en">' + escapeHtml(student.nameEn) + '</div>' : '') +
-                '</div>' +
-                '<div class="admit-student-badges">' +
-                  '<span class="admit-mini-pill">' + escapeHtml(student.level) + '</span>' +
-                  '<span class="admit-mini-pill">#' + escapeHtml(info.seatNo) + '</span>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
+      '<div class="admit-body-a6">' +
+      '<div class="admit-student-box">' +
+      '<div class="admit-student-row">' +
+      '<div>' +
+      '<div class="admit-student-name">' + escapeHtml(student.fullNameTh) + '</div>' +
+      (student.nameEn ? '<div class="admit-student-en">' + escapeHtml(student.nameEn) + '</div>' : '') +
+      '</div>' +
+      '<div class="admit-student-badges">' +
+      '<span class="admit-mini-pill">' + escapeHtml(student.level) + '</span>' +
+      '<span class="admit-mini-pill">#' + escapeHtml(info.seatNo) + '</span>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
 
-            '<div class="admit-venue-compact">' +
-              '<div class="admit-venue-line"><strong>วัน/เวลา:</strong> <span>' + escapeHtml(info.examDateShort + ' · ' + info.examTime) + '</span></div>' +
-              '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
-              '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที') + '</span></div>' +
-            '</div>' +
+      '<div class="admit-venue-compact">' +
+      '<div class="admit-venue-line"><strong>วัน/เวลา:</strong> <span>' + escapeHtml(info.examDateShort + ' · ' + info.examTime) + '</span></div>' +
+      '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
+      (isTransferred
+        ? '<div class="admit-venue-line admit-transfer-line"><strong>หมายเหตุ:</strong> <span>' + escapeHtml(transferNoteText) + '</span></div>'
+        : '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที') + '</span></div>') +
+      '</div>' +
 
-            '<div class="omr-guide-box">' +
-              '<div class="omr-code-hero omr-code-hero-a6">' +
-                '<span class="omr-code-hero-label">เลขประจำตัวสอบ 6 หลัก (ไกด์ฝน OMR)</span>' +
-                '<span class="omr-code-hero-value">' + escapeHtml(student.code) + '</span>' +
-              '</div>' +
-              '<div class="omr-svg-wrap">' + omrSvg + '</div>' +
-              '<div class="omr-legend-note">ฝนวงกลมทึบตามแบบด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
-            '</div>' +
+      '<div class="omr-guide-box">' +
+      '<div class="omr-code-hero omr-code-hero-a6">' +
+      '<span class="omr-code-hero-label">เลขประจำตัวสอบ 6 หลัก (ไกด์ฝน OMR)</span>' +
+      '<span class="omr-code-hero-value">' + escapeHtml(student.code) + '</span>' +
+      '</div>' +
+      '<div class="omr-svg-wrap">' + omrSvg + '</div>' +
+      '<div class="omr-legend-note">ฝนวงกลมทึบตามแบบด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
+      '</div>' +
 
-            '<div class="admit-a6-checklist">' +
-              '<div class="admit-a6-checklist-title">ข้อควรจำก่อนเข้าสอบ</div>' +
-              '<ul>' +
-                a6ChecklistLines.map(function (line) {
-                  return '<li>' + escapeHtml(line) + '</li>';
-                }).join('') +
-              '</ul>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
+      '<div class="admit-a6-checklist">' +
+      '<div class="admit-a6-checklist-title">ข้อควรจำก่อนเข้าสอบ</div>' +
+      '<ul>' +
+      a6ChecklistLines.map(function (line) {
+        return '<li>' + escapeHtml(line) + '</li>';
+      }).join('') +
+      '</ul>' +
+      '</div>' +
+      '</div>' +
+      withdrawnStampOverlay +
+      '</div>' +
       '</div>'
     );
   }
@@ -1312,10 +1470,10 @@
       const sum = row.onsite + row.online;
       return (
         '<tr>' +
-          '<td>' + escapeHtml(lvl) + '</td>' +
-          '<td>' + row.onsite.toLocaleString('th-TH') + '</td>' +
-          '<td>' + row.online.toLocaleString('th-TH') + '</td>' +
-          '<td><strong>' + sum.toLocaleString('th-TH') + '</strong></td>' +
+        '<td>' + escapeHtml(lvl) + '</td>' +
+        '<td>' + row.onsite.toLocaleString('th-TH') + '</td>' +
+        '<td>' + row.online.toLocaleString('th-TH') + '</td>' +
+        '<td><strong>' + sum.toLocaleString('th-TH') + '</strong></td>' +
         '</tr>'
       );
     }).join('');
@@ -1378,9 +1536,10 @@
   function downloadCsvTemplate() {
     const csvContent =
       '\uFEFF' +
-      'รหัสสอบ 6 หลัก,คำนำหน้า,ชื่อจริง,นามสกุล,ชื่อ-นามสกุล (EN),ระดับชั้น,รูปแบบการสอบ\r\n' +
-      '141001,ด.ช.,ตัวอย่าง,ประถมศึกษา,SAMPLE PRIMARY,ป.4,On-site\r\n' +
-      '232001,น.ส.,ตัวอย่าง,มัธยมศึกษา,SAMPLE SECONDARY,ม.3,Online\r\n';
+      'รหัสสอบ 6 หลัก,คำนำหน้า,ชื่อจริง,นามสกุล,ชื่อ-นามสกุล (EN),ระดับชั้น,รูปแบบการสอบ,สถานะ,หมายเหตุสถานะ\r\n' +
+      '141001,ด.ช.,ตัวอย่าง,ประถมศึกษา,SAMPLE PRIMARY,ป.4,On-site,ปกติ,\r\n' +
+      '232001,น.ส.,ตัวอย่าง,มัธยมศึกษา,SAMPLE SECONDARY,ม.3,Online,ย้ายรูปแบบ,ย้ายมาจาก On-site (รหัสเดิม 231015)\r\n' +
+      '161099,ด.ญ.,ตัวอย่าง,สละสิทธิ์,SAMPLE WITHDRAWN,ป.6,On-site,สละสิทธิ์,\r\n';
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);

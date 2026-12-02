@@ -492,6 +492,28 @@
     );
   }
 
+  /* Diagonal Red Stamp Watermark for Withdrawn Students (-14deg, Double Border) */
+  function drawWithdrawnStamp(ctx, cfg) {
+    ctx.save();
+    roundedRectPath(ctx, cfg.clipX, cfg.clipY, cfg.clipW, cfg.clipH, cfg.clipR);
+    ctx.clip();
+
+    ctx.translate(mm(cfg.cx), mm(cfg.cy));
+    ctx.rotate(-14 * Math.PI / 180);
+
+    const hw = cfg.w / 2;
+    const hh = cfg.h / 2;
+
+    // Translucent wash + bold red double border (keeps underlying details readable)
+    fillStrokeRoundRect(ctx, -hw, -hh, cfg.w, cfg.h, 3.0, 'rgba(255, 255, 255, 0.78)', 'rgba(220, 38, 38, 0.88)', 0.95);
+    strokeRoundRect(ctx, -hw + 1.35, -hh + 1.35, cfg.w - 2.7, cfg.h - 2.7, 2.0, 'rgba(220, 38, 38, 0.56)', 0.35);
+
+    drawCenterText(ctx, 'สละสิทธิ์', 0, -hh * 0.24, cfg.mainSize, 'rgba(220, 38, 38, 0.92)', 700, FONT_HEADING);
+    drawCenterText(ctx, 'WITHDRAWN · ยกเลิกสิทธิ์เข้าสอบ', 0, hh * 0.44, cfg.subSize, 'rgba(185, 28, 28, 0.9)', 600, FONT_HEADING);
+
+    ctx.restore();
+  }
+
   /* ------------------------------------------------------------------------
      TEMPLATE 1: A5 Admit Card (Locked 186mm x 134mm -> Top Half of A4)
      ------------------------------------------------------------------------ */
@@ -613,16 +635,43 @@
     ctx.stroke();
 
     const lbl1 = info.isOnline ? 'ช่องทาง:' : 'สถานที่:';
-    drawLeftText(ctx, lbl1, lx + 3.0, venY + 9.4, 2.75, '#072448', 700, FONT_HEADING);
-    setFont(ctx, 500, 2.85, FONT_BODY);
-    const venLines1 = wrapLines(ctx, info.venueName, lw - 19.5);
-    drawLeftText(ctx, venLines1[0] || '', lx + 16.5, venY + 9.4, 2.85, '#0F172A', 600, FONT_BODY);
+    if (student.isTransferred) {
+      drawLeftText(ctx, lbl1, lx + 3.0, venY + 8.9, 2.7, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.venueName, lx + 16.5, venY + 8.9, lw - 19.5, 2.75, 2.1, '#0F172A', 600, FONT_BODY);
 
-    drawLeftText(ctx, 'หมายเหตุ:', lx + 3.0, venY + 14.2, 2.75, '#072448', 700, FONT_HEADING);
-    setFont(ctx, 400, 2.75, FONT_BODY);
-    const venLines2 = wrapLines(ctx, info.venueNote, lw - 20.5);
-    for (let i = 0; i < Math.min(venLines2.length, 2); i += 1) {
-      drawLeftText(ctx, venLines2[i], lx + 17.8, venY + 14.2 + i * 4.0, 2.75, '#334155', 400, FONT_BODY);
+      drawLeftText(ctx, 'หมายเหตุ:', lx + 3.0, venY + 12.9, 2.7, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.venueNote, lx + 17.8, venY + 12.9, lw - 20.5, 2.6, 2.0, '#334155', 400, FONT_BODY);
+
+      // Compact amber-brown transfer alert strip inside existing Venue box (zero vertical shift)
+      const trX = lx + 2.8;
+      const trY = venY + 15.7;
+      const trW = lw - 5.6;
+      const trH = 4.9;
+      fillStrokeRoundRect(ctx, trX, trY, trW, trH, 1.0, '#FEF6E4', '#B87D14', 0.3);
+      drawFitLeftText(
+        ctx,
+        'หมายเหตุ: ' + (student.transferNote || 'ย้ายรูปแบบการสอบแล้ว'),
+        trX + 2.0,
+        trY + trH / 2,
+        trW - 4.0,
+        2.55,
+        1.95,
+        '#9A6700',
+        700,
+        FONT_HEADING
+      );
+    } else {
+      drawLeftText(ctx, lbl1, lx + 3.0, venY + 9.4, 2.75, '#072448', 700, FONT_HEADING);
+      setFont(ctx, 500, 2.85, FONT_BODY);
+      const venLines1 = wrapLines(ctx, info.venueName, lw - 19.5);
+      drawLeftText(ctx, venLines1[0] || '', lx + 16.5, venY + 9.4, 2.85, '#0F172A', 600, FONT_BODY);
+
+      drawLeftText(ctx, 'หมายเหตุ:', lx + 3.0, venY + 14.2, 2.75, '#072448', 700, FONT_HEADING);
+      setFont(ctx, 400, 2.75, FONT_BODY);
+      const venLines2 = wrapLines(ctx, info.venueNote, lw - 20.5);
+      for (let i = 0; i < Math.min(venLines2.length, 2); i += 1) {
+        drawLeftText(ctx, venLines2[i], lx + 17.8, venY + 14.2 + i * 4.0, 2.75, '#334155', 400, FONT_BODY);
+      }
     }
 
     // 3) Timetable Box
@@ -723,6 +772,22 @@
     fillStrokeRoundRect(ctx, rx, footY, rw, footH, 1.6, '#F8FAFC', '#94A3B8', 0.35);
     drawCenterText(ctx, 'Baankrumod Academy', rx + rw / 2, footY + footH * 0.35, 2.85, '#072448', 700, FONT_HEADING);
     drawCenterText(ctx, 'LINE: @bkma · โทร 099 195 5939, 092 716 1434', rx + rw / 2, footY + footH * 0.72, 2.55, '#1E293B', 500, FONT_BODY);
+
+    if (student.isWithdrawn) {
+      drawWithdrawnStamp(ctx, {
+        clipX: cardX,
+        clipY: cardY,
+        clipW: cardW,
+        clipH: cardH,
+        clipR: 2.4,
+        cx: cardX + cardW / 2,
+        cy: cardY + cardH * 0.54,
+        w: 96,
+        h: 31,
+        mainSize: 11.2,
+        subSize: 3.7
+      });
+    }
 
     // Outer solid card stroke on top so corners stay ultra-sharp
     strokeRoundRect(ctx, cardX, cardY, cardW, cardH, 2.4, '#072448', 0.55);
@@ -838,17 +903,44 @@
     const venH = 14.0;
     fillStrokeRoundRect(ctx, bx, venY, bw, venH, 1.5, '#FFFFFF', '#94A3B8', 0.35);
 
-    drawLeftText(ctx, 'วัน/เวลา:', bx + 2.4, venY + 3.1, 2.35, '#072448', 700, FONT_HEADING);
-    drawFitLeftText(ctx, info.examDateShort + ' · ' + info.examTime, bx + 15.2, venY + 3.1, bw - 17.5, 2.4, 1.9, '#0F172A', 500, FONT_BODY);
+    if (student.isTransferred) {
+      drawLeftText(ctx, 'วัน/เวลา:', bx + 2.4, venY + 2.9, 2.35, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.examDateShort + ' · ' + info.examTime, bx + 15.2, venY + 2.9, bw - 17.5, 2.35, 1.85, '#0F172A', 500, FONT_BODY);
 
-    drawLeftText(ctx, info.isOnline ? 'ช่องทาง:' : 'สถานที่:', bx + 2.4, venY + 7.1, 2.35, '#072448', 700, FONT_HEADING);
-    drawFitLeftText(ctx, info.venueName, bx + 14.2, venY + 7.1, bw - 16.5, 2.4, 1.9, '#0F172A', 500, FONT_BODY);
+      drawLeftText(ctx, info.isOnline ? 'ช่องทาง:' : 'สถานที่:', bx + 2.4, venY + 6.6, 2.35, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.venueName, bx + 14.2, venY + 6.6, bw - 16.5, 2.35, 1.85, '#0F172A', 500, FONT_BODY);
 
-    drawLeftText(ctx, 'หมายเหตุ:', bx + 2.4, venY + 11.1, 2.35, '#072448', 700, FONT_HEADING);
-    const noteLine = info.isOnline
-      ? 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST'
-      : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
-    drawFitLeftText(ctx, noteLine, bx + 16.2, venY + 11.1, bw - 18.5, 2.35, 1.9, '#334155', 400, FONT_BODY);
+      // Compact amber-brown transfer strip inside existing 14.0mm Venue box (zero OMR shift)
+      const trX = bx + 2.0;
+      const trY = venY + 9.0;
+      const trW = bw - 4.0;
+      const trH = 4.1;
+      fillStrokeRoundRect(ctx, trX, trY, trW, trH, 0.9, '#FEF6E4', '#B87D14', 0.28);
+      drawFitLeftText(
+        ctx,
+        'หมายเหตุ: ' + (student.transferNote || 'ย้ายรูปแบบการสอบแล้ว'),
+        trX + 1.6,
+        trY + trH / 2,
+        trW - 3.2,
+        2.3,
+        1.75,
+        '#9A6700',
+        700,
+        FONT_HEADING
+      );
+    } else {
+      drawLeftText(ctx, 'วัน/เวลา:', bx + 2.4, venY + 3.1, 2.35, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.examDateShort + ' · ' + info.examTime, bx + 15.2, venY + 3.1, bw - 17.5, 2.4, 1.9, '#0F172A', 500, FONT_BODY);
+
+      drawLeftText(ctx, info.isOnline ? 'ช่องทาง:' : 'สถานที่:', bx + 2.4, venY + 7.1, 2.35, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.venueName, bx + 14.2, venY + 7.1, bw - 16.5, 2.4, 1.9, '#0F172A', 500, FONT_BODY);
+
+      drawLeftText(ctx, 'หมายเหตุ:', bx + 2.4, venY + 11.1, 2.35, '#072448', 700, FONT_HEADING);
+      const noteLine = info.isOnline
+        ? 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST'
+        : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
+      drawFitLeftText(ctx, noteLine, bx + 16.2, venY + 11.1, bw - 18.5, 2.35, 1.9, '#334155', 400, FONT_BODY);
+    }
 
     // 3) OMR Guide & Big Exam Code Box (Row 9 ends at 106.59mm; legend sits cleanly at 112.6mm with >4.5mm gap)
     const omrY = venY + venH + 1.5;
@@ -913,6 +1005,22 @@
       ctx.fillStyle = '#072448';
       ctx.fill();
       drawFitLeftText(ctx, a6Lines[i], bx + 3.2, ly, bw - 3.4, 2.25, 1.8, '#0F172A', 500, FONT_BODY);
+    }
+
+    if (student.isWithdrawn) {
+      drawWithdrawnStamp(ctx, {
+        clipX: cardX,
+        clipY: cardY,
+        clipW: cardW,
+        clipH: cardH,
+        clipR: 2.2,
+        cx: cardX + cardW / 2,
+        cy: cardY + cardH * 0.54,
+        w: 68,
+        h: 24,
+        mainSize: 8.4,
+        subSize: 2.85
+      });
     }
 
     // Outer solid card stroke on top
