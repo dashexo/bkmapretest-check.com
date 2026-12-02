@@ -15,8 +15,8 @@
   --text-main: #1C1C1E;
   --text-secondary: #636366;
   --text-muted: #8E8E93;
-  --separator: rgba(60, 60, 67, 0.12);
-  --chevron-color: #C7C7CC;
+  --separator: rgba(15, 23, 42, 0.095);
+  --chevron-color: #B8B8BE;
 
   /* Brand Accent Palette (Baankrumod Academy) */
   --color-primary: #004AAD;
@@ -28,20 +28,40 @@
   --color-green: #22A06B;
   --color-green-bg: #ECFDF3;
 
-  /* iOS 27 Liquid Glass Control Layer & Precision Double-Edge */
-  --glass-bg: rgba(255, 255, 255, 0.74);
-  --glass-bg-hover: rgba(255, 255, 255, 0.9);
-  --glass-bg-bar: rgba(242, 242, 247, 0.76);
-  --edge-outer: rgba(15, 23, 42, 0.085);
-  --glass-border: rgba(15, 23, 42, 0.085);
+  /* iOS 27 Liquid Glass Control Layer & Sculpted Double-Edge Depth */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-hover: rgba(255, 255, 255, 0.94);
+  --glass-bg-bar: rgba(242, 242, 247, 0.78);
+  --edge-outer: rgba(15, 23, 42, 0.115);
+  --edge-strong: rgba(15, 23, 42, 0.16);
+  --glass-border: rgba(15, 23, 42, 0.115);
   --glass-blur: blur(24px) saturate(185%);
-  --shadow-apple-card: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 2px rgba(7, 36, 72, 0.04), 0 10px 28px -8px rgba(7, 36, 72, 0.07);
+
+  /* Calibrated Multi-Layer Apple Elevation Shadows */
+  --shadow-apple-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+    0 1px 2px rgba(7, 36, 72, 0.06),
+    0 6px 16px -4px rgba(7, 36, 72, 0.08),
+    0 18px 36px -14px rgba(7, 36, 72, 0.11);
+  --shadow-apple-elevated:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04),
+    0 1px 3px rgba(7, 36, 72, 0.08),
+    0 10px 26px -6px rgba(7, 36, 72, 0.11),
+    0 24px 48px -16px rgba(7, 36, 72, 0.14);
   --glass-shadow: var(--shadow-apple-card);
 
   /* Subtle Apple Elevations */
-  --shadow-wallet: var(--shadow-apple-card);
-  --shadow-pill: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 2px rgba(7, 36, 72, 0.06), 0 4px 10px -2px rgba(7, 36, 72, 0.08);
-  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(7, 36, 72, 0.06), 0 26px 64px -12px rgba(7, 36, 72, 0.22);
+  --shadow-wallet: var(--shadow-apple-elevated);
+  --shadow-pill:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 2px rgba(7, 36, 72, 0.09),
+    0 4px 10px -2px rgba(7, 36, 72, 0.12);
+  --shadow-modal:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 12px rgba(7, 36, 72, 0.10),
+    0 28px 68px -12px rgba(7, 36, 72, 0.26);
 
   /* Radii */
   --radius-wallet: 24px;
@@ -213,16 +233,18 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(242, 242, 247, 0.72);
+  background: rgba(242, 242, 247, 0.76);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  border-bottom: 0.5px solid transparent;
-  transition: background-color 0.24s var(--ease-spring), border-color 0.24s var(--ease-spring);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+  transition: background-color 0.24s var(--ease-spring), border-color 0.24s var(--ease-spring), box-shadow 0.24s var(--ease-spring);
 }
 
 .navbar.is-scrolled {
-  background: rgba(255, 255, 255, 0.78);
-  border-bottom-color: var(--separator);
+  background: rgba(255, 255, 255, 0.84);
+  border-bottom-color: var(--edge-outer);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85), 0 6px 24px -8px rgba(7, 36, 72, 0.11);
 }
 
 .navbar-inner {
@@ -254,9 +276,12 @@ img {
   height: 32px;
   padding: 2px;
   border-radius: 22%;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F5FA 100%);
   border: 1px solid var(--edge-outer);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(7, 36, 72, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 1px 2px rgba(7, 36, 72, 0.08),
+    0 3px 8px -2px rgba(7, 36, 72, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -294,12 +319,20 @@ img {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--edge-outer);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 2px rgba(7, 36, 72, 0.04), 0 4px 12px -2px rgba(7, 36, 72, 0.06);
-  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 1px 2px rgba(7, 36, 72, 0.06),
+    0 5px 14px -4px rgba(7, 36, 72, 0.09);
+  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
 }
 
 .nav-contact-pill:hover {
   background: var(--glass-bg-hover);
+  border-color: var(--edge-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 4px rgba(7, 36, 72, 0.08),
+    0 8px 18px -5px rgba(7, 36, 72, 0.12);
 }
 
 .nav-contact-pill:active {
@@ -344,14 +377,17 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 13px;
+  padding: 5px 14px;
   margin-bottom: 14px;
   border-radius: var(--radius-pill);
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--edge-outer);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 2px rgba(7, 36, 72, 0.04), 0 6px 16px -4px rgba(7, 36, 72, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 1px 2px rgba(7, 36, 72, 0.06),
+    0 6px 18px -6px rgba(7, 36, 72, 0.09);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 600;
@@ -417,12 +453,12 @@ img {
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text-main);
-  background: var(--glass-bg);
+  background: rgba(255, 255, 255, 0.84);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--edge-outer);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-apple-card);
+  box-shadow: var(--shadow-apple-elevated);
   outline: none;
   transition: background-color 0.22s var(--ease-spring), border-color 0.22s ease, box-shadow 0.24s var(--ease-spring);
 }
@@ -431,13 +467,19 @@ img {
   color: var(--text-muted);
 }
 
+.search-input:hover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--edge-strong);
+}
+
 .search-input:focus {
   background: #FFFFFF;
-  border-color: rgba(0, 74, 173, 0.22);
+  border-color: rgba(0, 74, 173, 0.34);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 0 0 4px rgba(0, 74, 173, 0.09),
-    0 10px 28px -8px rgba(0, 74, 173, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 4px rgba(0, 74, 173, 0.11),
+    0 8px 22px -6px rgba(0, 74, 173, 0.16),
+    0 18px 40px -14px rgba(7, 36, 72, 0.14);
 }
 
 .search-input::-webkit-search-cancel-button {
@@ -498,9 +540,9 @@ img {
   min-width: 68px;
   height: 44px;
   padding: 0 18px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
+  background: linear-gradient(180deg, #0D5BC5 0%, var(--color-primary) 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 0.9rem;
@@ -509,19 +551,27 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 6px rgba(0, 74, 173, 0.24),
+    0 6px 14px -4px rgba(0, 74, 173, 0.32);
+  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease, box-shadow 0.2s ease;
   will-change: transform;
 }
 
 .search-inline-btn:hover {
-  background: var(--color-primary-dark);
+  background: linear-gradient(180deg, #094FB0 0%, var(--color-primary-dark) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 4px 10px rgba(0, 74, 173, 0.28),
+    0 8px 18px -4px rgba(0, 74, 173, 0.38);
 }
 
 .search-inline-btn:active {
   transform: scale(0.98);
 }
 
-/* Sliding Pill Grade Segmented Control (Authentic iOS Track + White Pill) */
+/* Sliding Pill Grade Segmented Control (Recessed Glass Track + Sculpted White Pill) */
 .filter-bar {
   width: 100%;
   display: flex;
@@ -535,9 +585,11 @@ img {
   justify-content: center;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   border-radius: var(--radius-pill);
-  background: var(--bg-grouped-fill);
+  background: rgba(118, 118, 128, 0.11);
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  box-shadow: inset 0 1.5px 3px rgba(7, 36, 72, 0.08), 0 1px 0 rgba(255, 255, 255, 0.88);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
   isolation: isolate;
@@ -549,7 +601,8 @@ img {
   left: 0;
   z-index: 0;
   border-radius: var(--radius-pill);
-  background: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FAFD 100%);
+  border: 0.5px solid rgba(15, 23, 42, 0.08);
   box-shadow: var(--shadow-pill);
   pointer-events: none;
   opacity: 0;
@@ -640,14 +693,14 @@ img {
   background: #FFFFFF;
 }
 
-/* Authentic iOS Settings Inset 0.5px Hairline Aligned Under Text Label */
+/* Authentic iOS Settings Inset Hairline Aligned Under Text Label */
 .ios-list-row + .ios-list-row::before {
   content: "";
   position: absolute;
   top: 0;
   left: 56px;
   right: 0;
-  height: 0.5px;
+  height: 1px;
   background: var(--separator);
 }
 
@@ -659,7 +712,7 @@ img {
   flex-shrink: 0;
 }
 
-/* iOS Settings 28x28 Squircle Icon Badges (Soft System Tints) */
+/* iOS Settings 28x28 Squircle Icon Badges (Sculpted Soft System Tints) */
 .ios-squircle-icon {
   width: 28px;
   height: 28px;
@@ -668,7 +721,10 @@ img {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 0 0 0.5px rgba(15, 23, 42, 0.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.065),
+    0 1px 2px rgba(7, 36, 72, 0.07);
 }
 
 .ios-icon-blue {
@@ -711,6 +767,19 @@ img {
   color: var(--text-muted);
   text-align: right;
   line-height: 1.4;
+}
+
+.ios-row-value-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.ios-row-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0.9;
 }
 
 .ios-list-row-link {
@@ -909,9 +978,18 @@ img {
   background: #FFFFFF;
   border-radius: var(--radius-wallet);
   border: 1px solid var(--edge-outer);
-  box-shadow: var(--shadow-apple-card);
+  box-shadow: var(--shadow-apple-elevated);
   overflow: hidden;
-  transition: box-shadow 0.26s var(--ease-spring), transform 0.26s var(--ease-spring);
+  transition: box-shadow 0.26s var(--ease-spring), transform 0.26s var(--ease-spring), border-color 0.26s ease;
+}
+
+.wallet-card:hover {
+  border-color: var(--edge-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 5px rgba(7, 36, 72, 0.08),
+    0 14px 32px -6px rgba(7, 36, 72, 0.13),
+    0 28px 56px -16px rgba(7, 36, 72, 0.15);
 }
 
 /* Subtle Specular Hover Sheen on Pass Surface (Opacity 0.06–0.08, Calm) */
@@ -956,7 +1034,7 @@ img {
   gap: 18px;
 }
 
-/* Apple Wallet Ticket Divider (1px Dashed + Semicircular Edge Notches) */
+/* Apple Wallet Ticket Divider (Crisp 1px Dashed + Recessed Semicircular Notches) */
 .wallet-ticket-divider {
   position: relative;
   height: 16px;
@@ -969,7 +1047,7 @@ img {
   content: "";
   width: 100%;
   margin: 0 14px;
-  border-top: 1px dashed rgba(15, 23, 42, 0.1);
+  border-top: 1px dashed rgba(15, 23, 42, 0.15);
 }
 
 .wallet-notch {
@@ -985,12 +1063,12 @@ img {
 
 .wallet-notch-left {
   left: -9px;
-  box-shadow: inset -1px 0 0 var(--edge-outer);
+  box-shadow: inset -1.5px 0 2px rgba(7, 36, 72, 0.11);
 }
 
 .wallet-notch-right {
   right: -9px;
-  box-shadow: inset 1px 0 0 var(--edge-outer);
+  box-shadow: inset 1.5px 0 2px rgba(7, 36, 72, 0.11);
 }
 
 .back-to-list-btn {
@@ -1087,12 +1165,15 @@ img {
   color: var(--color-gold);
 }
 
-/* Tactile 6-Digit Glass Tiles Well (Concentric 16px Container + 14px Tiles) */
+/* Tactile 6-Digit Glass Tiles Well (Recessed Inset Well + Sculpted Keycap Tiles) */
 .wallet-code-box {
-  background: linear-gradient(180deg, #F6F8FC 0%, #EFF3FA 100%);
-  border: 1px solid rgba(15, 23, 42, 0.065);
+  background: linear-gradient(180deg, #F3F6FB 0%, #EBF0F8 100%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
   border-radius: var(--radius-group);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 2px 5px rgba(7, 36, 72, 0.055),
+    inset 0 1px 0 rgba(15, 23, 42, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.92);
   padding: 16px 18px 15px;
   text-align: center;
 }
@@ -1115,7 +1196,7 @@ img {
 .copy-code-btn {
   appearance: none;
   border: 1px solid var(--edge-outer);
-  background: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFD 100%);
   color: var(--color-primary);
   min-height: 30px;
   padding: 4px 12px;
@@ -1127,12 +1208,20 @@ img {
   align-items: center;
   gap: 5px;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 3px rgba(7, 36, 72, 0.06);
-  transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, color 0.18s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 2px rgba(7, 36, 72, 0.08),
+    0 3px 8px -2px rgba(7, 36, 72, 0.09);
+  transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .copy-code-btn:hover {
   background: #FFFFFF;
+  border-color: var(--edge-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 4px rgba(7, 36, 72, 0.09),
+    0 6px 12px -3px rgba(7, 36, 72, 0.12);
 }
 
 .copy-code-btn:active {
@@ -1141,7 +1230,7 @@ img {
 
 .copy-code-btn.is-copied {
   background: var(--color-green-bg);
-  border-color: rgba(34, 160, 107, 0.28);
+  border-color: rgba(34, 160, 107, 0.34);
   color: #166534;
 }
 
@@ -1162,12 +1251,14 @@ img {
   max-width: 56px;
   height: 60px;
   border-radius: 14px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F3F6FC 100%);
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 100%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 1px 2px rgba(7, 36, 72, 0.05),
-    0 5px 12px -4px rgba(7, 36, 72, 0.08);
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 rgba(7, 36, 72, 0.05),
+    0 1px 2px rgba(7, 36, 72, 0.08),
+    0 4px 10px -2px rgba(7, 36, 72, 0.10),
+    0 8px 18px -6px rgba(7, 36, 72, 0.08);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1178,18 +1269,22 @@ img {
   user-select: all;
 }
 
+.wallet-digit-tile:nth-child(3) {
+  margin-right: 4px;
+}
+
 .wallet-code-meta {
   margin: 0;
   font-size: 0.78rem;
   color: var(--text-muted);
 }
 
-/* Unified 3-Row Exam Details Inside Wallet Card (iOS Settings Squircle Icons) */
+/* Unified 3-Row Exam Details Inside Wallet Card (Crisp 1px Hairlines) */
 .wallet-details-list {
   display: flex;
   flex-direction: column;
-  border-top: 0.5px solid var(--separator);
-  border-bottom: 0.5px solid var(--separator);
+  border-top: 1px solid var(--separator);
+  border-bottom: 1px solid var(--separator);
 }
 
 .wallet-detail-row {
@@ -1207,7 +1302,7 @@ img {
   top: 0;
   left: 40px;
   right: 0;
-  height: 0.5px;
+  height: 1px;
   background: var(--separator);
 }
 
@@ -1269,7 +1364,7 @@ img {
   width: 100%;
   min-height: 52px;
   padding: 13px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-pill);
   background: linear-gradient(180deg, #0D5BC5 0%, var(--color-primary) 100%);
   color: #FFFFFF;
@@ -1281,7 +1376,10 @@ img {
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px -4px rgba(0, 74, 173, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 5px rgba(0, 74, 173, 0.22),
+    0 10px 24px -6px rgba(0, 74, 173, 0.38);
   transition: transform 0.2s var(--ease-spring), background-color 0.18s ease, box-shadow 0.2s ease;
   will-change: transform;
 }
@@ -1448,10 +1546,11 @@ img {
    ========================================================================== */
 .site-footer {
   margin-top: auto;
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  border-top: 1px solid rgba(15, 23, 42, 0.095);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
   padding: 28px 20px max(32px, env(safe-area-inset-bottom));
 }
 
@@ -1473,11 +1572,14 @@ img {
   gap: 8px;
   padding: 7px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(254, 246, 228, 0.85);
+  background: rgba(254, 246, 228, 0.9);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(184, 125, 20, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 10px -2px rgba(184, 125, 20, 0.1);
+  border: 1px solid rgba(184, 125, 20, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(184, 125, 20, 0.08),
+    0 6px 16px -6px rgba(184, 125, 20, 0.16);
   color: #9A6700;
   font-family: var(--font-display);
   font-size: 0.82rem;
@@ -1507,30 +1609,32 @@ img {
   min-height: 40px;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.88);
   -webkit-backdrop-filter: blur(20px) saturate(175%);
   backdrop-filter: blur(20px) saturate(175%);
-  border: 1px solid rgba(15, 23, 42, 0.085);
+  border: 1px solid var(--edge-outer);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 2px rgba(7, 36, 72, 0.04),
-    0 6px 16px -6px rgba(7, 36, 72, 0.07);
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.025),
+    0 1px 2px rgba(7, 36, 72, 0.06),
+    0 6px 16px -6px rgba(7, 36, 72, 0.10);
   color: #1C1C1E;
   font-family: var(--font-display);
   font-size: 0.84rem;
   font-weight: 600;
-  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
   will-change: transform;
 }
 
 a.contact-pill:hover,
 .contact-phones:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.96);
+  background: #FFFFFF;
+  border-color: var(--edge-strong);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 2px 4px rgba(7, 36, 72, 0.05),
-    0 10px 22px -8px rgba(7, 36, 72, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 5px rgba(7, 36, 72, 0.08),
+    0 10px 24px -8px rgba(7, 36, 72, 0.14);
 }
 
 a.contact-pill:active,
