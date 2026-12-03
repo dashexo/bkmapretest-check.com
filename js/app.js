@@ -252,13 +252,22 @@
       return -1;
     }
 
-    function parseStudentStatus(rawStatus, rawNote) {
+    function parseStudentStatus(rawStatus, rawNote, currentCode) {
       const statusText = String(rawStatus || '').trim();
       const statusNote = String(rawNote || '').trim();
       const lowerStatus = normalizeText(statusText);
+      const rawNoteCodes = statusNote.match(/\b\d{6}\b/g) || [];
+      const previousCodes = [];
+      for (let i = 0; i < rawNoteCodes.length; i += 1) {
+        if (rawNoteCodes[i] !== currentCode && previousCodes.indexOf(rawNoteCodes[i]) === -1) {
+          previousCodes.push(rawNoteCodes[i]);
+        }
+      }
 
       if (
         statusText.includes('สละสิทธิ์') ||
+        statusText.includes('ยกเลิก') ||
+        statusText.includes('ดึงรายชื่อออก') ||
         lowerStatus === 'withdrawn' ||
         lowerStatus === 'cancelled' ||
         lowerStatus === 'canceled'
@@ -268,24 +277,54 @@
           statusLabel: 'สละสิทธิ์',
           statusNote: statusNote,
           transferNote: '',
+          previousCodes: previousCodes,
           isWithdrawn: true,
-          isTransferred: false
+          isTransferred: false,
+          isLevelChanged: false
+        };
+      }
+
+      if (
+        statusText.includes('ระดับชั้น') ||
+        statusText.includes('แก้ชั้น') ||
+        statusText.includes('เปลี่ยนชั้น') ||
+        statusText.includes('ย้ายชั้น') ||
+        statusText.includes('ผิดระดับ') ||
+        lowerStatus === 'level_changed' ||
+        lowerStatus === 'grade_changed' ||
+        (statusNote.includes('แก้ไขจาก') && statusNote.includes('ระดับชั้น')) ||
+        statusNote.indexOf('เปลี่ยนระดับชั้น') === 0 ||
+        statusNote.indexOf('เปลี่ยนจาก') === 0
+      ) {
+        return {
+          status: 'transferred',
+          statusLabel: 'เปลี่ยนระดับชั้น',
+          statusNote: statusNote,
+          transferNote: statusNote || 'เปลี่ยนระดับชั้นการสอบแล้ว',
+          previousCodes: previousCodes,
+          isWithdrawn: false,
+          isTransferred: true,
+          isLevelChanged: true
         };
       }
 
       if (
         statusText.includes('ย้าย') ||
+        statusText.includes('เปลี่ยนรูปแบบ') ||
         lowerStatus === 'transferred' ||
         lowerStatus === 'moved' ||
-        statusNote.indexOf('ย้ายมาจาก') === 0
+        statusNote.indexOf('ย้ายมาจาก') === 0 ||
+        statusNote.indexOf('ย้ายจาก') === 0
       ) {
         return {
           status: 'transferred',
           statusLabel: 'ย้ายรูปแบบ',
           statusNote: statusNote,
           transferNote: statusNote || 'ย้ายรูปแบบการสอบแล้ว',
+          previousCodes: previousCodes,
           isWithdrawn: false,
-          isTransferred: true
+          isTransferred: true,
+          isLevelChanged: false
         };
       }
 
@@ -294,8 +333,10 @@
         statusLabel: 'ปกติ',
         statusNote: statusNote,
         transferNote: '',
+        previousCodes: previousCodes,
         isWithdrawn: false,
-        isTransferred: false
+        isTransferred: false,
+        isLevelChanged: false
       };
     }
 
@@ -337,7 +378,7 @@
       const compactTh = (prefix + firstName + lastName).replace(/\s+/g, '');
       const rawStatus = idxStatus !== -1 ? row[idxStatus] : '';
       const rawStatusNote = idxStatusNote !== -1 ? row[idxStatusNote] : '';
-      const statusInfo = parseStudentStatus(rawStatus, rawStatusNote);
+      const statusInfo = parseStudentStatus(rawStatus, rawStatusNote, code);
 
       students.push({
         code: code,
@@ -352,8 +393,10 @@
         statusLabel: statusInfo.statusLabel,
         statusNote: statusInfo.statusNote,
         transferNote: statusInfo.transferNote,
+        previousCodes: statusInfo.previousCodes,
         isWithdrawn: statusInfo.isWithdrawn,
         isTransferred: statusInfo.isTransferred,
+        isLevelChanged: statusInfo.isLevelChanged,
         decoded: decoded,
         _searchIndex: normalizeText([
           code,
@@ -575,6 +618,14 @@
     }
 
     const tokens = normalizeText(trimmed).split(' ').filter(Boolean);
+    const digitsOnly = trimmed.replace(/\D/g, '');
+    const isSixDigitQuery = digitsOnly.length === 6 && /^[\d\s-]+$/.test(trimmed);
+
+    function findOldCodeMatch(list, sixDigit) {
+      return list.find(function (s) {
+        return s.previousCodes && s.previousCodes.indexOf(sixDigit) !== -1;
+      });
+    }
 
     const matches = state.students.filter(function (student) {
       if (state.selectedLevel !== 'ALL' && student.level !== state.selectedLevel) {
@@ -589,6 +640,32 @@
     els.resultsSection.hidden = false;
 
     if (matches.length === 0) {
+      /* Cross-level fallback when searching by an exact 6-digit current or previous code */
+      if (state.selectedLevel !== 'ALL' && isSixDigitQuery) {
+        const acrossExact = state.students.find(function (s) {
+          return s.code === digitsOnly;
+        });
+        if (acrossExact) {
+          state.currentMatches = [acrossExact];
+          state.selectedStudent = acrossExact;
+          state.fromMatchList = false;
+          renderStudentResultCard(acrossExact, false, {
+            searchedAcrossLevel: state.selectedLevel
+          });
+          return;
+        }
+        const acrossOld = findOldCodeMatch(state.students, digitsOnly);
+        if (acrossOld) {
+          state.currentMatches = [acrossOld];
+          state.selectedStudent = acrossOld;
+          state.fromMatchList = false;
+          renderStudentResultCard(acrossOld, false, {
+            matchedOldCode: digitsOnly,
+            searchedAcrossLevel: state.selectedLevel
+          });
+          return;
+        }
+      }
       state.selectedStudent = null;
       state.fromMatchList = false;
       renderNotFound(trimmed);
@@ -596,15 +673,21 @@
     }
 
     if (matches.length === 1) {
-      state.selectedStudent = matches[0];
+      const onlyMatch = matches[0];
+      const matchedOldCode = (
+        isSixDigitQuery &&
+        onlyMatch.code !== digitsOnly &&
+        onlyMatch.previousCodes &&
+        onlyMatch.previousCodes.indexOf(digitsOnly) !== -1
+      ) ? digitsOnly : '';
+      state.selectedStudent = onlyMatch;
       state.fromMatchList = false;
-      renderStudentResultCard(matches[0], false);
+      renderStudentResultCard(onlyMatch, false, matchedOldCode ? { matchedOldCode: matchedOldCode } : null);
       return;
     }
 
-    /* Exact 6-digit code match takes immediate priority */
-    const digitsOnly = trimmed.replace(/\D/g, '');
-    if (digitsOnly.length === 6) {
+    /* Exact 6-digit code match (current code first, then previous code) takes immediate priority */
+    if (isSixDigitQuery) {
       const exactCodeMatch = matches.find(function (s) {
         return s.code === digitsOnly;
       });
@@ -612,6 +695,13 @@
         state.selectedStudent = exactCodeMatch;
         state.fromMatchList = false;
         renderStudentResultCard(exactCodeMatch, false);
+        return;
+      }
+      const oldCodeMatch = findOldCodeMatch(matches, digitsOnly);
+      if (oldCodeMatch) {
+        state.selectedStudent = oldCodeMatch;
+        state.fromMatchList = false;
+        renderStudentResultCard(oldCodeMatch, false, { matchedOldCode: digitsOnly });
         return;
       }
     }
@@ -627,7 +717,7 @@
       const statusTagHtml = student.isWithdrawn
         ? '<span class="match-status-pill is-withdrawn">สละสิทธิ์</span>'
         : student.isTransferred
-          ? '<span class="match-status-pill is-transferred">ย้ายรูปแบบ</span>'
+          ? '<span class="match-status-pill is-transferred">' + escapeHtml(student.statusLabel || 'ย้ายรูปแบบ') + '</span>'
           : '';
       return (
         '<button type="button" class="match-row stagger-item" style="--stagger-i:' + Math.min(idx, 8) + '" data-code="' + escapeHtml(student.code) + '">' +
@@ -676,10 +766,15 @@
     });
   }
 
-  function renderStudentResultCard(student, showBackBtn) {
+  function renderStudentResultCard(student, showBackBtn, searchContext) {
+    const ctx = searchContext || {};
+    const matchedOldCode = ctx.matchedOldCode || '';
+    const searchedAcrossLevel = ctx.searchedAcrossLevel || '';
     const info = student.decoded;
     const isWithdrawn = Boolean(student.isWithdrawn);
     const isTransferred = Boolean(student.isTransferred);
+    const defaultTransferNote = student.isLevelChanged ? 'เปลี่ยนระดับชั้นการสอบแล้ว' : 'ย้ายรูปแบบการสอบแล้ว';
+    const transferNoteDisplay = student.transferNote || defaultTransferNote;
     const accentClass = isWithdrawn
       ? 'wallet-accent-withdrawn'
       : info.isOnline
@@ -706,14 +801,37 @@
       '<span class="wallet-pill wallet-pill-withdrawn">' + ICONS.xCircle + '<span>สละสิทธิ์การเข้าสอบ</span></span>'
       : '<span class="wallet-pill wallet-pill-grade">' + escapeHtml(student.level) + '</span>' +
       '<span class="wallet-pill ' + modePillClass + '">' + escapeHtml(student.mode) + '</span>' +
-      (isTransferred ? '<span class="wallet-pill wallet-pill-transferred">' + ICONS.arrowLeftRight + '<span>ย้ายรูปแบบ</span></span>' : '');
+      (isTransferred ? '<span class="wallet-pill wallet-pill-transferred">' + ICONS.arrowLeftRight + '<span>' + escapeHtml(student.statusLabel || 'ย้ายรูปแบบ') + '</span></span>' : '');
 
-    const transferBannerHtml = isTransferred
-      ? '<div class="wallet-status-banner is-transferred stagger-item" style="--stagger-i:0" role="status">' +
-      ICONS.arrowLeftRight +
-      '<span>' + escapeHtml(student.transferNote || 'ย้ายรูปแบบการสอบแล้ว') + '</span>' +
-      '</div>'
-      : '';
+    let transferBannerHtml = '';
+    if (matchedOldCode) {
+      const levelSwitchSuffix = searchedAcrossLevel && searchedAcrossLevel !== student.level
+        ? ' · แสดงข้อมูลจากระดับชั้นใหม่ ' + student.level + ' (แทนตัวกรอง ' + searchedAcrossLevel + ')'
+        : '';
+      transferBannerHtml =
+        '<div class="wallet-status-banner is-transferred is-old-code-redirect stagger-item" style="--stagger-i:0" role="status">' +
+        ICONS.arrowLeftRight +
+        '<div class="wallet-banner-body">' +
+        '<span class="wallet-banner-title">รหัสเดิม ' + escapeHtml(matchedOldCode) + ' ถูกอัปเดตเป็นรหัสใหม่ ' + escapeHtml(student.code) + ' แล้ว กรุณาใช้รหัสใหม่นี้เข้าสอบ</span>' +
+        '<span class="wallet-banner-sub">' + escapeHtml(transferNoteDisplay + levelSwitchSuffix) + '</span>' +
+        '</div>' +
+        '</div>';
+    } else {
+      if (searchedAcrossLevel && searchedAcrossLevel !== student.level) {
+        transferBannerHtml +=
+          '<div class="wallet-status-banner is-info stagger-item" style="--stagger-i:0" role="status">' +
+          ICONS.arrowLeftRight +
+          '<span>พบรหัสสอบนี้ในระดับชั้น ' + escapeHtml(student.level) + ' (แสดงข้อมูลข้ามจากตัวกรอง ' + escapeHtml(searchedAcrossLevel) + ')</span>' +
+          '</div>';
+      }
+      if (isTransferred) {
+        transferBannerHtml +=
+          '<div class="wallet-status-banner is-transferred stagger-item" style="--stagger-i:0" role="status">' +
+          ICONS.arrowLeftRight +
+          '<span>' + escapeHtml(transferNoteDisplay) + '</span>' +
+          '</div>';
+      }
+    }
 
     const copyBtnHtml = isWithdrawn
       ? ''
@@ -1008,7 +1126,8 @@
       '<span class="admit-withdrawn-stamp-en">WITHDRAWN · ยกเลิกสิทธิ์เข้าสอบ</span>' +
       '</div>'
       : '';
-    const transferNoteText = student.transferNote || 'ย้ายรูปแบบการสอบแล้ว';
+    const transferNoteText = student.transferNote || (student.isLevelChanged ? 'เปลี่ยนระดับชั้นการสอบแล้ว' : 'ย้ายรูปแบบการสอบแล้ว');
+    const transferHeadingLabel = student.isLevelChanged ? 'หมายเหตุเปลี่ยนระดับชั้น:' : 'หมายเหตุย้ายรูปแบบ:';
 
     const logoBlock =
       '<div class="admit-logo-box">' +
@@ -1092,7 +1211,7 @@
         '<div class="admit-section-heading">สถานที่สอบและกำหนดการ</div>' +
         '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
         '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + escapeHtml(info.venueNote) + '</span></div>' +
-        (isTransferred ? '<div class="admit-transfer-note"><strong>หมายเหตุย้ายรูปแบบ:</strong> <span>' + escapeHtml(transferNoteText) + '</span></div>' : '') +
+        (isTransferred ? '<div class="admit-transfer-note"><strong>' + transferHeadingLabel + '</strong> <span>' + escapeHtml(transferNoteText) + '</span></div>' : '') +
         '</div>' +
 
         '<div class="admit-section-box">' +
@@ -1539,6 +1658,7 @@
       'รหัสสอบ 6 หลัก,คำนำหน้า,ชื่อจริง,นามสกุล,ชื่อ-นามสกุล (EN),ระดับชั้น,รูปแบบการสอบ,สถานะ,หมายเหตุสถานะ\r\n' +
       '141001,ด.ช.,ตัวอย่าง,ประถมศึกษา,SAMPLE PRIMARY,ป.4,On-site,ปกติ,\r\n' +
       '232001,น.ส.,ตัวอย่าง,มัธยมศึกษา,SAMPLE SECONDARY,ม.3,Online,ย้ายรูปแบบ,ย้ายมาจาก On-site (รหัสเดิม 231015)\r\n' +
+      '161098,ด.ช.,ตัวอย่าง,เปลี่ยนระดับชั้น,SAMPLE LEVEL CHANGE,ป.6,On-site,เปลี่ยนระดับชั้น,เปลี่ยนจาก ม.1 On-site เป็น ป.6 On-site (รหัสเดิม 211097)\r\n' +
       '161099,ด.ญ.,ตัวอย่าง,สละสิทธิ์,SAMPLE WITHDRAWN,ป.6,On-site,สละสิทธิ์,\r\n';
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });

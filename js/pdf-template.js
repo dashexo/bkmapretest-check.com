@@ -650,7 +650,7 @@
       fillStrokeRoundRect(ctx, trX, trY, trW, trH, 1.0, '#FEF6E4', '#B87D14', 0.3);
       drawFitLeftText(
         ctx,
-        'หมายเหตุ: ' + (student.transferNote || 'ย้ายรูปแบบการสอบแล้ว'),
+        'หมายเหตุ: ' + (student.transferNote || (student.isLevelChanged ? 'เปลี่ยนระดับชั้นการสอบแล้ว' : 'ย้ายรูปแบบการสอบแล้ว')),
         trX + 2.0,
         trY + trH / 2,
         trW - 4.0,
@@ -918,7 +918,7 @@
       fillStrokeRoundRect(ctx, trX, trY, trW, trH, 0.9, '#FEF6E4', '#B87D14', 0.28);
       drawFitLeftText(
         ctx,
-        'หมายเหตุ: ' + (student.transferNote || 'ย้ายรูปแบบการสอบแล้ว'),
+        'หมายเหตุ: ' + (student.transferNote || (student.isLevelChanged ? 'เปลี่ยนระดับชั้นการสอบแล้ว' : 'ย้ายรูปแบบการสอบแล้ว')),
         trX + 1.6,
         trY + trH / 2,
         trW - 3.2,
