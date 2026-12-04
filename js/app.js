@@ -1,6 +1,6 @@
 /* ==========================================================================
    BAANKRUMOD PRE-TEST 2027 — Application Logic (Vanilla JS)
-   CSV Loader | Fast Search | OMR SVG Guide | A6/A5 Print | Hidden Admin Mode
+   CSV Loader | Fast Search | OMR SVG Guide | A4/A5 Print | Hidden Admin Mode
    ========================================================================== */
 
 (function () {
@@ -18,11 +18,35 @@
 
   const EXAM_DATE_FULL = 'วันพฤหัสบดีที่ 10 ธันวาคม 2569 (10 ธ.ค. 69)';
   const EXAM_DATE_SHORT = 'พฤ. 10 ธ.ค. 69';
-  const VENUE_ONSITE_NAME = 'MCC Hall, The Mall Lifestore Ngamwongwan';
-  const VENUE_ONSITE_NOTE = 'ห้องประชุมใหญ่ Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
+  const VENUE_ONSITE_NAME = 'MCC Hall ชั้น 4 The Mall Ngamwongwan';
+  const VENUE_ONSITE_NOTE = 'แต่งกายชุดนักเรียน · ห้องประชุมใหญ่ Free Seating · สแกนบัตรจอดรถฟรี 12 ชม. (11.00–19.00 น.)';
   const VENUE_ONSITE_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=MCC+Hall+The+Mall+Lifestore+Ngamwongwan';
   const VENUE_ONLINE_NAME = 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST';
   const VENUE_ONLINE_NOTE = 'ไม่ต้องเดินทางมาสนามสอบ · จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST';
+
+  const OFFICIAL_ONSITE_RULES = [
+    { no: '1', title: 'จำรหัสประจำตัวผู้สอบ', detail: 'เช็กได้ที่ https://bkmapretest-check.com/' },
+    { no: '2', title: 'แต่งกายชุดนักเรียน', detail: 'สวมชุดนักเรียนให้เรียบร้อยในวันสอบ' },
+    { no: '3', title: 'สถานที่สอบ', detail: 'MCC Hall ชั้น 4 The Mall Ngamwongwan' },
+    { no: '4', title: 'เวลาในการลงทะเบียน', detail: 'ป.4–ป.6 เวลา 09.45–10.30 น. · ม.1–ม.3 เวลา 15.00–15.30 น.' },
+    { no: '5', title: 'เวลาในการสอบ', detail: 'ป.4–ป.6 เวลา 11.00–14.30 น. · ม.1–ม.3 เวลา 15.30–19.30 น.' },
+    { no: '6', title: 'เตรียมอุปกรณ์การสอบให้ครบถ้วน', detail: 'ได้แก่ ปากกา ดินสอ 2B ยางลบ' },
+    { no: '7', title: 'นำโทรศัพท์มือถือ นาฬิกา เข้าห้องสอบได้', detail: 'โดยปิดสัญญาณและปิดเสียงขณะสอบ' },
+    { no: '8', title: 'ไม่นำสิ่งของมีค่าเข้าห้องสอบ', detail: 'หากนำมาต้องสามารถรับผิดชอบเองได้' },
+    { no: '9', title: 'มีของว่างและเครื่องดื่มเตรียมให้น้องระหว่างสอบ', detail: 'แนะนำให้ทานอาหารมาก่อนเข้าร่วมกิจกรรม' },
+    { no: '10', title: 'ภายหน้างานมีบูธกิจกรรมมากมาย', detail: 'สามารถร่วมชมบูธและกิจกรรมบริเวณหน้างานได้' },
+    { no: '11', title: 'ไม่อนุญาตให้ผู้ปกครองเข้าห้องสอบ', detail: 'สามารถชมบูธกิจกรรมหรือรอน้องๆ ได้บริเวณหน้างาน' },
+    { no: '12', title: 'สแกนบัตรจอดรถได้ที่หน้างาน', detail: 'เริ่มสแกนได้ตั้งแต่เวลา 11.00–19.00 น. (จอดฟรี 12 ชม.)' }
+  ];
+
+  const OFFICIAL_ONLINE_RULES = [
+    { no: '1', title: 'จำรหัสประจำตัวผู้สอบ 6 หลัก', detail: 'ตรวจสอบได้ที่ https://bkmapretest-check.com/ และกรอกให้ตรงกับบัตรนี้ทุกครั้ง' },
+    { no: '2', title: 'ช่องทางรับข้อสอบออนไลน์', detail: 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5–10 นาที' },
+    { no: '3', title: 'เวลาในการสอบออนไลน์ (ประถมปลาย)', detail: 'ระดับชั้น ป.4–ป.6 เวลาสอบ 11.00–14.30 น.' },
+    { no: '4', title: 'เวลาในการสอบออนไลน์ (มัธยมต้น)', detail: 'ระดับชั้น ม.1–ม.3 เวลาสอบ 15.00–18.30 น.' },
+    { no: '5', title: 'เตรียมอุปกรณ์และอินเทอร์เน็ตให้พร้อม', detail: 'ชาร์จแบตเตอรี่ให้เต็ม พร้อมปากกา ดินสอ 2B ยางลบ และกระดาษทด' },
+    { no: '6', title: 'ช่องทางติดต่อสอบถามระหว่างสอบ', detail: 'หากพบปัญหาการใช้งานติดต่อ LINE: @bkma หรือโทร 099 195 5939, 092 716 1434' }
+  ];
 
   const DIGIT_COLORS = ['#004AAD', '#00738C', '#B87D14', '#072448', '#072448', '#072448'];
 
@@ -84,7 +108,7 @@
     currentMatches: [],
     selectedStudent: null,
     fromMatchList: false,
-    previewSize: 'a6',
+    previewSize: 'a4',
     debounceTimer: null
   };
 
@@ -451,6 +475,7 @@
     let venueName = '';
     let venueNote = '';
     let timetable = [];
+    let a4Timetable = [];
 
     if (isOnline) {
       const onlineTime = isPrimary ? '11.00 - 14.30 น.' : '15.00 - 18.30 น.';
@@ -462,35 +487,53 @@
       venueName = VENUE_ONLINE_NAME;
       venueNote = VENUE_ONLINE_NOTE;
       timetable = [
-        { time: 'ก่อนเวลาสอบ', detail: 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที' },
+        { time: 'ก่อนสอบ 5–10 นาที', detail: 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST' },
         { time: onlineTime, detail: 'ทำข้อสอบออนไลน์ BAANKRUMOD PRE-TEST 2027 (' + stageLabel + ')' },
-        { time: 'หลังสอบเสร็จ', detail: 'ติดตามเฉลยแนวข้อสอบและประกาศผลผ่านช่องทางสถาบัน' }
+        { time: 'หลังสอบเสร็จ', detail: 'ติดตามเฉลยแนวข้อสอบและประกาศผลทาง LINE @bkma' }
+      ];
+      a4Timetable = [
+        { time: 'ก่อนสอบ 5–10 นาที', detail: 'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST' },
+        { time: onlineTime, detail: 'ทำข้อสอบออนไลน์ BAANKRUMOD PRE-TEST 2027 (' + stageLabel + ')' },
+        { time: 'ก่อนส่งคำตอบ', detail: 'ตรวจสอบรหัสประจำตัวผู้สอบ 6 หลักให้ตรงกับบัตรนี้ทุกครั้ง' },
+        { time: 'หลังสอบเสร็จ', detail: 'ติดตามเฉลยแนวข้อสอบและประกาศผลทาง LINE @bkma' }
       ];
     } else if (isPrimary) {
       roundName = 'รอบเช้า (ป.4–ป.6 · On-site)';
       roundShort = 'รอบเช้า (ป.4–ป.6)';
-      examTime = '10.00 - 14.30 น.';
-      registerTime = 'ลงทะเบียนก่อนสอบ 10–15 นาที';
-      reviewTime = 'ตามกำหนดการรอบเช้า 10.00 - 14.30 น.';
+      examTime = '11.00 - 14.30 น.';
+      registerTime = 'ลงทะเบียน 09.45 - 10.30 น.';
+      reviewTime = 'สแกนบัตรจอดรถฟรี 12 ชม. (11.00 - 19.00 น.)';
       venueName = VENUE_ONSITE_NAME;
       venueNote = VENUE_ONSITE_NOTE;
       timetable = [
-        { time: 'ก่อนเวลาสอบ', detail: 'ลงทะเบียนก่อนสอบ 10–15 นาที (Free Seating เข้าก่อนนั่งก่อน)' },
-        { time: '10.00 - 14.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบเช้า (ป.4–ป.6)' },
-        { time: 'หลังสอบเสร็จ', detail: 'ตรวจสอบอุปกรณ์ให้ครบถ้วนและติดตามประกาศผลทาง LINE @bkma' }
+        { time: '09.45 - 10.30 น.', detail: 'ลงทะเบียนเข้างาน (MCC Hall ชั้น 4 The Mall Ngamwongwan)' },
+        { time: '11.00 - 14.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบเช้า (ป.4–ป.6)' },
+        { time: '11.00 - 19.00 น.', detail: 'สแกนบัตรจอดรถได้ที่หน้างาน (จอดฟรี 12 ชม.)' }
+      ];
+      a4Timetable = [
+        { time: '09.45 - 10.30 น.', detail: 'ลงทะเบียนเข้างาน (MCC Hall ชั้น 4 The Mall Ngamwongwan)' },
+        { time: '11.00 - 14.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบเช้า (ป.4–ป.6)' },
+        { time: 'ระหว่างสอบ', detail: 'มีของว่างและเครื่องดื่มเตรียมให้น้อง (แนะนำทานอาหารมาก่อน)' },
+        { time: '11.00 - 19.00 น.', detail: 'สแกนบัตรจอดรถได้ที่หน้างาน (จอดฟรี 12 ชม.)' }
       ];
     } else {
       roundName = 'รอบบ่าย (ม.1–ม.3 · On-site)';
       roundShort = 'รอบบ่าย (ม.1–ม.3)';
-      examTime = '15.00 - 19.30 น.';
-      registerTime = 'ลงทะเบียนก่อนสอบ 10–15 นาที';
-      reviewTime = 'ตามกำหนดการรอบบ่าย 15.00 - 19.30 น.';
+      examTime = '15.30 - 19.30 น.';
+      registerTime = 'ลงทะเบียน 15.00 - 15.30 น.';
+      reviewTime = 'สแกนบัตรจอดรถฟรี 12 ชม. (11.00 - 19.00 น.)';
       venueName = VENUE_ONSITE_NAME;
       venueNote = VENUE_ONSITE_NOTE;
       timetable = [
-        { time: 'ก่อนเวลาสอบ', detail: 'ลงทะเบียนก่อนสอบ 10–15 นาที (Free Seating เข้าก่อนนั่งก่อน)' },
-        { time: '15.00 - 19.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบบ่าย (ม.1–ม.3)' },
-        { time: 'หลังสอบเสร็จ', detail: 'ตรวจสอบอุปกรณ์ให้ครบถ้วนและติดตามประกาศผลทาง LINE @bkma' }
+        { time: '15.00 - 15.30 น.', detail: 'ลงทะเบียนเข้างาน (MCC Hall ชั้น 4 The Mall Ngamwongwan)' },
+        { time: '15.30 - 19.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบบ่าย (ม.1–ม.3)' },
+        { time: '11.00 - 19.00 น.', detail: 'สแกนบัตรจอดรถได้ที่หน้างาน (จอดฟรี 12 ชม.)' }
+      ];
+      a4Timetable = [
+        { time: '15.00 - 15.30 น.', detail: 'ลงทะเบียนเข้างาน (MCC Hall ชั้น 4 The Mall Ngamwongwan)' },
+        { time: '15.30 - 19.30 น.', detail: 'ทำข้อสอบ BAANKRUMOD PRE-TEST 2027 รอบบ่าย (ม.1–ม.3)' },
+        { time: 'ระหว่างสอบ', detail: 'มีของว่างและเครื่องดื่มเตรียมให้น้อง (แนะนำทานอาหารมาก่อน)' },
+        { time: '11.00 - 19.00 น.', detail: 'สแกนบัตรจอดรถได้ที่หน้างาน (จอดฟรี 12 ชม.)' }
       ];
     }
 
@@ -515,7 +558,10 @@
       reviewTime: reviewTime,
       venueName: venueName,
       venueNote: venueNote,
-      timetable: timetable
+      dressCode: isOnline ? 'สอบออนไลน์ที่บ้าน' : 'แต่งกายชุดนักเรียน',
+      timetable: timetable,
+      a4Timetable: a4Timetable,
+      officialRules: isOnline ? OFFICIAL_ONLINE_RULES : OFFICIAL_ONSITE_RULES
     };
   }
 
@@ -880,10 +926,10 @@
       '</span>' +
       '<div class="wallet-detail-right">' +
       '<a href="' + VENUE_ONSITE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="wallet-detail-link">' +
-      '<span>MCC Hall เดอะมอลล์ งามวงศ์วาน</span>' +
+      '<span>MCC Hall ชั้น 4 The Mall Ngamwongwan</span>' +
       '<span class="ios-chevron">' + ICONS.chevronRight + '</span>' +
       '</a>' +
-      '<span class="wallet-detail-sub">Free Seating เข้าก่อนนั่งก่อน</span>' +
+      '<span class="wallet-detail-sub">แต่งกายชุดนักเรียน · จอดฟรี 12 ชม. (สแกนบัตร 11.00 - 19.00 น.)</span>' +
       '</div>' +
       '</div>';
 
@@ -1149,14 +1195,14 @@
         ? [
           'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
           'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
-          'ดินสอ 2B / ปากกา และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
+          'ปากกา ดินสอ 2B ยางลบ และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
           'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที'
         ]
         : [
-          'ดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา',
-          'บัตรประจำตัวสอบใบนี้ และห้ามใช้มือถือในห้องสอบ',
-          'เสื้อกันหนาว (ห้องประชุมแอร์เย็น)',
-          'ย้ำเขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ'
+          'แต่งกายชุดนักเรียน · เตรียมปากกา ดินสอ 2B ยางลบ และบัตรประจำตัวสอบใบนี้',
+          'นำโทรศัพท์มือถือ/นาฬิกาเข้าห้องสอบได้ (ปิดสัญญาณและปิดเสียงขณะสอบ) · ไม่นำของมีค่าเข้าห้องสอบ',
+          'มีของว่างและเครื่องดื่มเตรียมให้น้องระหว่างสอบ (แนะนำให้ทานอาหารมาก่อนเข้าร่วมกิจกรรม)',
+          'ไม่อนุญาตผู้ปกครองเข้าห้องสอบ (ชมบูธ/รอหน้างานได้) · สแกนบัตรจอดรถฟรี 12 ชม. (11.00–19.00 น.)'
         ];
 
       const checklistHtml = a5ChecklistItems.map(function (line) {
@@ -1247,45 +1293,82 @@
       );
     }
 
-    /* Default: A6 Compact (1/4 of A4 · ~100mm x 140mm) */
-    const a6ChecklistLines = info.isOnline
+    /* Default: Full A4 Portrait (1 Full Sheet · 190mm x 277mm inside 210mm x 297mm A4) */
+    const a4TimetableRows = (info.a4Timetable || info.timetable).map(function (item) {
+      return (
+        '<tr>' +
+        '<td class="tt-time">' + escapeHtml(item.time) + '</td>' +
+        '<td>' + escapeHtml(item.detail) + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    const a4ChecklistItems = info.isOnline
       ? [
-        'ตรวจสอบรหัส 6 หลักให้ตรงกับบัตรนี้ทุกครั้งก่อนส่งคำตอบ',
-        'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที',
-        'เตรียมอินเทอร์เน็ตและอุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
+        'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
+        'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
+        'ปากกา ดินสอ 2B ยางลบ และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
+        'เข้าไลน์กลุ่มสอบ PRE-TEST รอรับข้อสอบก่อนเวลาสอบ 5 - 10 นาที'
       ]
       : [
-        'ฝนรหัสสอบ 6 หลักตามแบบด้านบนด้วยดินสอ 2B (เตรียมดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา)',
-        'เขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ',
-        'ห้ามใช้มือถือในห้องสอบ · แนะนำพกเสื้อกันหนาว (ห้องประชุมแอร์เย็น)'
+        'เตรียมอุปกรณ์การสอบให้ครบถ้วน ได้แก่ ปากกา ดินสอ 2B ยางลบ',
+        'จำรหัสประจำตัวผู้สอบ 6 หลัก (bkmapretest-check.com) และพกบัตรใบนี้มาในวันสอบ',
+        'แต่งกายชุดนักเรียน และแนะนำให้ทานอาหารมาก่อนเข้าร่วมกิจกรรม',
+        'โทรศัพท์มือถือ/นาฬิกา นำเข้าห้องสอบได้ โดยปิดสัญญาณและปิดเสียงขณะสอบ'
       ];
 
+    const a4ChecklistHtml = a4ChecklistItems.map(function (line) {
+      return (
+        '<li class="admit-checklist-item">' +
+        '<span class="chk-box" aria-hidden="true"></span>' +
+        '<span>' + escapeHtml(line) + '</span>' +
+        '</li>'
+      );
+    }).join('');
+
+    const rulesList = info.officialRules || OFFICIAL_ONSITE_RULES;
+    const rulesHtml = rulesList.map(function (rule) {
+      return (
+        '<div class="admit-rule-item">' +
+        '<span class="admit-rule-num">' + escapeHtml(rule.no) + '</span>' +
+        '<div class="admit-rule-text">' +
+        '<strong class="admit-rule-title">' + escapeHtml(rule.title) + '</strong>' +
+        '<span class="admit-rule-detail">' + escapeHtml(rule.detail) + '</span>' +
+        '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    const rulesHeading = info.isOnline
+      ? 'ข้อปฏิบัติและรายละเอียดสำคัญสำหรับการสอบออนไลน์ (BAANKRUMOD PRE-TEST 2027)'
+      : 'ข้อปฏิบัติและรายละเอียดสำคัญในวันสอบสำหรับผู้เข้าสอบและผู้ปกครอง (ครบทั้ง 12 ข้อ)';
+
     return (
-      '<div class="admit-cut-frame frame-a6">' +
+      '<div class="admit-cut-frame frame-a4">' +
       '<div class="admit-cut-label">' +
-      '<span class="admit-cut-label-left">' + ICONS.scissors + '<span>แนวตัดขนาด A6 (100 &times; 140 มม. · 1/4 A4)</span></span>' +
-      '<span>วางข้างกระดาษ OMR</span>' +
+      '<span class="admit-cut-label-left"><span>เอกสารบัตรประจำตัวผู้เข้าสอบขนาด A4 เต็มแผ่น (BAANKRUMOD PRE-TEST 2027)</span></span>' +
+      '<span>เช็กรหัสสอบ: https://bkmapretest-check.com/</span>' +
       '</div>' +
 
-      '<div class="admit-card admit-card-a6">' +
+      '<div class="admit-card admit-card-a4">' +
       '<div class="admit-header">' +
       '<div class="admit-header-brand">' +
       logoBlock +
       '<div class="admit-header-titles">' +
       '<span class="admit-project-name">BAANKRUMOD PRE-TEST 2027</span>' +
-      '<span class="admit-doc-title">บัตรประจำตัวสอบ · ADMIT CARD</span>' +
+      '<span class="admit-doc-title">บัตรประจำตัวผู้เข้าสอบ · EXAMINATION ADMIT CARD</span>' +
       '</div>' +
       '</div>' +
-      '<span class="admit-header-tag">A6</span>' +
+      '<span class="admit-header-tag">ขนาด A4</span>' +
       '</div>' +
 
       '<div class="admit-gold-ribbon">' +
-      '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateShort) + '</span>' +
-      '<span>' + escapeHtml(student.mode) + '</span>' +
+      '<span><span class="admit-ribbon-pill">' + escapeHtml(info.roundShort) + '</span> ' + escapeHtml(info.examDateFull) + '</span>' +
+      '<span>รูปแบบ: ' + escapeHtml(student.mode) + '</span>' +
       '</div>' +
 
-      '<div class="admit-body-a6">' +
-      '<div class="admit-student-box">' +
+      '<div class="admit-body-a4">' +
+      '<div class="admit-student-box admit-student-box-a4">' +
       '<div class="admit-student-row">' +
       '<div>' +
       '<div class="admit-student-name">' + escapeHtml(student.fullNameTh) + '</div>' +
@@ -1293,35 +1376,53 @@
       '</div>' +
       '<div class="admit-student-badges">' +
       '<span class="admit-mini-pill">' + escapeHtml(student.level) + '</span>' +
-      '<span class="admit-mini-pill">#' + escapeHtml(info.seatNo) + '</span>' +
+      '<span class="admit-mini-pill">ที่นั่ง ' + escapeHtml(info.seatNo) + '</span>' +
+      '<span class="admit-mini-pill admit-mini-pill-soft">' + escapeHtml(info.dressCode) + '</span>' +
       '</div>' +
       '</div>' +
       '</div>' +
 
-      '<div class="admit-venue-compact">' +
-      '<div class="admit-venue-line"><strong>วัน/เวลา:</strong> <span>' + escapeHtml(info.examDateShort + ' · ' + info.examTime) + '</span></div>' +
+      '<div class="admit-a4-grid">' +
+      '<div class="admit-a4-left">' +
+      '<div class="admit-section-box">' +
+      '<div class="admit-section-heading">สถานที่สอบและการแต่งกาย</div>' +
       '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'ช่องทาง:' : 'สถานที่:') + '</strong> <span>' + escapeHtml(info.venueName) + '</span></div>' +
-      (isTransferred
-        ? '<div class="admit-venue-line admit-transfer-line"><strong>หมายเหตุ:</strong> <span>' + escapeHtml(transferNoteText) + '</span></div>'
-        : '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + (info.isOnline ? 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST' : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที') + '</span></div>') +
+      '<div class="admit-venue-line"><strong>' + (info.isOnline ? 'วิธีรับข้อสอบ:' : 'การแต่งกาย:') + '</strong> <span>' + escapeHtml(info.isOnline ? 'จัดส่งข้อสอบในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที' : 'แต่งกายชุดนักเรียน') + '</span></div>' +
+      '<div class="admit-venue-line"><strong>หมายเหตุ:</strong> <span>' + escapeHtml(info.venueNote) + '</span></div>' +
+      (isTransferred ? '<div class="admit-transfer-note"><strong>' + transferHeadingLabel + '</strong> <span>' + escapeHtml(transferNoteText) + '</span></div>' : '') +
       '</div>' +
 
-      '<div class="omr-guide-box">' +
-      '<div class="omr-code-hero omr-code-hero-a6">' +
+      '<div class="admit-section-box">' +
+      '<div class="admit-section-heading">กำหนดการเวลาลงทะเบียนและเวลาสอบ</div>' +
+      '<table class="admit-timetable"><tbody>' + a4TimetableRows + '</tbody></table>' +
+      '</div>' +
+
+      '<div class="admit-section-box">' +
+      '<div class="admit-section-heading">' + ICONS.checkSquare + '<span>เช็กลิสต์อุปกรณ์และการเตรียมตัว</span></div>' +
+      '<ul class="admit-checklist-items">' + a4ChecklistHtml + '</ul>' +
+      '</div>' +
+      '</div>' +
+
+      '<div class="admit-a4-right">' +
+      '<div class="omr-guide-box omr-guide-box-a4">' +
+      '<div class="omr-code-hero">' +
       '<span class="omr-code-hero-label">เลขประจำตัวสอบ 6 หลัก (ไกด์ฝน OMR)</span>' +
       '<span class="omr-code-hero-value">' + escapeHtml(student.code) + '</span>' +
       '</div>' +
       '<div class="omr-svg-wrap">' + omrSvg + '</div>' +
-      '<div class="omr-legend-note">ฝนวงกลมทึบตามแบบด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
+      '<div class="omr-legend-note">วงกลมทึบ = ตำแหน่งที่ต้องฝนด้วยดินสอ 2B ให้เข้มเต็มวง</div>' +
+      '</div>' +
+      '</div>' +
       '</div>' +
 
-      '<div class="admit-a6-checklist">' +
-      '<div class="admit-a6-checklist-title">ข้อควรจำก่อนเข้าสอบ</div>' +
-      '<ul>' +
-      a6ChecklistLines.map(function (line) {
-        return '<li>' + escapeHtml(line) + '</li>';
-      }).join('') +
-      '</ul>' +
+      '<div class="admit-rules-box">' +
+      '<div class="admit-rules-header">' + escapeHtml(rulesHeading) + '</div>' +
+      '<div class="admit-rules-grid' + (info.isOnline ? ' is-online' : '') + '">' + rulesHtml + '</div>' +
+      '</div>' +
+
+      '<div class="admit-contact-footer admit-contact-footer-a4">' +
+      '<strong>Baankrumod Academy · โรงเรียนกวดวิชาสอบเข้า “อันดับ 1” 15 ปี ติดต่อกัน</strong>' +
+      '<span>LINE: @bkma · โทร 099 195 5939, 092 716 1434 · https://bkmapretest-check.com/</span>' +
       '</div>' +
       '</div>' +
       withdrawnStampOverlay +
@@ -1345,7 +1446,7 @@
 
   function openPreviewModal(student, size) {
     state.selectedStudent = student;
-    state.previewSize = size || 'a6';
+    state.previewSize = size === 'a5' ? 'a5' : 'a4';
     updateSizeTabsUI();
 
     const pdfApi = window.BKMAAdmitCardPdf;
@@ -1383,7 +1484,7 @@
       tab.classList.toggle('is-active', isMatch);
       tab.setAttribute('aria-selected', String(isMatch));
     });
-    const sizeLabel = state.previewSize === 'a5' ? 'A5' : 'A6';
+    const sizeLabel = state.previewSize === 'a5' ? 'A5' : 'A4';
     els.confirmPrintLabel.textContent = 'พิมพ์บัตรขนาด ' + sizeLabel;
     if (els.downloadPdfLabel) {
       els.downloadPdfLabel.textContent = 'ดาวน์โหลด PDF (' + sizeLabel + ')';
@@ -1397,7 +1498,7 @@
      Client-Side PDF Export & Mobile Share (iOS Safari / Android Chrome / LINE)
      ------------------------------------------------------------------------ */
   async function downloadAdmitCardPdf(student, size, triggerBtn) {
-    const pdfSize = size === 'a5' ? 'a5' : 'a6';
+    const pdfSize = size === 'a5' ? 'a5' : 'a4';
     const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
 
     if (triggerBtn) {
@@ -1423,7 +1524,7 @@
   }
 
   async function shareAdmitCardPdf(student, size, triggerBtn) {
-    const pdfSize = size === 'a5' ? 'a5' : 'a6';
+    const pdfSize = size === 'a5' ? 'a5' : 'a4';
     const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
 
     if (triggerBtn) {
@@ -1465,7 +1566,7 @@
         if (currentToken !== previewRenderToken) {
           return;
         }
-        const sizeClass = size === 'a6' ? ' preview-card-img-a6' : '';
+        const sizeClass = size === 'a4' ? ' preview-card-img-a4' : '';
         const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
         const hintHtml = isTouch
           ? '<p class="preview-save-hint">แตะค้างที่รูปบัตรด้านบนเพื่อบันทึกลงคลังภาพได้ทันที</p>'
@@ -1485,9 +1586,9 @@
   }
 
   function printAdmitCard(student, size) {
-    const printSize = size === 'a5' ? 'a5' : 'a6';
+    const printSize = size === 'a5' ? 'a5' : 'a4';
     els.printArea.innerHTML = buildAdmitCardHtml(student, printSize);
-    document.body.classList.remove('print-a6', 'print-a5');
+    document.body.classList.remove('print-a4', 'print-a5');
     document.body.classList.add('print-' + printSize);
 
     let cleaned = false;
@@ -1496,7 +1597,7 @@
         return;
       }
       cleaned = true;
-      document.body.classList.remove('print-a6', 'print-a5');
+      document.body.classList.remove('print-a4', 'print-a5');
       window.removeEventListener('afterprint', cleanupPrint);
     }
 
@@ -1745,7 +1846,7 @@
     /* Preview modal controls */
     els.sizeTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
-        state.previewSize = tab.getAttribute('data-size') === 'a5' ? 'a5' : 'a6';
+        state.previewSize = tab.getAttribute('data-size') === 'a5' ? 'a5' : 'a4';
         updateSizeTabsUI();
         renderModalPreview();
       });

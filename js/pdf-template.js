@@ -1,7 +1,7 @@
 /* ==========================================================================
    BAANKRUMOD PRE-TEST 2027 — Locked-Coordinate PDF Template Engine
    Pure Native Canvas 2D (305 DPI) + jsPDF (A4 Portrait) — Zero html2canvas!
-   Guarantees locked Thai typography, real BKMA logo, and exact A5/A6 mm sizing
+   Guarantees locked Thai typography, real BKMA logo, and exact A4/A5 mm sizing
    ========================================================================== */
 
 (function () {
@@ -720,14 +720,14 @@
       ? [
           'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
           'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
-          'ดินสอ 2B / ปากกา และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
+          'ปากกา ดินสอ 2B ยางลบ และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
           'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที'
         ]
       : [
-          'ดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา',
-          'บัตรประจำตัวสอบใบนี้ และห้ามใช้มือถือในห้องสอบ',
-          'เสื้อกันหนาว (ห้องประชุมแอร์เย็น)',
-          'ย้ำเขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ'
+          'แต่งกายชุดนักเรียน · เตรียมปากกา ดินสอ 2B ยางลบ และบัตรประจำตัวสอบใบนี้',
+          'นำโทรศัพท์มือถือ/นาฬิกาเข้าห้องสอบได้ (ปิดสัญญาณและปิดเสียงขณะสอบ) · ไม่นำของมีค่าเข้าห้องสอบ',
+          'มีของว่างและเครื่องดื่มเตรียมให้น้องระหว่างสอบ (แนะนำให้ทานอาหารมาก่อนเข้าร่วมกิจกรรม)',
+          'ไม่อนุญาตผู้ปกครองเข้าห้องสอบ (ชมบูธ/รอหน้างานได้) · สแกนบัตรจอดรถฟรี 12 ชม. (11.00–19.00 น.)'
         ];
 
     const itemSpacing = (chkH - 8.2) / 4;
@@ -796,11 +796,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     TEMPLATE 2: A6 Admit Card (Locked 102mm x 140mm -> 1/4 of A4)
+     TEMPLATE 2: Full A4 Admit Card (Locked 190mm x 277mm -> 1 Full Sheet A4)
+     Includes complete 12-item official exam rules, schedule, checklist & OMR
      ------------------------------------------------------------------------ */
-  function renderA6Canvas(student, logoImg) {
-    const W = 102;
-    const H = 140;
+  function renderA4Canvas(student, logoImg) {
+    const W = 190;
+    const H = 277;
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(mm(W));
     canvas.height = Math.round(mm(H));
@@ -811,201 +812,362 @@
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Outer dashed cut border
-    ctx.save();
-    ctx.setLineDash([mm(1.4), mm(1.1)]);
-    strokeRoundRect(ctx, 0.5, 0.5, W - 1, H - 1, 0.5, '#64748B', 0.35);
-    ctx.restore();
+    // Top document reference line
+    drawLeftText(ctx, 'เอกสารบัตรประจำตัวผู้เข้าสอบขนาด A4 เต็มแผ่น · BAANKRUMOD PRE-TEST 2027', 2.0, 2.5, 2.45, '#475569', 500, FONT_HEADING);
+    drawRightText(ctx, 'เช็กรหัสสอบ: https://bkmapretest-check.com/', W - 2.0, 2.5, 2.45, '#004AAD', 600, FONT_HEADING);
 
-    // Top cut guide label
-    drawScissorsIcon(ctx, 2.4, 1.3, 2.7, '#475569');
-    drawLeftText(ctx, 'แนวตัดขนาด A6 (100 × 140 มม. · 1/4 A4)', 5.9, 2.8, 2.25, '#475569', 500, FONT_HEADING);
-    drawRightText(ctx, 'วางข้างกระดาษ OMR', W - 2.4, 2.8, 2.25, '#475569', 600, FONT_HEADING);
+    // Inner Card Frame (187mm x 270.3mm -> bottom at 275.5mm)
+    const cardX = 1.5;
+    const cardY = 5.2;
+    const cardW = W - 3.0; // 187.0mm
+    const cardH = H - 6.7; // 270.3mm
+    fillRoundRect(ctx, cardX, cardY, cardW, cardH, 2.6, '#FFFFFF');
 
-    // Inner Card Frame
-    const cardX = 2.6;
-    const cardY = 5.0;
-    const cardW = W - 5.2; // 96.8mm
-    const cardH = H - 7.2; // 132.8mm (bottom at 137.8mm, 1.7mm above dashed cut line)
-    fillRoundRect(ctx, cardX, cardY, cardW, cardH, 2.2, '#FFFFFF');
-
-    // Header Band (11.4mm tall)
+    // 1) Header Band (16.8mm tall -> ends at 22.0mm)
     drawHeaderBand(ctx, {
       x: cardX,
       y: cardY,
       w: cardW,
-      h: 11.4,
-      r: 2.0,
-      logoCx: cardX + 7.5,
-      logoR: 3.9,
-      titleX: cardX + 13.6,
-      titleSize: 3.35,
-      subSize: 2.15,
-      subtitle: 'บัตรประจำตัวสอบ · ADMIT CARD',
-      tagW: 11.2,
-      tagH: 5.2,
-      tagText: 'A6',
-      tagFontSize: 2.55
+      h: 16.8,
+      r: 2.5,
+      logoCx: cardX + 10.5,
+      logoR: 5.5,
+      titleX: cardX + 19.0,
+      titleSize: 4.7,
+      subSize: 2.85,
+      subtitle: 'บัตรประจำตัวผู้เข้าสอบ · EXAMINATION ADMIT CARD',
+      tagW: 21.0,
+      tagH: 7.2,
+      tagText: 'ขนาด A4',
+      tagFontSize: 3.0
     }, logoImg);
 
-    // Gold Session Ribbon (6.4mm tall)
-    const ribY = cardY + 11.4;
-    const ribH = 6.4;
+    // 2) Gold Session Ribbon (8.8mm tall -> ends at 30.8mm)
+    const ribY = cardY + 16.8;
+    const ribH = 8.8;
     ctx.fillStyle = '#FDF6E7';
     ctx.fillRect(mm(cardX), mm(ribY), mm(cardW), mm(ribH));
     ctx.strokeStyle = '#B87D14';
-    ctx.lineWidth = mm(0.45);
+    ctx.lineWidth = mm(0.5);
     ctx.beginPath();
     ctx.moveTo(mm(cardX), mm(ribY + ribH));
     ctx.lineTo(mm(cardX + cardW), mm(ribY + ribH));
     ctx.stroke();
 
-    setFont(ctx, 700, 2.3, FONT_HEADING);
-    const pillW = (ctx.measureText(info.roundShort).width / PX_PER_MM) + 4.2;
-    const pillX = cardX + 2.6;
-    const pillY = ribY + 1.0;
-    const pillH = 4.4;
-    fillStrokeRoundRect(ctx, pillX, pillY, pillW, pillH, 1.1, '#B87D14', '#7A5109', 0.25);
-    drawCenterText(ctx, info.roundShort, pillX + pillW / 2, pillY + pillH / 2, 2.25, '#FFFFFF', 700, FONT_HEADING);
+    setFont(ctx, 700, 2.8, FONT_HEADING);
+    const pillPadX = 2.8;
+    const pillW = (ctx.measureText(info.roundShort).width / PX_PER_MM) + pillPadX * 2;
+    const pillX = cardX + 3.6;
+    const pillY = ribY + 1.6;
+    const pillH = 5.6;
+    fillStrokeRoundRect(ctx, pillX, pillY, pillW, pillH, 1.3, '#B87D14', '#7A5109', 0.25);
+    drawCenterText(ctx, info.roundShort, pillX + pillW / 2, pillY + pillH / 2, 2.75, '#FFFFFF', 700, FONT_HEADING);
 
-    drawLeftText(ctx, info.examDateShort, pillX + pillW + 2.0, ribY + ribH / 2, 2.45, '#072448', 600, FONT_HEADING);
-    drawRightText(ctx, student.mode, cardX + cardW - 2.8, ribY + ribH / 2, 2.45, '#072448', 600, FONT_HEADING);
+    drawLeftText(ctx, info.examDateFull, pillX + pillW + 3.0, ribY + ribH / 2, 3.0, '#072448', 600, FONT_HEADING);
+    drawRightText(ctx, 'รูปแบบ: ' + student.mode, cardX + cardW - 3.8, ribY + ribH / 2, 3.0, '#072448', 600, FONT_HEADING);
 
-    const bx = cardX + 2.6;
-    const bw = cardW - 5.2; // 91.6mm
+    // 3) Full-Width Student Identity Box (y = 33.8..51.3mm, h = 17.5mm)
+    const bx = cardX + 3.5; // 5.0mm
+    const bw = cardW - 7.0; // 180.0mm
+    const stuY = ribY + ribH + 3.0;
+    const stuH = 17.5;
+    fillStrokeRoundRect(ctx, bx, stuY, bw, stuH, 1.8, '#F8FAFC', '#94A3B8', 0.35);
 
-    // 1) Student Identity Box (11.6mm tall)
-    const stuY = ribY + ribH + 1.6;
-    const stuH = 11.6;
-    fillStrokeRoundRect(ctx, bx, stuY, bw, stuH, 1.5, '#F8FAFC', '#94A3B8', 0.35);
+    // Right badges inside Student Box: Grade, Seat, Dress Code
+    const dressText = info.dressCode || (info.isOnline ? 'สอบออนไลน์ที่บ้าน' : 'แต่งกายชุดนักเรียน');
+    setFont(ctx, 700, 2.65, FONT_HEADING);
+    const dressW = Math.min(44, (ctx.measureText(dressText).width / PX_PER_MM) + 6.0);
+    const seatW = 22.0;
+    const gradeW = 14.0;
+    const badgeH = 6.2;
+    const badgeY = stuY + (stuH - badgeH) / 2;
+    const dressX = bx + bw - dressW - 3.2;
+    const seatX = dressX - seatW - 2.2;
+    const gradeX = seatX - gradeW - 2.2;
 
-    const seatW = 13.0;
-    const gradeW = 10.5;
-    const badgeH = 4.6;
-    const badgeY = stuY + 1.5;
-    const seatX = bx + bw - seatW - 2.2;
-    const gradeX = seatX - gradeW - 1.4;
+    fillStrokeRoundRect(ctx, gradeX, badgeY, gradeW, badgeH, 1.3, '#FFFFFF', '#072448', 0.38);
+    drawCenterText(ctx, student.level, gradeX + gradeW / 2, badgeY + badgeH / 2, 2.95, '#072448', 700, FONT_HEADING);
 
-    fillStrokeRoundRect(ctx, gradeX, badgeY, gradeW, badgeH, 1.0, '#FFFFFF', '#072448', 0.32);
-    drawCenterText(ctx, student.level, gradeX + gradeW / 2, badgeY + badgeH / 2, 2.35, '#072448', 700, FONT_HEADING);
+    fillStrokeRoundRect(ctx, seatX, badgeY, seatW, badgeH, 1.3, '#FFFFFF', '#072448', 0.38);
+    drawCenterText(ctx, 'ที่นั่ง ' + info.seatNo, seatX + seatW / 2, badgeY + badgeH / 2, 2.85, '#072448', 700, FONT_HEADING);
 
-    fillStrokeRoundRect(ctx, seatX, badgeY, seatW, badgeH, 1.0, '#FFFFFF', '#072448', 0.32);
-    drawCenterText(ctx, '#' + info.seatNo, seatX + seatW / 2, badgeY + badgeH / 2, 2.35, '#072448', 700, FONT_HEADING);
+    fillStrokeRoundRect(ctx, dressX, badgeY, dressW, badgeH, 1.3, '#EEF5FC', '#004AAD', 0.32);
+    drawCenterText(ctx, dressText, dressX + dressW / 2, badgeY + badgeH / 2, 2.65, '#004AAD', 700, FONT_HEADING);
 
-    const nameMaxW = (gradeX - (bx + 2.6)) - 1.6;
-    drawFitLeftText(ctx, student.fullNameTh, bx + 2.6, stuY + 4.2, nameMaxW, 3.45, 2.5, '#072448', 700, FONT_HEADING);
+    const nameMaxW = (gradeX - (bx + 3.6)) - 2.5;
+    drawFitLeftText(ctx, student.fullNameTh, bx + 3.6, stuY + 6.4, nameMaxW, 4.7, 3.1, '#072448', 700, FONT_HEADING);
     if (student.nameEn) {
-      drawFitLeftText(ctx, student.nameEn, bx + 2.6, stuY + 8.8, bw - 5.2, 2.4, 2.0, '#334155', 600, FONT_BODY);
+      drawFitLeftText(ctx, student.nameEn, bx + 3.6, stuY + 13.0, nameMaxW, 3.05, 2.3, '#334155', 600, FONT_BODY);
     }
 
-    // 2) Compact Exam Date / Time / Venue Box (14.0mm tall)
-    const venY = stuY + stuH + 1.5;
-    const venH = 14.0;
-    fillStrokeRoundRect(ctx, bx, venY, bw, venH, 1.5, '#FFFFFF', '#94A3B8', 0.35);
+    // 4) Middle 2-Column Area (y = 54.3..154.3mm, h = 100.0mm)
+    const midY = stuY + stuH + 3.0; // 54.3mm
+    const midH = 100.0;
+    const lx = bx; // 5.0mm
+    const lw = 105.0;
+    const rx = lx + lw + 3.0; // 113.0mm
+    const rw = (bx + bw) - rx; // 72.0mm
+
+    // 4A) Venue & Dress Code Box (29.0mm tall -> ends at 83.3mm)
+    const venY = midY;
+    const venH = 29.0;
+    fillStrokeRoundRect(ctx, lx, venY, lw, venH, 1.8, '#FFFFFF', '#94A3B8', 0.35);
+    drawLeftText(ctx, 'สถานที่สอบและการแต่งกาย', lx + 3.2, venY + 3.8, 2.95, '#072448', 700, FONT_HEADING);
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = mm(0.25);
+    ctx.beginPath();
+    ctx.moveTo(mm(lx + 3.0), mm(venY + 6.4));
+    ctx.lineTo(mm(lx + lw - 3.0), mm(venY + 6.4));
+    ctx.stroke();
+
+    const lblVenue = info.isOnline ? 'ช่องทาง:' : 'สถานที่:';
+    const lblDress = info.isOnline ? 'รับข้อสอบ:' : 'การแต่งกาย:';
+    const valDress = info.isOnline
+      ? 'จัดส่งข้อสอบในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที'
+      : 'แต่งกายชุดนักเรียน (ห้องประชุมใหญ่ Free Seating เข้าก่อนนั่งก่อน)';
 
     if (student.isTransferred) {
-      drawLeftText(ctx, 'วัน/เวลา:', bx + 2.4, venY + 2.9, 2.35, '#072448', 700, FONT_HEADING);
-      drawFitLeftText(ctx, info.examDateShort + ' · ' + info.examTime, bx + 15.2, venY + 2.9, bw - 17.5, 2.35, 1.85, '#0F172A', 500, FONT_BODY);
+      drawLeftText(ctx, lblVenue, lx + 3.2, venY + 9.6, 2.75, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.venueName, lx + 20.5, venY + 9.6, lw - 23.5, 2.85, 2.15, '#0F172A', 600, FONT_BODY);
 
-      drawLeftText(ctx, info.isOnline ? 'ช่องทาง:' : 'สถานที่:', bx + 2.4, venY + 6.6, 2.35, '#072448', 700, FONT_HEADING);
-      drawFitLeftText(ctx, info.venueName, bx + 14.2, venY + 6.6, bw - 16.5, 2.35, 1.85, '#0F172A', 500, FONT_BODY);
+      drawLeftText(ctx, lblDress, lx + 3.2, venY + 14.0, 2.75, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, valDress, lx + 20.5, venY + 14.0, lw - 23.5, 2.7, 2.05, '#0F172A', 500, FONT_BODY);
 
-      // Compact amber-brown transfer strip inside existing 14.0mm Venue box (zero OMR shift)
-      const trX = bx + 2.0;
-      const trY = venY + 9.0;
-      const trW = bw - 4.0;
-      const trH = 4.1;
-      fillStrokeRoundRect(ctx, trX, trY, trW, trH, 0.9, '#FEF6E4', '#B87D14', 0.28);
+      drawLeftText(ctx, 'หมายเหตุ:', lx + 3.2, venY + 18.4, 2.75, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.venueNote, lx + 20.5, venY + 18.4, lw - 23.5, 2.65, 2.0, '#334155', 400, FONT_BODY);
+
+      // Compact amber-brown transfer alert strip inside Venue box (zero vertical shift)
+      const trX = lx + 3.0;
+      const trY = venY + 21.8;
+      const trW = lw - 6.0;
+      const trH = 5.4;
+      fillStrokeRoundRect(ctx, trX, trY, trW, trH, 1.1, '#FEF6E4', '#B87D14', 0.32);
       drawFitLeftText(
         ctx,
         'หมายเหตุ: ' + (student.transferNote || (student.isLevelChanged ? 'เปลี่ยนระดับชั้นการสอบแล้ว' : 'ย้ายรูปแบบการสอบแล้ว')),
-        trX + 1.6,
+        trX + 2.2,
         trY + trH / 2,
-        trW - 3.2,
-        2.3,
-        1.75,
+        trW - 4.4,
+        2.65,
+        2.0,
         '#9A6700',
         700,
         FONT_HEADING
       );
     } else {
-      drawLeftText(ctx, 'วัน/เวลา:', bx + 2.4, venY + 3.1, 2.35, '#072448', 700, FONT_HEADING);
-      drawFitLeftText(ctx, info.examDateShort + ' · ' + info.examTime, bx + 15.2, venY + 3.1, bw - 17.5, 2.4, 1.9, '#0F172A', 500, FONT_BODY);
+      drawLeftText(ctx, lblVenue, lx + 3.2, venY + 10.4, 2.85, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, info.venueName, lx + 21.0, venY + 10.4, lw - 24.0, 2.95, 2.2, '#0F172A', 600, FONT_BODY);
 
-      drawLeftText(ctx, info.isOnline ? 'ช่องทาง:' : 'สถานที่:', bx + 2.4, venY + 7.1, 2.35, '#072448', 700, FONT_HEADING);
-      drawFitLeftText(ctx, info.venueName, bx + 14.2, venY + 7.1, bw - 16.5, 2.4, 1.9, '#0F172A', 500, FONT_BODY);
+      drawLeftText(ctx, lblDress, lx + 3.2, venY + 15.8, 2.85, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, valDress, lx + 21.0, venY + 15.8, lw - 24.0, 2.8, 2.1, '#0F172A', 500, FONT_BODY);
 
-      drawLeftText(ctx, 'หมายเหตุ:', bx + 2.4, venY + 11.1, 2.35, '#072448', 700, FONT_HEADING);
-      const noteLine = info.isOnline
-        ? 'จัดส่งข้อสอบก่อนเวลาสอบ 5 - 10 นาที ในไลน์กลุ่มสอบ PRE-TEST'
-        : 'Free Seating เข้าก่อนนั่งก่อน · ลงทะเบียนก่อนสอบ 10–15 นาที';
-      drawFitLeftText(ctx, noteLine, bx + 16.2, venY + 11.1, bw - 18.5, 2.35, 1.9, '#334155', 400, FONT_BODY);
+      drawLeftText(ctx, 'หมายเหตุ:', lx + 3.2, venY + 21.4, 2.85, '#072448', 700, FONT_HEADING);
+      setFont(ctx, 400, 2.75, FONT_BODY);
+      const venLines = wrapLines(ctx, info.venueNote, lw - 24.0);
+      for (let i = 0; i < Math.min(venLines.length, 2); i += 1) {
+        drawLeftText(ctx, venLines[i], lx + 21.0, venY + 21.4 + i * 4.0, 2.75, '#334155', 400, FONT_BODY);
+      }
     }
 
-    // 3) OMR Guide & Big Exam Code Box (Row 9 ends at 106.59mm; legend sits cleanly at 112.6mm with >4.5mm gap)
-    const omrY = venY + venH + 1.5;
-    const omrH = 62.4;
-    drawOmrBlock(ctx, student.code, {
-      x: bx,
-      y: omrY,
-      w: bw,
-      h: omrH,
-      heroTopPad: 2.0,
-      heroH: 10.6,
-      heroLabelSize: 2.25,
-      heroDigitSize: 5.0,
-      heroDigitStep: 10.4,
-      gridGap: 1.6,
-      colHeaderGap: 2.7,
-      colOffsetLeft: 17.6,
-      colStep: 12.2,
-      colHeaderSize: 2.0,
-      digitBoxW: 7.4,
-      digitBoxH: 4.6,
-      digitBoxFontSize: 3.25,
-      ruleGap: 1.2,
-      rowTopPad: 2.2,
-      rowStep: 3.05,
-      rowIdxSize: 2.05,
-      bubbleR: 1.24,
-      bubbleFontSize: 1.8,
-      gridBottomPad: 0.8,
-      legendBottomPad: 2.8,
-      legendSize: 2.05,
-      legendText: 'ฝนวงกลมทึบตามแบบด้วยดินสอ 2B ให้เข้มเต็มวง'
-    });
-
-    // 4) Short 3-Line Desk Checklist (all 3 lines finish ~5mm above bottom blue border at 137.8mm)
-    const chkY = omrY + omrH + 2.0;
+    // 4B) Official Registration & Exam Timetable Box (34.4mm tall -> ends at 120.5mm)
+    const ttY = venY + venH + 2.8;
+    const ttH = 34.4;
+    fillStrokeRoundRect(ctx, lx, ttY, lw, ttH, 1.8, '#FFFFFF', '#94A3B8', 0.35);
+    drawLeftText(ctx, 'กำหนดการเวลาลงทะเบียนและเวลาสอบ', lx + 3.2, ttY + 3.8, 2.95, '#072448', 700, FONT_HEADING);
     ctx.strokeStyle = '#CBD5E1';
-    ctx.lineWidth = mm(0.3);
+    ctx.lineWidth = mm(0.25);
     ctx.beginPath();
-    ctx.moveTo(mm(bx), mm(chkY));
-    ctx.lineTo(mm(bx + bw), mm(chkY));
+    ctx.moveTo(mm(lx + 3.0), mm(ttY + 6.4));
+    ctx.lineTo(mm(lx + lw - 3.0), mm(ttY + 6.4));
     ctx.stroke();
 
-    drawLeftText(ctx, 'ข้อควรจำก่อนเข้าสอบ', bx, chkY + 3.0, 2.4, '#072448', 700, FONT_HEADING);
+    const a4Rows = info.a4Timetable || info.timetable;
+    const rowCount = Math.min(a4Rows.length, 4);
+    const ttRowStep = rowCount > 0 ? (ttH - 8.4) / rowCount : 6.4;
+    for (let r = 0; r < rowCount; r += 1) {
+      const rowY = ttY + 10.2 + r * ttRowStep;
+      drawFitLeftText(ctx, a4Rows[r].time, lx + 3.2, rowY, 27.5, 2.7, 2.15, '#072448', 700, FONT_HEADING);
+      drawFitLeftText(ctx, a4Rows[r].detail, lx + 32.0, rowY, lw - 34.8, 2.75, 2.15, '#0F172A', 500, FONT_BODY);
+      if (r < rowCount - 1) {
+        ctx.save();
+        ctx.setLineDash([mm(0.6), mm(0.8)]);
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = mm(0.22);
+        ctx.beginPath();
+        ctx.moveTo(mm(lx + 3.0), mm(rowY + ttRowStep / 2));
+        ctx.lineTo(mm(lx + lw - 3.0), mm(rowY + ttRowStep / 2));
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
 
-    const a6Lines = info.isOnline
+    // 4C) Equipment & Preparation Checklist Box (31.0mm tall -> ends at 154.3mm)
+    const chkY = ttY + ttH + 2.8;
+    const chkH = (midY + midH) - chkY;
+    fillStrokeRoundRect(ctx, lx, chkY, lw, chkH, 1.8, '#FFFFFF', '#94A3B8', 0.35);
+    drawCheckSquareIcon(ctx, lx + 3.0, chkY + 2.0, 3.5, '#072448');
+    drawLeftText(ctx, 'เช็กลิสต์อุปกรณ์และการเตรียมตัว', lx + 7.6, chkY + 3.8, 2.95, '#072448', 700, FONT_HEADING);
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = mm(0.25);
+    ctx.beginPath();
+    ctx.moveTo(mm(lx + 3.0), mm(chkY + 6.4));
+    ctx.lineTo(mm(lx + lw - 3.0), mm(chkY + 6.4));
+    ctx.stroke();
+
+    const a4Checklist = info.isOnline
       ? [
-          'ตรวจสอบรหัส 6 หลักให้ตรงกับบัตรนี้ทุกครั้งก่อนส่งคำตอบ',
-          'จัดส่งข้อสอบให้ในไลน์กลุ่มสอบ PRE-TEST ก่อนเวลาสอบ 5 - 10 นาที',
-          'เตรียมอินเทอร์เน็ตและอุปกรณ์ให้พร้อม หากติดปัญหาติดต่อ LINE @bkma'
+          'อุปกรณ์สำหรับทำข้อสอบออนไลน์และอินเทอร์เน็ตที่เสถียร พร้อมชาร์จแบตเตอรี่ให้เต็ม',
+          'บัตรประจำตัวสอบใบนี้สำหรับตรวจสอบรหัสสอบ 6 หลักให้ถูกต้องก่อนส่งคำตอบ',
+          'ปากกา ดินสอ 2B ยางลบ และกระดาษทดสำหรับคำนวณระหว่างทำข้อสอบ',
+          'เข้าไลน์กลุ่มสอบ PRE-TEST รอรับข้อสอบก่อนเวลาสอบ 5 - 10 นาที'
         ]
       : [
-          'ฝนรหัส 6 หลักด้วยดินสอ 2B (เตรียมดินสอ 2B อย่างน้อย 2 แท่ง + ปากกา + ยางลบ + กบเหลา)',
-          'เขียนชื่อ–นามสกุลจริงด้วยปากกาหรือดินสอที่หัวกระดาษคำตอบ OMR ทุกใบ',
-          'ห้ามใช้มือถือในห้องสอบ · แนะนำพกเสื้อกันหนาว (ห้องประชุมแอร์เย็น)'
+          'เตรียมอุปกรณ์การสอบให้ครบถ้วน ได้แก่ ปากกา ดินสอ 2B ยางลบ',
+          'จำรหัสประจำตัวผู้สอบ 6 หลัก (bkmapretest-check.com) และพกบัตรใบนี้มาในวันสอบ',
+          'แต่งกายชุดนักเรียน และแนะนำให้ทานอาหารมาก่อนเข้าร่วมกิจกรรม',
+          'โทรศัพท์มือถือ/นาฬิกา นำเข้าห้องสอบได้ โดยปิดสัญญาณและปิดเสียงขณะสอบ'
         ];
 
-    for (let i = 0; i < a6Lines.length; i += 1) {
-      const ly = chkY + 6.8 + i * 3.7;
+    const chkSpacing = (chkH - 8.4) / 4;
+    for (let i = 0; i < a4Checklist.length; i += 1) {
+      const cy = chkY + 9.4 + i * chkSpacing;
+      fillStrokeRoundRect(ctx, lx + 3.4, cy - 1.5, 3.0, 3.0, 0.5, '#FFFFFF', '#072448', 0.35);
+      drawFitLeftText(ctx, a4Checklist[i], lx + 8.2, cy, lw - 10.8, 2.75, 2.15, '#0F172A', 500, FONT_BODY);
+    }
+
+    // 4D) Right Column: Full-Height OMR Bubble Guide Box (100.0mm tall -> ends at 154.3mm)
+    drawOmrBlock(ctx, student.code, {
+      x: rx,
+      y: midY,
+      w: rw,
+      h: midH,
+      heroH: 16.4,
+      heroLabelSize: 2.65,
+      heroDigitSize: 6.8,
+      heroDigitStep: 9.8,
+      gridGap: 2.2,
+      colHeaderGap: 3.4,
+      ruleGap: 1.8,
+      gridBottomPad: 1.4,
+      legendBottomPad: 3.4,
+      colOffsetLeft: 12.6,
+      colStep: 10.4,
+      colHeaderSize: 2.3,
+      digitBoxW: 7.4,
+      digitBoxH: 6.2,
+      digitBoxFontSize: 4.0,
+      rowTopPad: 3.4,
+      rowStep: 5.3,
+      rowIdxSize: 2.5,
+      bubbleR: 2.05,
+      bubbleFontSize: 2.45,
+      legendSize: 2.35,
+      legendText: 'วงกลมทึบ = ตำแหน่งที่ต้องฝนด้วยดินสอ 2B ให้เข้มเต็มวง'
+    });
+
+    // 5) Full-Width Official Rules & Day-of-Exam Details Box (y = 157.3..255.8mm, h = 98.5mm)
+    const rulesY = midY + midH + 3.0; // 157.3mm
+    const rulesH = 98.5;
+    fillStrokeRoundRect(ctx, bx, rulesY, bw, rulesH, 2.0, '#FFFFFF', '#072448', 0.42);
+
+    // Tinted Header Band inside Rules Box
+    const rHeadH = 8.4;
+    ctx.save();
+    roundedRectPath(ctx, bx, rulesY, bw, rulesH, 2.0);
+    ctx.clip();
+    ctx.fillStyle = '#EEF5FC';
+    ctx.fillRect(mm(bx), mm(rulesY), mm(bw), mm(rHeadH));
+    ctx.restore();
+    ctx.strokeStyle = '#94A3B8';
+    ctx.lineWidth = mm(0.3);
+    ctx.beginPath();
+    ctx.moveTo(mm(bx), mm(rulesY + rHeadH));
+    ctx.lineTo(mm(bx + bw), mm(rulesY + rHeadH));
+    ctx.stroke();
+
+    const rulesHeading = info.isOnline
+      ? 'ข้อปฏิบัติและรายละเอียดสำคัญสำหรับการสอบออนไลน์ (BAANKRUMOD PRE-TEST 2027)'
+      : 'ข้อปฏิบัติและรายละเอียดสำคัญในวันสอบสำหรับผู้เข้าสอบและผู้ปกครอง (ครบทั้ง 12 ข้อ)';
+    drawLeftText(ctx, rulesHeading, bx + 3.4, rulesY + rHeadH / 2, 3.05, '#072448', 700, FONT_HEADING);
+
+    const rules = info.officialRules || [
+      { no: '1', title: 'จำรหัสประจำตัวผู้สอบ', detail: 'เช็กได้ที่ https://bkmapretest-check.com/' },
+      { no: '2', title: 'แต่งกายชุดนักเรียน', detail: 'สวมชุดนักเรียนให้เรียบร้อยในวันสอบ' },
+      { no: '3', title: 'สถานที่สอบ', detail: 'MCC Hall ชั้น 4 The Mall Ngamwongwan' },
+      { no: '4', title: 'เวลาในการลงทะเบียน', detail: 'ป.4–ป.6 เวลา 09.45–10.30 น. · ม.1–ม.3 เวลา 15.00–15.30 น.' },
+      { no: '5', title: 'เวลาในการสอบ', detail: 'ป.4–ป.6 เวลา 11.00–14.30 น. · ม.1–ม.3 เวลา 15.30–19.30 น.' },
+      { no: '6', title: 'เตรียมอุปกรณ์การสอบให้ครบถ้วน', detail: 'ได้แก่ ปากกา ดินสอ 2B ยางลบ' },
+      { no: '7', title: 'นำโทรศัพท์มือถือ นาฬิกา เข้าห้องสอบได้', detail: 'โดยปิดสัญญาณและปิดเสียงขณะสอบ' },
+      { no: '8', title: 'ไม่นำสิ่งของมีค่าเข้าห้องสอบ', detail: 'หากนำมาต้องสามารถรับผิดชอบเองได้' },
+      { no: '9', title: 'มีของว่างและเครื่องดื่มเตรียมให้น้องระหว่างสอบ', detail: 'แนะนำให้ทานอาหารมาก่อนเข้าร่วมกิจกรรม' },
+      { no: '10', title: 'ภายหน้างานมีบูธกิจกรรมมากมาย', detail: 'สามารถร่วมชมบูธและกิจกรรมบริเวณหน้างานได้' },
+      { no: '11', title: 'ไม่อนุญาตให้ผู้ปกครองเข้าห้องสอบ', detail: 'สามารถชมบูธกิจกรรมหรือรอน้องๆ ได้บริเวณหน้างาน' },
+      { no: '12', title: 'สแกนบัตรจอดรถได้ที่หน้างาน', detail: 'เริ่มสแกนได้ตั้งแต่เวลา 11.00–19.00 น. (จอดฟรี 12 ชม.)' }
+    ];
+
+    const colMidX = bx + bw / 2; // 95.0mm
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = mm(0.28);
+    ctx.beginPath();
+    ctx.moveTo(mm(colMidX), mm(rulesY + rHeadH + 2.4));
+    ctx.lineTo(mm(colMidX), mm(rulesY + rulesH - 2.4));
+    ctx.stroke();
+
+    const perCol = Math.ceil(rules.length / 2);
+    const bodyTop = rulesY + rHeadH + 3.0;
+    const bodyH = rulesH - rHeadH - 5.0;
+    const slotH = bodyH / perCol;
+    const leftColX = bx + 3.2;
+    const rightColX = colMidX + 3.2;
+    const colTextW = (bw / 2) - 13.5;
+
+    for (let idx = 0; idx < rules.length; idx += 1) {
+      const col = idx < perCol ? 0 : 1;
+      const row = idx < perCol ? idx : idx - perCol;
+      const cx0 = col === 0 ? leftColX : rightColX;
+      const itemTop = bodyTop + row * slotH;
+      const rule = rules[idx];
+
+      // Numbered circular navy badge
+      const badgeCx = cx0 + 2.7;
+      const badgeCy = itemTop + 4.3;
       ctx.beginPath();
-      ctx.arc(mm(bx + 1.2), mm(ly - 0.1), mm(0.55), 0, Math.PI * 2);
+      ctx.arc(mm(badgeCx), mm(badgeCy), mm(2.6), 0, Math.PI * 2);
       ctx.fillStyle = '#072448';
       ctx.fill();
-      drawFitLeftText(ctx, a6Lines[i], bx + 3.2, ly, bw - 3.4, 2.25, 1.8, '#0F172A', 500, FONT_BODY);
+      drawCenterDigit(ctx, String(rule.no), badgeCx, badgeCy, 2.55, '#FFFFFF', 700);
+
+      // Rule title + detail (wraps up to 2 lines safely inside slot)
+      const textX = cx0 + 7.2;
+      drawFitLeftText(ctx, rule.title, textX, itemTop + 2.8, colTextW, 2.9, 2.35, '#072448', 700, FONT_HEADING);
+      setFont(ctx, 400, 2.6, FONT_BODY);
+      const detailLines = wrapLines(ctx, rule.detail, colTextW);
+      if (detailLines.length <= 1) {
+        drawFitLeftText(ctx, rule.detail, textX, itemTop + 7.2, colTextW, 2.65, 2.15, '#334155', 500, FONT_BODY);
+      } else {
+        drawFitLeftText(ctx, detailLines[0], textX, itemTop + 6.9, colTextW, 2.5, 2.05, '#334155', 500, FONT_BODY);
+        drawFitLeftText(ctx, detailLines.slice(1).join(' '), textX, itemTop + 10.5, colTextW, 2.5, 2.0, '#334155', 500, FONT_BODY);
+      }
+
+      if (row < perCol - 1) {
+        ctx.save();
+        ctx.setLineDash([mm(0.6), mm(0.9)]);
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = mm(0.22);
+        ctx.beginPath();
+        ctx.moveTo(mm(cx0), mm(itemTop + slotH - 1.1));
+        ctx.lineTo(mm(cx0 + (bw / 2) - 6.4), mm(itemTop + slotH - 1.1));
+        ctx.stroke();
+        ctx.restore();
+      }
     }
+
+    // 6) Bottom Contact & Brand Footer Bar (y = 258.8..272.0mm, h = 13.2mm)
+    const footY = rulesY + rulesH + 3.0; // 258.8mm
+    const footH = (cardY + cardH - 3.5) - footY; // 13.2mm (bottom = 272.0mm, 3.5mm above inner border 275.5mm)
+    fillStrokeRoundRect(ctx, bx, footY, bw, footH, 1.8, '#F8FAFC', '#94A3B8', 0.35);
+    drawLeftText(ctx, 'Baankrumod Academy · โรงเรียนกวดวิชาสอบเข้า “อันดับ 1” 15 ปี ติดต่อกัน', bx + 3.6, footY + footH * 0.36, 2.85, '#072448', 700, FONT_HEADING);
+    drawLeftText(ctx, 'LINE: @bkma · โทร 099 195 5939, 092 716 1434 · ตรวจสอบเลขประจำตัวสอบ: https://bkmapretest-check.com/', bx + 3.6, footY + footH * 0.72, 2.55, '#334155', 500, FONT_BODY);
 
     if (student.isWithdrawn) {
       drawWithdrawnStamp(ctx, {
@@ -1013,18 +1175,18 @@
         clipY: cardY,
         clipW: cardW,
         clipH: cardH,
-        clipR: 2.2,
+        clipR: 2.6,
         cx: cardX + cardW / 2,
-        cy: cardY + cardH * 0.54,
-        w: 68,
-        h: 24,
-        mainSize: 8.4,
-        subSize: 2.85
+        cy: cardY + cardH * 0.44,
+        w: 112,
+        h: 36,
+        mainSize: 13.0,
+        subSize: 4.2
       });
     }
 
-    // Outer solid card stroke on top
-    strokeRoundRect(ctx, cardX, cardY, cardW, cardH, 2.2, '#072448', 0.52);
+    // Outer solid card stroke on top so corners stay ultra-sharp
+    strokeRoundRect(ctx, cardX, cardY, cardW, cardH, 2.6, '#072448', 0.58);
 
     return { canvas: canvas, widthMm: W, heightMm: H };
   }
@@ -1062,7 +1224,7 @@
   }
 
   async function buildPdfBlob(student, size) {
-    const pdfSize = size === 'a5' ? 'a5' : 'a6';
+    const pdfSize = size === 'a5' ? 'a5' : 'a4';
     const [jsPDF, logoImg] = await Promise.all([
       loadJsPdf(),
       getLogoImage()
@@ -1074,7 +1236,7 @@
 
     const rendered = pdfSize === 'a5'
       ? renderA5Canvas(student, logoImg)
-      : renderA6Canvas(student, logoImg);
+      : renderA4Canvas(student, logoImg);
 
     let imgData = '';
     try {
@@ -1090,8 +1252,8 @@
       compress: true
     });
 
-    const posX = pdfSize === 'a5' ? (210 - rendered.widthMm) / 2 : 10;
-    const posY = 10;
+    const posX = (210 - rendered.widthMm) / 2;
+    const posY = pdfSize === 'a4' ? (297 - rendered.heightMm) / 2 : 10;
     pdf.addImage(imgData, 'PNG', posX, posY, rendered.widthMm, rendered.heightMm, undefined, 'FAST');
 
     const filename = 'BAANKRUMOD-PRETEST2027-' + student.code + '-' + pdfSize.toUpperCase() + '.pdf';
@@ -1170,7 +1332,7 @@
     }
     const rendered = size === 'a5'
       ? renderA5Canvas(student, logoImg)
-      : renderA6Canvas(student, logoImg);
+      : renderA4Canvas(student, logoImg);
     try {
       return rendered.canvas.toDataURL('image/png');
     } finally {
@@ -1191,7 +1353,7 @@
       }
       return size === 'a5'
         ? renderA5Canvas(student, logoImg)
-        : renderA6Canvas(student, logoImg);
+        : renderA4Canvas(student, logoImg);
     }
   };
 })();
