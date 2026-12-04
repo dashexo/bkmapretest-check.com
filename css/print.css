@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BAANKRUMOD PRE-TEST 2027 — Dedicated Print Stylesheet (A6 & A5 on A4)
+   BAANKRUMOD PRE-TEST 2027 — Dedicated Print Stylesheet (Full A4 & Half A5)
    Supports Color & Black-and-White Printers with 100% Contrast Readability
    ========================================================================== */
 
@@ -55,113 +55,147 @@
     background: #FFFFFF !important;
   }
 
-  /* A6 Print Mode: 1/4 of A4 (~100mm x 140mm) */
-  body.print-a6 .admit-cut-frame.frame-a6 {
-    width: 102mm !important;
-    max-width: 102mm !important;
-    padding: 2.2mm !important;
-    margin: 0 !important;
+  /* Full A4 Print Mode: 1 Full Portrait A4 Sheet (~190mm x 275mm inside 10mm page margins) */
+  body.print-a4 .admit-cut-frame.frame-a4 {
+    width: 190mm !important;
+    max-width: 190mm !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border: none !important;
   }
 
-  body.print-a6 .admit-card-a6 {
+  body.print-a4 .admit-card-a4 {
     width: 100% !important;
-    border: 0.5mm solid #072448 !important;
-    border-radius: 2mm !important;
+    border: 0.58mm solid #072448 !important;
+    border-radius: 2.4mm !important;
   }
 
-  body.print-a6 .admit-header {
-    padding: 2.5mm 3mm !important;
+  body.print-a4 .admit-header {
+    padding: 3.4mm 4.4mm !important;
   }
 
-  body.print-a6 .admit-logo-img {
-    height: 7.5mm !important;
-    width: 7.5mm !important;
+  body.print-a4 .admit-logo-img {
+    height: 10mm !important;
+    width: 10mm !important;
   }
 
-  body.print-a6 .admit-project-name {
-    font-size: 9.2pt !important;
+  body.print-a4 .admit-project-name {
+    font-size: 12pt !important;
   }
 
-  body.print-a6 .admit-doc-title {
-    font-size: 7pt !important;
+  body.print-a4 .admit-doc-title {
+    font-size: 8.2pt !important;
   }
 
-  body.print-a6 .admit-header-tag {
-    font-size: 7pt !important;
-    padding: 0.6mm 1.8mm !important;
+  body.print-a4 .admit-header-tag {
+    font-size: 8pt !important;
+    padding: 0.9mm 2.6mm !important;
   }
 
-  body.print-a6 .admit-gold-ribbon {
-    padding: 1.4mm 2.8mm !important;
-    font-size: 7.5pt !important;
+  body.print-a4 .admit-gold-ribbon {
+    padding: 1.8mm 4.4mm !important;
+    font-size: 8.5pt !important;
   }
 
-  body.print-a6 .admit-ribbon-pill {
-    font-size: 6.8pt !important;
-    padding: 0.3mm 1.6mm !important;
+  body.print-a4 .admit-body-a4 {
+    padding: 3.2mm 3.8mm 3.4mm !important;
+    gap: 2.6mm !important;
   }
 
-  body.print-a6 .admit-body-a6 {
-    padding: 2.2mm 2.8mm 2.4mm !important;
-    gap: 1.8mm !important;
+  body.print-a4 .admit-a4-grid {
+    gap: 3mm !important;
   }
 
-  body.print-a6 .admit-student-box {
-    padding: 1.5mm 2.2mm !important;
+  body.print-a4 .admit-a4-left {
+    gap: 2.4mm !important;
   }
 
-  body.print-a6 .admit-student-name {
-    font-size: 9.6pt !important;
+  body.print-a4 .admit-student-box,
+  body.print-a4 .admit-section-box {
+    padding: 2mm 2.8mm !important;
   }
 
-  body.print-a6 .admit-student-en {
-    font-size: 7pt !important;
+  body.print-a4 .admit-student-name {
+    font-size: 11.5pt !important;
   }
 
-  body.print-a6 .admit-venue-compact {
-    padding: 1.5mm 2.2mm !important;
-    font-size: 7.4pt !important;
-    line-height: 1.3 !important;
+  body.print-a4 .admit-student-en {
+    font-size: 8pt !important;
   }
 
-  body.print-a6 .omr-guide-box {
-    padding: 1.6mm 2mm 1.8mm !important;
+  body.print-a4 .admit-section-heading {
+    font-size: 8.4pt !important;
+    margin-bottom: 1.3mm !important;
   }
 
-  body.print-a6 .omr-code-hero {
-    padding: 1mm 1.8mm !important;
-    margin-bottom: 1.2mm !important;
-    border: 0.45mm solid #004AAD !important;
-  }
-
-  body.print-a6 .omr-code-hero-label {
-    font-size: 6.8pt !important;
-  }
-
-  body.print-a6 .omr-code-hero-value {
-    font-size: 16pt !important;
-    letter-spacing: 0.18em !important;
-  }
-
-  body.print-a6 .omr-svg {
-    max-width: 56mm !important;
-  }
-
-  body.print-a6 .omr-legend-note {
-    margin-top: 1.8mm !important;
-    font-size: 6.5pt !important;
-  }
-
-  body.print-a6 .admit-a6-checklist {
-    padding-top: 1.4mm !important;
-    padding-bottom: 0.8mm !important;
-    font-size: 6.7pt !important;
+  body.print-a4 .admit-venue-line,
+  body.print-a4 .admit-timetable,
+  body.print-a4 .admit-checklist-items {
+    font-size: 7.9pt !important;
     line-height: 1.32 !important;
   }
 
-  body.print-a6 .admit-a6-checklist-title {
+  body.print-a4 .omr-code-hero {
+    padding: 1.4mm 2.2mm !important;
+    margin-bottom: 1.6mm !important;
+    border: 0.5mm solid #004AAD !important;
+  }
+
+  body.print-a4 .omr-code-hero-label {
+    font-size: 7.4pt !important;
+  }
+
+  body.print-a4 .omr-code-hero-value {
+    font-size: 19pt !important;
+    letter-spacing: 0.18em !important;
+  }
+
+  body.print-a4 .omr-svg {
+    max-width: 64mm !important;
+  }
+
+  body.print-a4 .omr-legend-note {
+    margin-top: 2mm !important;
     font-size: 7pt !important;
-    margin-bottom: 0.6mm !important;
+  }
+
+  body.print-a4 .admit-rules-box {
+    border: 0.45mm solid #072448 !important;
+  }
+
+  body.print-a4 .admit-rules-header {
+    padding: 1.6mm 3mm !important;
+    font-size: 8.5pt !important;
+  }
+
+  body.print-a4 .admit-rules-grid {
+    gap: 1.8mm 3.8mm !important;
+    padding: 2.2mm 3mm !important;
+  }
+
+  body.print-a4 .admit-rule-item {
+    gap: 1.8mm !important;
+    padding-bottom: 1.3mm !important;
+  }
+
+  body.print-a4 .admit-rule-num {
+    width: 4.8mm !important;
+    height: 4.8mm !important;
+    font-size: 7.2pt !important;
+  }
+
+  body.print-a4 .admit-rule-title {
+    font-size: 7.9pt !important;
+  }
+
+  body.print-a4 .admit-rule-detail {
+    font-size: 7.5pt !important;
+    line-height: 1.3 !important;
+  }
+
+  body.print-a4 .admit-contact-footer-a4 {
+    padding: 1.8mm 3mm !important;
+    font-size: 7.6pt !important;
   }
 
   /* A5 Print Mode: Top Half of Portrait A4 (~186mm wide x ~134mm tall) */
@@ -299,16 +333,17 @@
     print-color-adjust: exact !important;
   }
 
-  body.print-a6 .admit-withdrawn-stamp {
-    padding: 2mm 4.5mm 1.8mm !important;
+  body.print-a4 .admit-withdrawn-stamp {
+    top: 44% !important;
+    padding: 3mm 8mm 2.5mm !important;
   }
 
-  body.print-a6 .admit-withdrawn-stamp-th {
-    font-size: 17pt !important;
+  body.print-a4 .admit-withdrawn-stamp-th {
+    font-size: 26pt !important;
   }
 
-  body.print-a6 .admit-withdrawn-stamp-en {
-    font-size: 6.2pt !important;
+  body.print-a4 .admit-withdrawn-stamp-en {
+    font-size: 8.5pt !important;
   }
 
   body.print-a5 .admit-withdrawn-stamp {
@@ -332,9 +367,9 @@
     print-color-adjust: exact !important;
   }
 
-  body.print-a6 .admit-transfer-line {
-    font-size: 6.8pt !important;
-    padding: 0.4mm 1.4mm !important;
+  body.print-a4 .admit-transfer-note {
+    font-size: 7.4pt !important;
+    padding: 0.7mm 1.8mm !important;
   }
 
   body.print-a5 .admit-transfer-note {
