@@ -21,8 +21,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="css/print.css?v=20261203a">
+  <link rel="stylesheet" href="css/styles.css?v=20261204a">
+  <link rel="stylesheet" href="css/print.css?v=20261204a">
 </head>
 
 <body>
@@ -140,7 +140,10 @@
             </span>
             <span class="ios-row-label">รอบเช้า (ป.4–ป.6)</span>
           </span>
-          <span class="ios-row-value">10.00 - 14.30 น.</span>
+          <span class="ios-row-value ios-row-value-stack">
+            <span>สอบ 11.00 - 14.30 น.</span>
+            <span class="ios-row-sub">ลงทะเบียน 09.45 - 10.30 น.</span>
+          </span>
         </div>
         <div class="ios-list-row">
           <span class="ios-row-lead">
@@ -152,7 +155,10 @@
             </span>
             <span class="ios-row-label">รอบบ่าย (ม.1–ม.3)</span>
           </span>
-          <span class="ios-row-value">15.00 - 19.30 น.</span>
+          <span class="ios-row-value ios-row-value-stack">
+            <span>สอบ 15.30 - 19.30 น.</span>
+            <span class="ios-row-sub">ลงทะเบียน 15.00 - 15.30 น.</span>
+          </span>
         </div>
         <div class="ios-list-row">
           <span class="ios-row-lead">
@@ -181,14 +187,14 @@
             <span class="ios-row-label">สถานที่ (On-site)</span>
           </span>
           <span class="ios-row-value ios-row-value-link">
-            <span>MCC Hall เดอะมอลล์ งามวงศ์วาน</span>
+            <span>MCC Hall ชั้น 4 The Mall Ngamwongwan</span>
             <svg class="icon icon-xs ios-chevron" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
           </span>
         </a>
       </div>
-      <p class="ios-group-footer">ลงทะเบียนก่อนสอบ 10–15 นาที · ห้องสอบ Free Seating เข้าก่อนนั่งก่อน</p>
+      <p class="ios-group-footer">แต่งกายชุดนักเรียน · สแกนบัตรจอดรถฟรี 12 ชม. ที่หน้างาน (11.00 - 19.00 น.)</p>
     </section>
   </main>
 
@@ -270,13 +276,13 @@
 
       <div class="modal-toolbar">
         <div class="size-switcher" role="tablist" aria-label="เลือกขนาดบัตรสำหรับพิมพ์">
-          <button type="button" class="size-tab is-active" role="tab" aria-selected="true" data-size="a6">
-            <span class="size-tab-name">ขนาด A6 (1/4 A4)</span>
-            <span class="size-tab-desc">กระชับ · วางข้างกระดาษคำตอบ OMR</span>
+          <button type="button" class="size-tab is-active" role="tab" aria-selected="true" data-size="a4">
+            <span class="size-tab-name">ขนาด A4 (เต็มแผ่น 1 A4)</span>
+            <span class="size-tab-desc">ครบทุกรายละเอียด 12 ข้อ · กำหนดการ + ไกด์ฝน OMR</span>
           </button>
           <button type="button" class="size-tab" role="tab" aria-selected="false" data-size="a5">
             <span class="size-tab-name">ขนาด A5 (ครึ่ง A4)</span>
-            <span class="size-tab-desc">ตารางเวลาละเอียด + เช็กลิสต์จัดกระเป๋า</span>
+            <span class="size-tab-desc">กระชับครึ่งแผ่น · ตารางเวลา + ไกด์ฝน OMR</span>
           </button>
         </div>
       </div>
@@ -322,7 +328,7 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" x2="12" y1="15" y2="3" />
           </svg>
-          <span id="download-pdf-label">ดาวน์โหลด PDF (A6)</span>
+          <span id="download-pdf-label">ดาวน์โหลด PDF (A4)</span>
         </button>
         <button type="button" id="confirm-print-btn" class="btn btn-primary">
           <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
@@ -330,7 +336,7 @@
             <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
             <rect x="6" y="14" width="12" height="8" rx="1" />
           </svg>
-          <span id="confirm-print-label">พิมพ์บัตรขนาด A6</span>
+          <span id="confirm-print-label">พิมพ์บัตรขนาด A4</span>
         </button>
       </div>
     </div>
@@ -456,8 +462,8 @@
   <!-- Dedicated Print Container (Visible ONLY during @media print) -->
   <div id="print-area" class="print-area" aria-hidden="true"></div>
 
-  <script src="js/pdf-template.js?v=20261203a" defer></script>
-  <script src="js/app.js?v=20261203a" defer></script>
+  <script src="js/pdf-template.js?v=20261204a" defer></script>
+  <script src="js/app.js?v=20261204a" defer></script>
 </body>
 
 </html>
